@@ -32,8 +32,8 @@ def check(page):
         page.locator(locator).first.wait_for()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), path
 
-    for width in [1440,1280,1024,768,390,375]:
-        page.set_viewport_size({"width":width,"height":900})
+    for width in [1920,1440,1366,1280,1024,768,390,375]:
+        page.set_viewport_size({"width":width,"height":{1920:1080,1366:768,1280:800,1024:768,768:1024,390:844,375:812}.get(width,900)})
         for path, locator in [("/",".plotButton"),("/compare",".plotButton"),("/research","textarea"),
                               ("/library",".passage"),("/history",".historyItem"),
                               ("/research?id="+saved["run_id"],"summary")]:
@@ -59,6 +59,13 @@ def check(page):
     page.get_by_role("button",name="System status").click()
     expect(page.locator("dialog[open]")).to_contain_text("SQLite")
     page.keyboard.press("Escape")
+    page.keyboard.press("Control+k")
+    page.locator("dialog[open] input").fill("document")
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(ROOT+"/library")
+    page.keyboard.press("Control+k")
+    page.keyboard.press("Escape")
+    expect(page.locator("dialog[open]")).to_have_count(0)
     for href in ["/","/research","/library","/history","/compare"]:
         page.locator("aside a[href='"+href+"']").click()
         expect(page.locator("aside [aria-current]")).to_have_attribute("href",href)
@@ -84,12 +91,16 @@ def check(page):
     page.locator("#terms").press("Enter")
     link=page.locator("article a[href*='#page=']").first
     link.wait_for()
+    expect(page.locator("mark").first).to_be_visible()
     assert "/reports/1/pdf#page=" in link.get_attribute("href")
     assert page.request.get(link.get_attribute("href")).status==200
     page.locator("#terms").fill("Unmatchedxyzabcdef")
     page.locator("#terms").press("Enter")
     expect(page.locator(".empty")).to_contain_text("No matching")
     go("/history",".historyItem")
+    page.get_by_label("Date order").select_option(label="Oldest first")
+    page.get_by_label("Filter status").select_option("complete")
+    page.get_by_label("Search saved research").fill("FY"+str(saved["fiscal_year"]))
     page.locator("a[href*='"+saved["run_id"]+"']").click()
     page.locator("summary").click()
     expect(page.locator(".timeline li")).to_have_count(len(page.request.get(API+"runs/"+saved["run_id"]+"/events").json()))
@@ -104,6 +115,10 @@ def check(page):
     go("/research","textarea")
     submit=page.get_by_role("button",name="Run research")
     expect(submit).to_be_disabled()
+    page.locator("textarea").fill("   ")
+    page.keyboard.press("Control+Enter")
+    expect(page.locator(".validation")).to_be_visible()
+    assert not posts
     page.locator(".suggest").first.click()
     assert page.locator("textarea").input_value() and not posts
     fixture["answer"]=run

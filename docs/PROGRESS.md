@@ -36,3 +36,6 @@ Module 6 and Day 3 development complete. Started from verified origin/main 8a96e
 ## Day 4 / Module 7 - Institutional Intelligence
 
 Module 7 developed on 6d2d24e. Introduced the Institutional Intelligence workspace across five routes, accessible evidence panels, typed history listing and saved research timelines. Existing financial services and data remain authoritative. See TESTING.md for verification and scope. Module 8 is pending.
+## Module 7.1 workspace refinement
+
+Refined all five workspace routes and added keyboard commands. Saved research uses the existing events and evidence. No changes to financial data, provider calls, backend contracts or dependencies. Dynamic uploads and new companies remain outside scope.

@@ -14,7 +14,9 @@ import {
   PanelLeft,
   ArrowUpRight,
 } from "lucide-react";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
+import { useRef, useEffect, useState } from "react";
 import { getHealth, base } from "../../lib/api";
 import { Panel, Load } from "./shared";
 const routes = [
@@ -68,6 +70,132 @@ function Status() {
       <button className="outline" onClick={() => set(n + 1)}>
         Refresh
       </button>
+    </>
+  );
+}
+function Commands() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [query, setQuery] = useState(""),
+    [status, setStatus] = useState(false);
+  const router = useRouter();
+  const [active, select] = useState(0);
+  const options = [...routes, ["", "System status", Activity] as const].filter(
+    ([, name]) => name.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  const open = () => {
+    dialog.current?.showModal();
+    dialog.current?.querySelector("input")?.focus();
+  };
+  useEffect(() => {
+    function shortcut(e: KeyboardEvent) {
+      if (
+        !(e.ctrlKey || e.metaKey) ||
+        e.key.toLowerCase() !== "k" ||
+        document.querySelector("dialog[open]") ||
+        (e.target instanceof Element &&
+          e.target.closest("input,textarea,select,[contenteditable]"))
+      )
+        return;
+      e.preventDefault();
+      open();
+    }
+    document.addEventListener("keydown", shortcut);
+    return () => document.removeEventListener("keydown", shortcut);
+  }, []);
+  function go(i: number) {
+    if (!options[i]) return;
+    const url = options[i][0];
+    if (!url) {
+      setStatus(true);
+      return;
+    }
+    dialog.current?.close();
+    router.push(url);
+  }
+  return (
+    <>
+      <button className="commandBtn" aria-label="Open commands" onClick={open}>
+        <Search />
+        <span>Commands</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <dialog
+        className="palette"
+        ref={dialog}
+        aria-label="Workspace commands"
+        onClose={() => {
+          setStatus(false);
+          setQuery("");
+          select(0);
+        }}
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <div className="padded">
+          {status ? (
+            <>
+              <h2>System status</h2>
+              <Status />
+            </>
+          ) : (
+            <>
+              <input
+                type="search"
+                aria-label="Find a command"
+                role="combobox"
+                aria-controls="commands"
+                aria-expanded="true"
+                aria-activedescendant={
+                  options.length ? "cmd" + active : undefined
+                }
+                placeholder="Go to a page or check system status…"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  select(0);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    e.preventDefault();
+                    dialog.current?.close();
+                  }
+                  if (!options.length) return;
+                  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    select(
+                      (active +
+                        (e.key === "ArrowDown" ? 1 : -1) +
+                        options.length) %
+                        options.length,
+                    );
+                  }
+                  if (e.key === "Enter") go(active);
+                }}
+              />
+              <div role="listbox" id="commands" aria-label="Destinations">
+                {options.map(([href, name, Icon], i) => (
+                  <button
+                    key={href}
+                    id={"cmd" + i}
+                    role="option"
+                    tabIndex={-1}
+                    aria-selected={i === active}
+                    onClick={() => go(i)}
+                  >
+                    <Icon />
+                    {name}
+                  </button>
+                ))}
+              </div>
+              {!options.length && <p>No matching commands.</p>}
+            </>
+          )}
+          <button className="outline" onClick={() => dialog.current?.close()}>
+            Close
+          </button>
+        </div>
+      </dialog>
     </>
   );
 }
@@ -141,6 +269,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <PanelLeft /> Workspace <ChevronRight />
           </span>
           <strong>{active}</strong>
+          <Commands />
           <Link
             className="primary"
             href={path === "/research" ? "/history" : "/research"}

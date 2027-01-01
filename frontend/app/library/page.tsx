@@ -4,6 +4,26 @@ import { Files, FileText, Search } from "lucide-react";
 import { reports, search } from "../../lib/api";
 import { Load, Heading, Pdf, Select, names, Issuer } from "../ui/shared";
 
+// Only highlight literal text, never interpret a search term as HTML or a regex.
+function Highlight({ text, term }: { text: string; term: string }) {
+  const words =
+    term
+      .match(/"[^"]+"|[\p{L}\p{N}]+/gu)
+      ?.map((t) => t.replaceAll('"', "").trim())
+      .filter(Boolean) ?? [];
+  if (!words.length) return <>{text}</>;
+  const terms = words.map((w) =>
+    w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"),
+  );
+  const regex = new RegExp("(" + terms.join("|") + ")", "giu");
+  return (
+    <>
+      {text
+        .split(regex)
+        .map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))}
+    </>
+  );
+}
 export default function Library() {
   const [q, set] = useState(""),
     [company, filter] = useState(""),
@@ -23,7 +43,8 @@ export default function Library() {
         {(items) => (
           <div className="stack">
             <form
-              className="surface padded stack"
+              className="surface padded stack searchForm"
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault();
                 submit(q.trim());
@@ -80,7 +101,9 @@ export default function Library() {
                             </h3>
                             <Pdf id={h.report_id} page={h.pdf_page} />
                           </div>
-                          <p className="excerpt">{h.excerpt}</p>
+                          <p className="excerpt">
+                            <Highlight text={h.excerpt} term={term} />
+                          </p>
                         </article>
                       ))
                     ) : (
@@ -93,11 +116,17 @@ export default function Library() {
                 </Load>
               </section>
             )}
-            <section className="surface">
+            <section className="surface reports">
               <h2 className="padded">
                 <Files />
                 Annual reports
               </h2>
+              <div className="reportRow reportHead">
+                <span>Document</span>
+                <span>Company</span>
+                <span>Period</span>
+                <span>Original</span>
+              </div>
               {!items.some(
                 (r) =>
                   (!company || r.company === company) &&
@@ -110,17 +139,13 @@ export default function Library() {
                     (!year || String(r.report_year) === year),
                 )
                 .map((r) => (
-                  <article className="line passage" key={r.id}>
-                    <div>
-                      <h3>
-                        <FileText />
-                        {names[r.company]} · FY{r.report_year}
-                      </h3>
-                      <div className="inline">
-                        <Issuer code={r.company} /> Annual report · PDF · #
-                        {r.id}
-                      </div>
-                    </div>
+                  <article className="passage reportRow" key={r.id}>
+                    <h3>
+                      <FileText />
+                      {names[r.company] || r.company} annual report
+                    </h3>
+                    <Issuer code={r.company} />
+                    <span>FY{r.report_year}</span>
                     <Pdf id={r.id} />
                   </article>
                 ))}

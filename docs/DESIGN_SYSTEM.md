@@ -5,3 +5,6 @@ The Institutional Intelligence workspace puts issuer amounts above a switchable 
 Use a 228 px desktop navigation rail, 20 px primary gutters, 4 px spacing increments and thin boundaries. At narrower widths stack recent history and then company summaries. At 1000 px and below use a keyboard-accessible navigation dialog. Allow horizontal scrolling inside dense tables with a sticky metric column. Keep evidence scrollable at full mobile width. Respect reduced motion and visible keyboard focus.
 
 Use zero-based bars with signed ranges for changes, no interpolation or secondary axis. Show INR crore, percentages or percentage points separately. A missing input never becomes a zero bar. Real table buttons, labelled tooltips and evidence links support inspection. The label Higher value comes from server rankings and carries no investment recommendation.
+## Module 7.1 workspace refinement
+
+Use the company summaries and API rankings for the first scan. Keep the smaller snapshot below the chart and recent runs. Compare puts aligned financial rows first. Preserve two decimal places for rates and distinguish percentage points. Use issuer CSS variables for series colours and a neutral fallback for unmapped codes. On phones, scroll wide tables inside their containers. Keep original PDF actions with each input in the evidence drawer.

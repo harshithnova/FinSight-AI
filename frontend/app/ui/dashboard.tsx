@@ -3,17 +3,15 @@ import { useCallback, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Table2 } from "lucide-react";
 import { compareCompanies } from "../../lib/api";
-import { Chart, Highlights, Table } from "./financial";
+import { Chart, Highlights, Table, Findings } from "./financial";
 import { Heading, Load, Select, Years } from "./shared";
+import { pair } from "./format";
 import { HistoryList } from "./history";
 
 export default function Dashboard({ compare = false }: { compare?: boolean }) {
   const [year, setYear] = useState(2025);
   const [code, setCode] = useState("");
-  const load = useCallback(
-    () => compareCompanies(["INFY", "TCS"], year),
-    [year],
-  );
+  const load = useCallback(() => compareCompanies(pair, year), [year]);
   return (
     <>
       <Heading
@@ -23,8 +21,9 @@ export default function Dashboard({ compare = false }: { compare?: boolean }) {
         {compare && (
           <Select label="Companies" value={code} change={setCode}>
             <option value="">Both companies</option>
-            <option>INFY</option>
-            <option>TCS</option>
+            {pair.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
           </Select>
         )}
         <Select
@@ -41,7 +40,7 @@ export default function Dashboard({ compare = false }: { compare?: boolean }) {
             ? { ...d, rows: d.rows.filter((r) => r.company === code) }
             : d;
           return (
-            <div className="stack">
+            <div className={compare ? "stack analysis" : "stack executive"}>
               {d.status !== "complete" && (
                 <div className="notice">
                   {d.status === "partial"
@@ -59,10 +58,15 @@ export default function Dashboard({ compare = false }: { compare?: boolean }) {
                 </div>
               )}
               {!compare && <Highlights data={data} year={year} />}
-              <div className={compare ? "" : "split"}>
-                <Chart data={data} year={year} />
-                {!compare && <HistoryList compact />}
-              </div>
+              {!compare && (
+                <>
+                  <Findings data={data} year={year} />
+                  <div className="split">
+                    <Chart data={data} year={year} />
+                    <HistoryList compact />
+                  </div>
+                </>
+              )}
               <section className="surface">
                 <div className="line padded">
                   <h2>
@@ -71,7 +75,7 @@ export default function Dashboard({ compare = false }: { compare?: boolean }) {
                   </h2>
                   {!compare ? (
                     <Link className="action" href="/compare">
-                      Full comparison <ArrowRight />
+                      Explore comparison <ArrowRight />
                     </Link>
                   ) : (
                     <span>Cr = crore · pp = percentage points</span>
@@ -79,6 +83,7 @@ export default function Dashboard({ compare = false }: { compare?: boolean }) {
                 </div>
                 <Table year={year} data={data} compact={!compare} />
               </section>
+              {compare && <Chart data={data} year={year} />}
             </div>
           );
         }}

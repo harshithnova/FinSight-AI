@@ -3,10 +3,8 @@ import { useState, useEffect, useRef, useId, type ReactNode } from "react";
 import { X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { pdfUrl } from "../../lib/api";
 
-export const names: Record<string, string> = {
-  INFY: "Infosys",
-  TCS: "Tata Consultancy Services",
-};
+import { issuers } from "./format";
+export const names: Record<string, string> = issuers;
 export const human = (s: string) =>
   s.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
 export function Load<T>({

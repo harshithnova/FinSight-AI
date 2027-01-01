@@ -23,13 +23,7 @@ export const titles: Record<string, string> = {
 };
 export const title = (k: string) =>
   titles[k.replace("previous_", "")] || human(k);
-export function amount(s: string) {
-  const [whole, frac] = s.split(".");
-  return (
-    (whole === "-0" ? "-0" : BigInt(whole).toLocaleString("en-IN")) +
-    (frac ? "." + frac : "")
-  );
-}
+import { amount } from "./format";
 function unit(m: Metric) {
   return m.unit === "percent" ? "%" : m.unit === "crore" ? "Cr" : "pp";
 }
@@ -37,7 +31,10 @@ function show(m: Metric) {
   if (m?.display == null) return "—";
   const u = unit(m);
   return (
-    (u === "Cr" ? "₹" : "") + amount(m.display) + (u === "%" ? "" : " ") + u
+    (u === "Cr" ? "₹" : "") +
+    amount(m.display, u === "Cr") +
+    (u === "%" ? "" : " ") +
+    u
   );
 }
 export function PassageDetail({ hit }: { hit: Passage }) {
@@ -99,9 +96,14 @@ export function Value({
       }
     >
       <div className="focusMetric">
-        <span>{label}</span>
+        <small>
+          {m.formula.includes(" ") ? "Calculated metric" : "Financial fact"}
+        </small>
+        <h2>{title(k)}</h2>
         <h1>{m.display === null ? "Unavailable" : show(m)}</h1>
-        <p>Consolidated · March year-end</p>
+        <p>
+          {code} · FY{period} · Consolidated
+        </p>
       </div>
       {m.explanation && <p className="notice">{m.explanation}</p>}
       {m.formula.includes(" ") && (
@@ -115,6 +117,13 @@ export function Value({
           )}
           <p>Python calculation · rounded for display</p>
         </>
+      )}
+      {inputs.length > 0 && (
+        <h3>
+          {m.formula.includes(" ")
+            ? "Calculation inputs"
+            : "Statement evidence"}
+        </h3>
       )}
       {inputs.map(([key, id]) => {
         const f = data.citations[id];
@@ -133,10 +142,7 @@ export function Value({
                 ["Original label", f.raw_label],
                 ["Raw cell", f.raw_value],
                 ["Year header", f.year_header],
-                [
-                  "Report",
-                  "FY" + f.report_year + " annual report · #" + f.report_id,
-                ],
+                ["Report", "FY" + f.report_year + " annual report"],
                 [
                   "Page",
                   "PDF " +
@@ -417,13 +423,13 @@ export function Chart({ data, year }: { data: Data; year: number }) {
                           styleName={"plotButton" + (n < 0 ? " below" : "")}
                         >
                           <b>
-                            {amount(m.display!)}
+                            {amount(m.display!, measure === "Cr")}
                             {measure === "Cr" ? "" : measure}
                           </b>
                           <span className="tip">
                             {r.company} · {show(m)}
                             <br />
-                            View evidence
+                            FY{year - Number(k === prior)} · Open source
                           </span>
                         </Value>
                       </div>
@@ -437,6 +443,46 @@ export function Chart({ data, year }: { data: Data; year: number }) {
       )}
       <div className="caption">
         Select a bar or table value to inspect its source.
+      </div>
+    </section>
+  );
+}
+
+export function Findings({ data, year }: { data: Data; year: number }) {
+  return (
+    <section className="surface findings">
+      <div className="line padded">
+        <h2>Key findings</h2>
+        <span>FY{year} · Higher value by metric</span>
+      </div>
+      <div className="leaders">
+        {[
+          ["revenue", "Revenue leader"],
+          ["revenue_growth", "Fastest revenue growth"],
+          ["net_margin", "Highest net margin"],
+          ["profit_growth", "Fastest profit growth"],
+        ].map(([k, label]) => {
+          const rank = data.rankings[k];
+          return (
+            <div key={k}>
+              <p>{label}</p>
+              {rank?.leaders.length ? (
+                rank.leaders.map((code) => (
+                  <Value key={code} k={k} data={data} code={code} year={year}>
+                    <Issuer code={code} />
+                    {rank.status === "tie" ? "Tie · " : ""}
+                    {show(
+                      data.rows.find((r) => r.company === code)!.metrics[k],
+                    )}
+                    <ChevronRight />
+                  </Value>
+                ))
+              ) : (
+                <span>Unavailable</span>
+              )}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

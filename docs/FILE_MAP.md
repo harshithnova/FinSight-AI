@@ -135,3 +135,10 @@
 |frontend/tests/workspace.py|Standalone Python Playwright checks against running development servers. Intercepts POST.|
 |backend/app/api/research.py, db/research.py|GET runs delegates to recent using the existing DB dependency and local guard.|
 |backend/tests/test_research.py|Temporary SQLite and fake provider tests including pagination, privacy and access.|
+## Module 7.1 workspace refinement
+
+- frontend/app/ui/format.ts centralizes issuer codes, display names, decimal grouping and durations. shared.tsx reuses this metadata.
+- ui/dashboard.tsx orders the overview and comparison views. ui/financial.tsx renders rankings, values, charts and evidence from API data.
+- ui/shell.tsx owns keyboard commands and dialogs. ui/history.tsx filters and pages saved summaries.
+- research/page.tsx handles suggestions, validation, results and recorded events. library/page.tsx renders reports and highlights matches as text. globals.css defines responsive layouts.
+- frontend/tests/workspace.py exercises browser flows with intercepted submissions.
