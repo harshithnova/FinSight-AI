@@ -159,3 +159,8 @@ Invoke-RestMethod "$api/runs/$($r.run_id)/events"
 ```
 
 Use one March year and named issuers or explicit filters. Check missing, warnings and the individual finding sources. No public deployment or private prompts.
+## Day 4 / Module 7 - Institutional Intelligence
+
+Start the loopback backend and run npm.cmd --prefix frontend ci followed by npm.cmd --prefix frontend run dev. Open http://localhost:3000. Overview and Compare use approved data from the local library. Choose a value to inspect the formula and PDF evidence. Use Research History to reopen a run without another model request. Only deliberate research submission sends a question to the configured provider. Use public questions. System status and Swagger are available in navigation.
+
+See docs/DESIGN_SYSTEM.md for the UI rules and docs/TESTING.md for browser checks. The presentation layer needs a populated local database for the historical results. No export implementation yet.

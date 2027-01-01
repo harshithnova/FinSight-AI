@@ -3,14 +3,14 @@ import re
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Query
 from pydantic import BaseModel
 
 from ..agent.graph import run
 from ..agent.models import Answer, Usage
 from ..agent.planner import Request as ResearchRequest, Scope, Task
 from ..agent.provider import Gemini
-from ..db.research import read
+from ..db.research import read, recent
 from .library import DB, failure
 
 
@@ -74,3 +74,20 @@ def saved(id: UUID, db: DB):
 @router.get("/runs/{id}/events",response_model=list[dict])
 def events(id: UUID, db: DB):
     return read(db,id.hex,True) or failure(404,"unknown_run","Research run not found.")
+
+
+class RunSummary(BaseModel):
+    run_id: str
+    created_at: str
+    status: str
+    companies: list[str]
+    fiscal_year: int | None
+    metrics: list[str]
+    duration_ms: int
+    citations: int
+    documents: bool
+
+
+@router.get("/runs",response_model=list[RunSummary])
+def history(db: DB, page: int = Query(1,ge=1,le=100000), limit: int = Query(10,ge=1,le=50)):
+    return recent(db,page,limit)

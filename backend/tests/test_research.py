@@ -301,3 +301,19 @@ def test_bad_history_ref(env):
 def test_wrong_unit_or_claim(env):
     env[2].plan.return_value=plan(dict(task(1),unit="USD",claim="invented"),doc(2,"INFY"),doc(3,"TCS"))
     assert ask(env)["status"]=="failed"
+
+
+def test_run_listing(env):
+    client,_,fake,_ = env
+    url = BASE+"runs"
+    assert client.get(url).json()==[]
+    a,b = ask(env),ask(env,"TCS revenue")
+    rows = client.get(url).json()
+    assert [r["run_id"] for r in rows]==[b["run_id"],a["run_id"]]
+    assert client.get(url+"?limit=1&page=2").json()==rows[1:]
+    assert rows[1]["documents"] and rows[1]["citations"]==6
+    assert rows[0]["companies"]==[] and "snapshot" not in rows[0]
+    assert client.get(url+"?limit=51").status_code==422
+    assert client.get(url+"?page=0").status_code==422
+    assert TestClient(client.app,client=("192.0.2.1",1)).get(url).status_code==403
+    assert fake.plan.call_count==1

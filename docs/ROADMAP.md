@@ -29,3 +29,6 @@ Single-operation Gemini CLI and controlled tools verified. Review the code and l
 ## Day 3 / Module 6
 
 Day 3 development gate passed. Review a saved run and its evidence for 40 minutes, use 30 for recovery tests, 30 for the viva and debugging exercise and 20 for notes. Await review before Module 7.
+## Day 4 / Module 7 - Institutional Intelligence
+
+Module 7 workspace implemented. Reserve review time for the chart, evidence interactions, local API guard, browser failure tests and accessibility. Module 8 remains pending review. A future memo must preserve original citations, calculations and gaps from the saved snapshot.

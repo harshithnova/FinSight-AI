@@ -16,3 +16,6 @@ Separate dashboards, company profiles, report history, activity pages, OCR, live
 ## Day 3 / Module 6
 
 Local research now supports bounded English requests for reviewed amounts, calculations, two-company comparisons and risk quotations, with saved evidence and events. Use explicit names and a year or filters. Both companies can share a comparison year. Consecutive years with growth use the later year and its prior inputs. Separate financial and report years in one mixed request are outside this version. No personalized advice, chat UI, exports or persistent conversation memory.
+## Day 4 / Module 7 - Institutional Intelligence
+
+Default route now shows the historical executive overview with separate issuer summaries, real saved research when present, period selection and grouped financial bars. Compare offers all eleven financial rows. AI Research and History expose bounded research and evidence. The library keeps quoted FTS and original PDF navigation. The product remains for historical analysis. Memo export and a production authentication layer remain outside this module.

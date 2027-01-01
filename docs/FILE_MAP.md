@@ -118,3 +118,20 @@
 |backend/requirements.txt|Pins LangGraph for backend.|
 |backend/tests/test_research.py|Injected planner, temporary M4 database and FastAPI tests for graph, API and evidence.|
 |frontend/lib/api.ts|ResearchRequest, ResearchRun, ResearchEvent and submitResearch/getRun/getRunEvents reuse comparison and passage interfaces for future views.|
+## Day 4 / Module 7 - Institutional Intelligence
+
+|Path|Purpose, dependencies and callers|
+|---|---|
+|frontend/app/layout.tsx, globals.css|App Router root loads local Inter, shared tokens, styles and Shell for every route.|
+|frontend/app/ui/shell.tsx|Navigation and status using Next links, pathname, Lucide, getHealth and shared dialogs.|
+|frontend/app/ui/shared.tsx|Load, Panel, Heading, Select, Years, Issuer, Pdf and label helpers for route components.|
+|frontend/app/page.tsx, compare/page.tsx, ui/dashboard.tsx|Overview and comparison entry points use compareCompanies, shared financial components and recent history.|
+|frontend/app/ui/financial.tsx|Chart, Highlights, Table, Value and PassageDetail use typed backend results, decimal strings and shared panels for Dashboard and research.|
+|frontend/app/research/page.tsx|Composer, findings, saved ID lookup and timeline use research methods, financial views and history badges.|
+|frontend/app/library/page.tsx|Report filters and FTS search via reports, search and Pdf.|
+|frontend/app/history/page.tsx, ui/history.tsx|Paginated HistoryList uses recent and summary fields. Reused in compact mode on Overview.|
+|frontend/lib/api.ts|Existing typed fetch methods plus Summary and recent used by HistoryList.|
+|frontend/package.json, package-lock.json|npm dependencies for local typography and line icons.|
+|frontend/tests/workspace.py|Standalone Python Playwright checks against running development servers. Intercepts POST.|
+|backend/app/api/research.py, db/research.py|GET runs delegates to recent using the existing DB dependency and local guard.|
+|backend/tests/test_research.py|Temporary SQLite and fake provider tests including pagination, privacy and access.|

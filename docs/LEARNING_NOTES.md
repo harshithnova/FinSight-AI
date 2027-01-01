@@ -48,3 +48,10 @@ Imagine a Java workflow with an enum for the next step and a record holding prog
 Open run da02284752ba4b9e8ff2c0b31d2b7b6c. Gemini chose one comparison and two searches. The first result used the same approved revenue and profit inputs as the comparison API. The next two results kept the first result intact. Look at t2 on PDF 304 and t3 on PDF 91. Retrieval adds source text to the response without giving that text permission to issue commands. Inspect each citation and its original paragraph. Ten distinct sources produce twelve claim links because some inputs support more than one formula.
 
 Compare this to the partial run. A missing denominator leaves a gap. Returning available amounts and naming the absent prior facts preserves useful evidence. Replay reads a snapshot like loading a saved DTO, without rerunning a model.
+## Day 4 / Module 7 - Institutional Intelligence
+
+A React component is a function describing a piece of UI. Props are its arguments. Dashboard passes rows into Table and Chart. A TypeScript interface describes the expected response shape. The typed API client keeps URL and request handling in one place.
+
+Hooks let the page remember selections. useState holds a year or metric. useEffect starts loading data and runs cleanup on change. useCallback keeps the loader stable. Cleanup ignores a late response, while an AbortSignal timeout can cancel the network request. Retry deliberately starts another read. The form uses a ref as a lock so two rapid submissions do not create duplicate paid work.
+
+CSS variables are design tokens. The same issuer colour appears in charts and legends. Responsive rules stack the overview and replace the sidebar with a menu. Chart heights represent values on a common axis. Python supplies the actual amounts and rankings. Selecting a bar passes its metric and fact IDs to Value. A native dialog shows the formula, evidence fields and PDF links. Closing it restores focus without resetting the financial year.

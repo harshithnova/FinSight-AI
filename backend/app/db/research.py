@@ -53,3 +53,21 @@ def read(db, key, timeline=False):
         return [json.loads(r[0]) for r in db.execute(
             "SELECT payload FROM events WHERE run_id=? ORDER BY sequence", (key,))]
     return json.loads(row[0])
+
+
+def recent(db, page, limit):
+    """Project only safe listing fields. Never deserialize all stored passages."""
+    if not db.execute("SELECT 1 FROM sqlite_schema WHERE name='runs'").fetchone():
+        return []
+    cursor = db.execute("""
+        SELECT id, created_at, status, json_extract(snapshot,'$.scope.companies'),
+               json_extract(snapshot,'$.scope.year'),json_extract(snapshot,'$.scope.metrics'),
+               json_extract(snapshot,'$.execution.duration_ms'),
+               json_extract(snapshot,'$.execution.verified_citations'),
+               EXISTS(SELECT 1 FROM json_each(runs.snapshot,'$.plan') p
+                      WHERE json_extract(p.value,'$.tool')='search_reports')
+        FROM runs ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?
+    """, (limit,(page-1)*limit))
+    return [dict(run_id=i,created_at=date,status=status,companies=json.loads(c or "[]"),
+                 fiscal_year=y,metrics=json.loads(m or "[]"),duration_ms=d,citations=n,documents=bool(docs))
+            for i,date,status,c,y,m,d,n,docs in cursor]
