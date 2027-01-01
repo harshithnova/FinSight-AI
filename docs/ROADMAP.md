@@ -19,3 +19,7 @@ Implementation checkpoint only. Independent visual transcription is frozen local
 
 ## Module 3 completion | 2027-01-01
 Module 3 review gate closed. Eight reference cells and eight live candidates approved. Independent evaluation and regression checks passed. Module 4 has not started.
+
+## Day 2 development complete
+
+Modules 3 and 4 verified. Reserve 40 minutes for source and architecture review, 30 for tests and debugging, 30 for viva and 20 for documentation and planning. These activities remain pending. Future tools can call compare directly using a database connection, normalized company codes and requested year. Module 5 has not started.

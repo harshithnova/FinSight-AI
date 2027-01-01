@@ -44,3 +44,7 @@ Composite foreign keys bind page and run to the same report and fact to the same
 
 ## Module 3 completion | 2027-01-01
 Local review snapshot has eight immutable candidates, eight approve decisions and eight facts. Candidate rows were compared before and after approval and remained identical. Reviews retain the approval reason and UTC timestamp. Neither the local database nor the PDFs are distributed in Git.
+
+## Module 4 / Read path
+
+No migration. The financial_evidence view supplies active facts with an explicit approve or correct decision. Money comes from facts.amount_crore. Candidate fields supply provenance only. March period_end selects the year even when the report was published later. The query excludes unreviewed and inactive values. Duplicate slots are unavailable. Growth, margin and margin change require a single report ID and hash per company calculation. Mixed report versions are rejected conservatively. Derived results are never persisted.

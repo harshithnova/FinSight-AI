@@ -61,3 +61,22 @@ Run python -m eval.evaluate_extraction --version 1.0 from the root with the proj
 Version 1.0 evaluation after explicit user approval returned coverage 8/8, strict raw accuracy 8/8 and reviewed accuracy 8/8. Each issuer contributed revenue and group profit for both March year-ends. No corrections. The TCS recovery warnings remain. This measures only the two reviewed report versions. The evaluator reads the approved CSV offline. Fresh imports need independent printed labels and reviews.
 
 Backend pytest passed 73 tests in 4.93s. pip check and SQLite integrity passed, with zero foreign-key violations and zero FTS body mismatches. The live API returned all eight facts matching the database including raw evidence. Each company-year filter returned two, FY2023 returned none and an invalid company returned 422. Health and search passed.
+
+## Day 2 / Module 4 verification
+
+Preflight 73 tests passed. Final python -m pytest -q passed 125 tests in 13.75 seconds, including 52 new cases. Synthetic unit tests cover Decimal precision, negative and zero baselines, invalid evidence, mismatches and ties. Temporary database tests exercise the actual view, review triggers, missing inputs, partial rows, filters, evidence and HTTP errors. An extra probe found that equivalent recurring ratios could receive different precision with padded amounts. Fixed by using a shared context and verified with a regression test. No code coverage percentage measured.
+
+pip check, npm ls, lint, typecheck and Next production build passed (4/4 static pages). Chromium verified the overview connection, library search, browser fetch to /compare with eight citations and the Swagger operation. This was an ad hoc browser check.
+
+Live FY2025 vs FY2024 verification used Fraction ratios independently calculated from the eight /facts records. All 22 values agreed within 1e-50 and all two-decimal displays and eight rankings matched. Both company orders returned identical JSON. FY2024 and FY2026 were partial with four sources each. FY2023 and FY2030 were unavailable. Both archive hashes matched. SQLite integrity ok, foreign-key violations zero, FTS search functional, unchanged evidence fingerprint before and after.
+
+|Metric|INFY|TCS|
+|---|---:|---:|
+|Revenue FY2024 / FY2025, INR crore|153670 / 162990|240893 / 255324|
+|Group profit FY2024 / FY2025, INR crore|26248 / 26750|46099 / 48797|
+|Revenue change / growth|9320 / 6.06%|14431 / 5.99%|
+|Profit change / growth|502 / 1.91%|2698 / 5.85%|
+|Net margin FY2024 / FY2025|17.08% / 16.41%|19.14% / 19.11%|
+|Margin change, percentage points|-0.67|-0.02|
+
+INFY ranked higher in percentage revenue growth. TCS ranked higher for the other seven metrics, including a smaller margin decline. No aggregate ranking. Results apply to these two historical report versions.

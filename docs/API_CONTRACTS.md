@@ -39,3 +39,13 @@ Fact includes fact_id, candidate_id, company, metric, fiscal_year, period_end, a
 
 ## Module 3 completion | 2027-01-01
 The reviewed local database returned eight active facts and two per company and fiscal year combination for INFY and TCS in FY2024 and FY2025. These counts describe this snapshot only.
+
+## Module 4 / GET /api/v1/compare
+
+Required companies=TCS,INFY and fiscal_year=2025. Trim and uppercase two distinct ASCII alphabetic codes. Rows and companies are sorted by code. Missing parameters, duplicate or malformed codes and years outside 1900-9999 return 422. Unknown well-formed codes return 404. Storage failures use 503. Errors use code, message and request_id.
+
+HTTP 200 includes companies, fiscal_year, previous_fiscal_year, status, reason, rows, rankings, citations and limitations. Complete means all row metrics were computed. Partial retains any usable inputs from either year. Unavailable means no usable inputs. No matching approved records yields unsupported_period. FY2024 retains current values without FY2023. FY2026 retains prior FY2025 values. FY2023 has neither in the reviewed snapshot.
+
+Each company row has company, name, gaps and metrics. Metrics include revenue, previous_revenue, profit, previous_profit, revenue_change, profit_change, revenue_growth, profit_growth, net_margin, previous_net_margin and margin_change. Each entry includes formula_id, formula, status, unit, currency, full Decimal value and display strings, inputs, missing, warnings, reason and explanation. Unavailable values are null. Units are crore (INR), percent or percentage_points. Previous slots use previous_fiscal_year. Each input maps a named slot to a numeric fact ID. Look up its string key in citations to read the Fact fields plus report_year, decision and validation_reason. Open /reports/{report_id}/pdf#page={pdf_page}.
+
+Rankings omit the three previous-year slots. Each contains status (ranked, tie or unavailable), leaders, reason and explanation. Fewer than two comparable values yields no leaders. A higher negative margin change means a smaller decline. No universal score.

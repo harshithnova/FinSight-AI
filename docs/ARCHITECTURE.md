@@ -58,3 +58,9 @@ Overview → /library → typed fetch → FastAPI → request-scoped SQLite conn
 Local CLI -> verify active company, registered URL, year, safe archive name and SHA-256 -> FTS-prioritized page scan with normalized full-page fallback -> layout validation -> candidate transaction. The verified page hints are for people only. All plausible pages survive as ambiguous when more than one validates. Raw text remains in pages and original PDFs stay local.
 
 A separate local decision creates a review. SQLite creates a fact only for an approved extraction or a reasoned correction. FastAPI queries active facts through the joined evidence view. Independent evaluation is offline and has no write path to reviews. No financial calculations or frontend changes.
+
+## Module 4 / Comparison
+
+FastAPI injects the existing connection into the compare route. The shared approved_facts reader selects approved or corrected active facts in one query for both March periods after a schema availability check. The same reader supports /facts. Neither endpoint calls the other.
+
+Each row validates four source slots separately. Formula definitions specify the required slots, operation, expression and unit. Failed inputs disable dependent computations only. Each result maps input roles to IDs in a shared citation dictionary. Rankings compare each current metric independently after calculation. All monetary arithmetic runs in Python. No new database tables, jobs, HTTP calls to internal services or model dependencies.

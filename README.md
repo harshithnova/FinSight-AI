@@ -110,3 +110,17 @@ $idToReview = Read-Host 'Candidate ID checked in the original PDF'
 ```
 
 Use correction only for a verified amount on otherwise correct evidence. Reject wrong context. The API returns [] when no approved active facts exist. No growth, comparison or agent services are included.
+
+## Day 2 / Module 4 comparison
+
+Use the startup commands above and open [Swagger](http://127.0.0.1:8000/docs) or [FY2025 comparison](http://127.0.0.1:8000/api/v1/compare?companies=TCS,INFY&fiscal_year=2025). A fresh checkout needs local approved facts. The evaluation CSV never supplies runtime inputs.
+
+```powershell
+$root = 'http://127.0.0.1:8000/api/v1'
+$data = Invoke-RestMethod "$root/compare?companies=TCS,INFY&fiscal_year=2025"
+$data.rows | ForEach-Object { $_.company; $_.metrics.revenue_growth }
+$data.citations.'5'
+Invoke-RestMethod "$root/compare?companies=INFY,TCS&fiscal_year=2024"
+```
+
+The API computes consolidated March-year amounts, changes, growth, margins and metric-specific rankings from reviewed facts. Follow each inputs ID to citations for the period, raw evidence and source. See docs/API_CONTRACTS.md for partial results and docs/TESTING.md for live checks. The frontend has a typed client. The visual comparison screen is deferred.

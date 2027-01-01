@@ -48,3 +48,44 @@ export function search(q: string, company: string, year: string) {
   if (year) params.set("report_year", year);
   return list<Passage>("search?" + params);
 }
+
+export interface ComparisonCitation {
+  fact_id: number; candidate_id: number; company: string; metric: string;
+  fiscal_year: number; period_end: string; amount_crore: string;
+  currency: string; unit: string; scope: string; report_id: number; report_year: number;
+  sha256: string; source_url: string; pdf_page: number; printed_page: string | null;
+  raw_label: string; raw_value: string; year_header: string; bbox: number[];
+  reviewed_at: string; correction_note: string | null; decision: "approve" | "correct";
+  validation_reason: string;
+}
+
+export interface ComparisonMetric {
+  formula_id: string; formula: string; status: "available" | "unavailable";
+  unit: "crore" | "percent" | "percentage_points"; currency: string | null;
+  value: string | null; display: string | null; inputs: Record<string, number>;
+  missing: string[]; warnings: string[]; reason: string | null; explanation: string | null;
+}
+
+export interface Comparison {
+  companies: string[]; fiscal_year: number; previous_fiscal_year: number;
+  status: "complete" | "partial" | "unavailable"; reason: string | null;
+  rows: { company: string; name: string; metrics: Record<string, ComparisonMetric>;
+    gaps: Record<string, string> }[];
+  citations: Record<string, ComparisonCitation>;
+  rankings: Record<string, { status: "ranked" | "tie" | "unavailable"; leaders: string[];
+    explanation: string; reason: string | null }>;
+  limitations: string[];
+}
+
+export async function compareCompanies(companies: [string, string], fiscalYear: number): Promise<Comparison> {
+  const params = new URLSearchParams({ companies: companies.join(","), fiscal_year: String(fiscalYear) });
+  const response = await fetch(base + "/api/v1/compare?" + params, {
+    cache: "no-store", signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error("Comparison unavailable (" + response.status + ")");
+  const data = await response.json();
+  if (!Array.isArray(data?.rows) || !data.citations || !data.rankings) {
+    throw new Error("Invalid comparison response");
+  }
+  return data;
+}

@@ -80,3 +80,15 @@
 |backend/tests/test_extraction.py|pytest synthetic tables, temporary PDF ingestion, SQLite, TestClient and evaluator checks.|
 |eval/evaluate_extraction.py|Independent offline scorer reads local CSV and queries SQLite read-only via the connection helper.|
 |eval/financial_gold.csv|Approved eight-cell benchmark for offline evaluation only. Visual transcription precedes extractor output. Application code has no access path to it.|
+
+## Module 4 files
+
+|File|Responsibility, dependencies and caller|
+|---|---|
+|backend/app/db/facts.py|Shared SQLite approved_facts query used by api/facts.py and services/comparison.py. Returns reviewed amounts and joined evidence in batches.|
+|backend/app/services/financial_calculations.py|Pure Decimal change, growth, margin, margin_change and display helpers. Called by the comparison engine.|
+|backend/app/services/financial_validation.py|Checks slots and source compatibility using the existing metric definitions and issuer registry. Called by calculate_row.|
+|backend/app/services/comparison.py|compare reads one fact snapshot. calculate_row assembles evidence and formulas. ranking compares unrounded values. Callable directly or through the router.|
+|backend/app/api/comparison.py|Query validation and Pydantic response models. Reuses Fact and the library connection and error format. Registered in main.py.|
+|backend/tests/test_comparison.py|Pure calculations and compatibility tests plus TestClient integration with synthetic temporary SQLite records.|
+|frontend/lib/api.ts|Comparison types and compareCompanies for future UI consumers. Uses the existing public base URL and performs no financial arithmetic.|

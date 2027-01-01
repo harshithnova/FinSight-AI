@@ -26,3 +26,11 @@ A candidate is like a Java DTO holding a proposal and its evidence. Decimal is s
 
 ## Module 3 completion | 2027-01-01
 Coverage measures available predictions. Raw accuracy checks untouched automatic predictions against independently approved evidence. Reviewed accuracy checks the resulting facts. All three equal 8/8 here because every cell was extracted correctly and approved without correction. This does not predict accuracy for new issuers.
+
+## Module 4 / Reading a calculation
+
+For revenue from operations and group profit after tax before allocation, absolute change = current minus previous in INR crore. Growth = 100 times absolute change divided by previous. Net profit margin = 100 times group profit divided by revenue from the same period. Margin change = current unrounded margin minus previous unrounded margin in percentage points.
+
+Synthetic example: revenue moves from 100 to 120 and profit moves from 10 to 18. Revenue change is 20 crore and growth is 20%. Profit change is 8 crore and growth is 80%. Margins are 10% and 15%, a rise of 5 percentage points. Changing the prior profit to a loss makes ordinary profit growth misleading. Absolute profit change remains usable.
+
+Use the inputs map like a list of references to original receipts. Revenue growth uses two fact IDs. Margin change uses four. Trace each ID through citations before explaining the result. Sorting displayed strings loses precision and can invent a tie.

@@ -23,3 +23,7 @@ Day 1 preflight passed on f5b137d. Added deterministic extraction, local human r
 
 ## Module 3 completion | 2027-01-01
 Module 3 complete. On 2027-01-01 the user approved the eight independent references and candidates 1-8, including both TCS recovery warnings. Rechecked original archive hashes and candidate evidence against checkpoint ac617bb. Recorded eight approvals through the existing review workflow, no corrections. Coverage, raw accuracy and reviewed accuracy were each 8/8. No Module 4 work.
+
+## Day 2 / Module 4 complete
+
+Built on 1332ad3. Shared the approved-fact query, added validated on-demand Decimal calculations, eight metric rankings, GET /api/v1/compare and a typed frontend client. Verified all 22 FY2025 row values, all eight rankings, citation links and missing-period behavior. Existing approvals and evidence remained unchanged. See TESTING for results. Day 2 development complete. Learning review and technical viva are pending. Module 5 has not started.
