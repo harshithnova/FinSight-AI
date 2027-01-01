@@ -34,3 +34,10 @@ For revenue from operations and group profit after tax before allocation, absolu
 Synthetic example: revenue moves from 100 to 120 and profit moves from 10 to 18. Revenue change is 20 crore and growth is 20%. Profit change is 8 crore and growth is 80%. Margins are 10% and 15%, a rise of 5 percentage points. Changing the prior profit to a loss makes ordinary profit growth misleading. Absolute profit change remains usable.
 
 Use the inputs map like a list of references to original receipts. Revenue growth uses two fact IDs. Margin change uses four. Trace each ID through citations before explaining the result. Sorting displayed strings loses precision and can invent a tie.
+## Day 3 / Module 5
+
+Think of the provider as a Java interface and the fake provider as a test implementation. The model chooses a method and fills a request DTO. Pydantic checks that DTO before Python dispatches it. Passing an extra amount to read_facts fails even if the number looks plausible.
+
+Trace TCS FY2025 revenue. Gemini selected read_facts. Python matched TCS and 2025 to the question. calculate_row took the approved revenue from fact 5. Its citation points to report 2, viewer page 181, printed page 179. Python returned 255324 INR crore. The original glyph warning remains visible. For Infosys FY2020 the same route returned a missing value. No amount was guessed.
+
+A passage can contain words that look like commands. Since search is the last operation and quotes never go back into the prompt, the passage has no opportunity to call a method. A valid citation tells you where the text came from. Read it yourself before drawing a conclusion.

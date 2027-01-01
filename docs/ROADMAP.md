@@ -23,3 +23,6 @@ Module 3 review gate closed. Eight reference cells and eight live candidates app
 ## Day 2 development complete
 
 Modules 3 and 4 verified. Reserve 40 minutes for source and architecture review, 30 for tests and debugging, 30 for viva and 20 for documentation and planning. These activities remain pending. Future tools can call compare directly using a database connection, normalized company codes and requested year. Module 5 has not started.
+## Day 3 / Module 5
+
+Single-operation Gemini CLI and controlled tools verified. Review the code and live evidence before any Module 6 work. Reserve 40 minutes for request flow, 30 for testing and debugging, 30 for viva and 20 for notes. Multi-step planning, run history and LangGraph remain pending.

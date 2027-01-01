@@ -92,3 +92,14 @@
 |backend/app/api/comparison.py|Query validation and Pydantic response models. Reuses Fact and the library connection and error format. Registered in main.py.|
 |backend/tests/test_comparison.py|Pure calculations and compatibility tests plus TestClient integration with synthetic temporary SQLite records.|
 |frontend/lib/api.ts|Comparison types and compareCompanies for future UI consumers. Uses the existing public base URL and performs no financial arithmetic.|
+## Day 3 / Module 5
+
+|Path|Responsibility and callers|
+|---|---|
+|backend/app/core/config.py, backend/.env.example|Settings and placeholders for CLI and provider. SecretStr stays server-side.|
+|backend/requirements.txt|Installs google-genai for provider and offline SDK response fixtures.|
+|backend/app/agent/models.py|Pydantic contracts, aliases from SOURCES, tool registry, usage and grounded answer. Reuses API Row, Ranking, Citation and Hit. Imported by provider, tools and CLI.|
+|backend/app/agent/provider.py|Gemini SDK adapter, versioned system instructions, declarations, response parsing, transient retry and usage. Injected by CLI.|
+|backend/app/agent/tools.py|execute validates selection, calls existing search, approved_facts, calculate_row or compare and checks active evidence with verify_citations. Called by run.|
+|backend/app/agent/cli.py|PowerShell entry point. Creates query-only connection via connect, calls provider and executor, emits status, evidence and safe usage.|
+|backend/tests/test_agent.py|pytest offline failures, grounding and security with SDK objects and synthetic test_comparison fixtures.|

@@ -124,3 +124,15 @@ Invoke-RestMethod "$root/compare?companies=INFY,TCS&fiscal_year=2024"
 ```
 
 The API computes consolidated March-year amounts, changes, growth, margins and metric-specific rankings from reviewed facts. Follow each inputs ID to citations for the period, raw evidence and source. See docs/API_CONTRACTS.md for partial results and docs/TESTING.md for live checks. The frontend has a typed client. The visual comparison screen is deferred.
+## Day 3 / Module 5
+
+### Day 3 / Module 5 - one historical question
+From the repository root use the existing virtual environment. Keep GEMINI_API_KEY in ignored backend/.env. Health only checks presence. The first two commands are offline with respect to Gemini. The last explicitly sends one public question to Google and may consume quota. Confirm your project's tier first.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m pytest backend/tests/test_agent.py -q
+.\.venv\Scripts\python.exe -m backend.app.agent.cli --live "What was TCS revenue in FY2025?"
+```
+
+The local CLI needs the populated library and reviewed facts for supported answers. Use one named issuer (both for comparison), an explicit four-digit year and one metric or topic. Never include secrets or private content. JSON shows verified input references, gaps and usage. See docs/TESTING.md for observed calls. No public model proxy or UI changes.

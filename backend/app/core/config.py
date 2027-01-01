@@ -1,6 +1,6 @@
 ﻿from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -12,6 +12,12 @@ class Settings(BaseSettings):
     database_path: Path = Path("data/finsight.sqlite3")
     frontend_origin: str = "http://localhost:3000"
     gemini_api_key: SecretStr = SecretStr("")
+
+    gemini_model: str = "gemini-3.1-flash-lite"
+    gemini_timeout_seconds: int = Field(default=20, ge=1, le=60)
+    gemini_max_output_tokens: int = Field(default=512, ge=128, le=2048)
+    gemini_max_input_chars: int = Field(default=600, ge=32, le=2000)
+    gemini_max_retries: int = Field(default=0, ge=0, le=2)
 
     @property
     def agent_configured(self) -> bool:

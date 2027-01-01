@@ -27,3 +27,6 @@ Module 3 complete. On 2027-01-01 the user approved the eight independent referen
 ## Day 2 / Module 4 complete
 
 Built on 1332ad3. Shared the approved-fact query, added validated on-demand Decimal calculations, eight metric rankings, GET /api/v1/compare and a typed frontend client. Verified all 22 FY2025 row values, all eight rankings, citation links and missing-period behavior. Existing approvals and evidence remained unchanged. See TESTING for results. Day 2 development complete. Learning review and technical viva are pending. Module 5 has not started.
+## Day 3 / Module 5
+
+Built on a1b9732. Module 5 implemented with a typed Gemini CLI and verified through four live generation requests following offline tests. One additional model metadata request confirmed access. No retries, financial writes, new endpoints, UI or billing changes. See TESTING for results. Explicit company and year required. Natural language routing can still misunderstand a question. Semantic review of quotations remains manual. Stop for review before Module 6.

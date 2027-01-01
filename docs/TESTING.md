@@ -80,3 +80,19 @@ Live FY2025 vs FY2024 verification used Fraction ratios independently calculated
 |Margin change, percentage points|-0.67|-0.02|
 
 INFY ranked higher in percentage revenue growth. TCS ranked higher for the other seven metrics, including a smaller margin decline. No aggregate ranking. Results apply to these two historical report versions.
+## Day 3 / Module 5
+
+Baseline pytest 125 passed. Independent eight-cell coverage, raw accuracy and reviewed accuracy each 8/8. Final pytest 181 passed (39.87 s), including 56 new offline cases. Use python -m pytest -q from the activated project environment. Fixtures use synthetic SQLite data, mock clients and SDK response objects. Tests cover invalid calls, retries, injection, missing years, conflicting metrics, approvals, altered sources, calculations, rankings and fallback. pip check, npm ls, lint, typecheck and production build (4/4 static pages) passed.
+
+Before and after, SQLite integrity ok, zero FK failures, same financial evidence fingerprint and two archive digests. Eight active facts, two reports, 705 pages and 2683 indexed chunks. TestClient verified health, search, PDF retrieval, facts, complete 2025, partial 2024 and unavailable 2023 comparisons.
+
+Live checks used the CLI run function with query_only, Gemini 3.1 Flash-Lite, prompt m5.1, no retries. One models.get plus four generate_content requests. No further model requests after tightening local metric checks. Token columns are input / output / total. Times are milliseconds for provider / tools.
+
+|Public question|Selection and observed result|Evidence|Tokens|Time|
+|---|---|---|---|---|
+|TCS FY2025 revenue|read_facts complete, INR 255324 crore|verified fact 5|1137 / 30 / 1167|5125 / 31|
+|Higher FY2025 percentage revenue growth|compare_companies complete, INFY 6.06%, TCS 5.99%|verified 1, 2, 5, 6|1145 / 37 / 1182|2375 / 16|
+|Infosys FY2020 revenue|read_facts unavailable, missing_current_value|no value or citation|1138 / 30 / 1168|1797 / 0|
+|Infosys FY2025 foreign exchange risk|search_reports complete, extractive only|verified PDF 304 chunk 1154 and PDF 225 chunk 843|1145 / 32 / 1177|1328 / 31|
+
+All invoked verify_citations. Page 304 describes the Group while 225 uses Company wording. Do not merge scopes. 4694 reported tokens, cost unknown. Tests show these routes on these prompts only. Live failure handling and the other tools were tested offline. To repeat a live check after confirming quota, see README.

@@ -49,3 +49,17 @@ HTTP 200 includes companies, fiscal_year, previous_fiscal_year, status, reason, 
 Each company row has company, name, gaps and metrics. Metrics include revenue, previous_revenue, profit, previous_profit, revenue_change, profit_change, revenue_growth, profit_growth, net_margin, previous_net_margin and margin_change. Each entry includes formula_id, formula, status, unit, currency, full Decimal value and display strings, inputs, missing, warnings, reason and explanation. Unavailable values are null. Units are crore (INR), percent or percentage_points. Previous slots use previous_fiscal_year. Each input maps a named slot to a numeric fact ID. Look up its string key in citations to read the Fact fields plus report_year, decision and validation_reason. Open /reports/{report_id}/pdf#page={pdf_page}.
 
 Rankings omit the three previous-year slots. Each contains status (ranked, tie or unavailable), leaders, reason and explanation. Fewer than two comparable values yields no leaders. A higher negative margin change means a smaller decline. No universal score.
+## Day 3 / Module 5
+
+No new HTTP route. CLI --live accepts one question (600 characters by default). Result has live, status, usage and answer. Errors have null answer and a fixed code. Answers carry intent, year, status, missing, rows, rankings, citations, passages and verified. A verified flag indicates checked supporting references, never blanket validation of a document claim. Unavailable data can have no references. A CLI exit of zero indicates a structured outcome, including clarification or unavailable.
+
+|Function|Arguments|Intent|
+|---|---|---|
+|read_facts|company, year, revenue or profit metric|financial_fact_lookup|
+|calculate_metrics|company, year, metric|financial_calculation|
+|compare_companies|two distinct companies, year, optional metric (default all)|company_comparison|
+|search_reports|company, report year, query (1-160 chars, up to 20 words), limit 1-3|document_search|
+|verify_citations|same as read_facts, resolves evidence internally|source_verification|
+|clarify / unsupported|missing field / empty object|clarification_required / unsupported_request|
+
+Use year 1900-9999 and INFY or TCS. Derived metrics are revenue_change, profit_change, revenue_growth, profit_growth, net_margin and margin_change. Returned evidence retains the comparison citation or library Hit shape. No direct source IDs, external URLs, monetary operands or expressions accepted. The verification step operates exclusively on the current tool result. Unknown codes, unexpected fields and multiple calls fail closed.
