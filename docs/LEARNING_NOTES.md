@@ -58,3 +58,10 @@ CSS variables are design tokens. The same issuer colour appears in charts and le
 ## Module 7.1 workspace refinement
 
 Follow a revenue growth click from Compare. The API supplies a display value and source inputs. React opens a drawer showing the formula, the two revenue rows and links to the PDF pages. Formatting groups integer digits with BigInt and keeps fractional digits as text. This avoids rounding money through JavaScript floating point. A missing input stays unavailable. Similarly, a suggestion only edits the question. Submission is a separate action.
+## Module 8 publications
+
+A saved run is like a Java object loaded from storage. The builder converts it to the fields the page needs. For revenue growth, the input numbers point to two reviewed revenue cells. Following those links back to both periods is financial lineage. The service checks the saved calculation with the original formula. It prints the saved result.
+
+Jinja fills HTML placeholders and escapes document text so it cannot become code. Chromium prints the HTML into a real PDF. PyMuPDF checks page count and tests read the text. The stored HTML and PDF freeze the publication even if active sources change. SHA-256 is a fingerprint used to detect changed bytes.
+
+HTTP Content-Type describes the file using the application/pdf MIME type. Content-Disposition suggests viewing inline or saving an attachment. These small files are read and checked before sending bytes. Streaming would send pieces incrementally and would need a separate integrity check first. Browser automation exercises the actual buttons, PDF viewer and download while blocking new research requests.

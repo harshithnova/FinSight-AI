@@ -73,3 +73,18 @@ GET /api/v1/runs/{id} reads a snapshot. GET /api/v1/runs/{id}/events returns seq
 ## Day 4 / Module 7 - Institutional Intelligence
 
 GET /api/v1/runs?page=1&limit=10 uses the existing local research router guard. Page range 1-100000 and limit 1-50. Returns an array ordered by created_at then id descending. Each entry includes run_id, created_at, status, companies, fiscal_year (nullable), metrics, duration_ms, citations (distinct count), documents (search task present). Empty library or exhausted page returns []. No prompts, raw provider payloads or result bodies. Out of range returns 422. Remote access returns 403. No writes to runs or provider calls. Existing UUID detail and events routes unchanged.
+## Module 8 publications
+
+All paths below use /api/v1 and the local research guard. Annual reports retain GET /reports.
+
+|Method and route|Result|
+|---|---|
+|GET /runs/{id}/publication|Eligibility and saved scope with research time|
+|GET /runs/{id}/memo|Printable checked HTML. Reuses archived executive HTML when present|
+|POST /runs/{id}/reports|JSON body `{"report_type":"executive"}` or `{"report_type":"detailed"}`. Returns new or existing metadata|
+|GET /research-reports|All publication metadata newest first. UI filters before paging ten at a time|
+|GET /research-reports/{id}|Title, run, companies, year, timestamps, status, version, size, pages, SHA-256 and links|
+|GET /research-reports/{id}/preview|Inline application/pdf|
+|GET /research-reports/{id}/download|Attachment application/pdf|
+
+Invalid format or UUID returns 422. Unknown resources return 404. Ineligible, inconsistent or oversized memos and integrity conflicts return 409. Missing files return 410. Renderer failure returns 503. The browser can open the PDF separately when embedding is unsupported.

@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
+  FileText,
   LayoutDashboard,
   ChartColumn,
   ScanSearch,
@@ -25,6 +26,7 @@ const routes = [
   ["/research", "AI Research", ScanSearch],
   ["/library", "Document Library", Files],
   ["/history", "Research History", History],
+  ["/reports", "Reports", FileText],
 ] as const;
 const health = () => getHealth(new AbortController().signal);
 function Status() {

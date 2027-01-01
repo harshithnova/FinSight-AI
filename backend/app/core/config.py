@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     def agent_configured(self) -> bool:
         return bool(self.gemini_api_key.get_secret_value().strip())
 
+    generated_dir: Path = Path("data/generated_reports")
     raw_dir: Path = Path("data/raw")
     max_pdf_bytes: int = 104857600
     chunk_size: int = 1200

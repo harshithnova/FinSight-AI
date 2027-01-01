@@ -35,7 +35,10 @@ Built on a1b9732. Module 5 implemented with a typed Gemini CLI and verified thro
 Module 6 and Day 3 development complete. Started from verified origin/main 8a96e8c. Added local multi-step research, history and typed client. Offline suite and live mixed and partial verification passed after a rejected plan. See TESTING for all attempts. The two-hour learning session and viva are pending. No Module 7 or export work.
 ## Day 4 / Module 7 - Institutional Intelligence
 
-Module 7 developed on 6d2d24e. Introduced the Institutional Intelligence workspace across five routes, accessible evidence panels, typed history listing and saved research timelines. Existing financial services and data remain authoritative. See TESTING.md for verification and scope. Module 8 is pending.
+Module 7 developed on 6d2d24e. Introduced the Institutional Intelligence workspace across five routes, accessible evidence panels, typed history listing and saved research timelines. Existing financial services and data remain authoritative. See TESTING.md for verification and scope. Module 8 followed this checkpoint.
 ## Module 7.1 workspace refinement
 
 Refined all five workspace routes and added keyboard commands. Saved research uses the existing events and evidence. No changes to financial data, provider calls, backend contracts or dependencies. Dynamic uploads and new companies remain outside scope.
+## Module 8 publications
+
+Implemented the Module 8 publication service and Reports workspace after the Module 7.1 checkpoint. The saved FY2025 growth and margin comparison produced an A4 memo and a three-page detailed report. Financial approvals, annual reports and research runs remain unchanged. Day 4 learning review and viva are still open.

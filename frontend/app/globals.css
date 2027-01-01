@@ -1706,3 +1706,35 @@ mark {
 :root {
   --series: #6957ac;
 }
+.pubRow,
+.pubLinks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pubRow {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.pubRow p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+.pubViewer {
+  width: 100%;
+  height: 75vh;
+  border: 1px solid var(--line);
+}
+.runMeta select {
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  .pubViewer {
+    height: 55vh;
+  }
+  .pubLinks {
+    gap: 12px;
+  }
+}

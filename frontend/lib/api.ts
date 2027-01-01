@@ -280,3 +280,50 @@ export type Summary = {
 };
 export const recent = (page = 1, limit = 10) =>
   researchJson<Summary[]>("runs?page=" + page + "&limit=" + limit);
+export type Format = "executive" | "detailed";
+export type PublicationScope = {
+  run_id: string;
+  title: string;
+  year: number;
+  companies: string[];
+  status: "partial" | "complete";
+  researched_at: string;
+};
+export type Publication = PublicationScope & {
+  id: string;
+  report_type: Format;
+  created_at: string;
+  file_size: number;
+  page_count: number;
+  preview_url: string;
+  download_url: string;
+};
+export const publications = () =>
+  researchJson<Publication[]>("research-reports");
+export const publication = (id: string) =>
+  researchJson<Publication>("research-reports/" + encodeURIComponent(id));
+export const eligibility = (id: string) =>
+  researchJson<PublicationScope>(
+    "runs/" + encodeURIComponent(id) + "/publication",
+  );
+export async function publish(
+  id: string,
+  report_type: Format,
+): Promise<Publication> {
+  const response = await fetch(
+    base + "/api/v1/runs/" + encodeURIComponent(id) + "/reports",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ report_type }),
+      signal: AbortSignal.timeout(90000),
+    },
+  );
+  if (!response.ok)
+    throw Error(
+      response.status === 409
+        ? "Cannot verify the publication or fit the memo. Check sources or try detailed format."
+        : "Publication unavailable. Check the local service and retry.",
+    );
+  return response.json();
+}

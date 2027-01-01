@@ -164,3 +164,16 @@ Use one March year and named issuers or explicit filters. Check missing, warning
 Start the loopback backend and run npm.cmd --prefix frontend ci followed by npm.cmd --prefix frontend run dev. Open http://localhost:3000. Overview and Compare use approved data from the local library. Choose a value to inspect the formula and PDF evidence. Use Research History to reopen a run without another model request. Only deliberate research submission sends a question to the configured provider. Use public questions. System status and Swagger are available in navigation.
 
 See docs/DESIGN_SYSTEM.md for the UI rules and docs/TESTING.md for browser checks. The presentation layer needs a populated local database for the historical results. No export implementation yet.
+## Module 8 publications
+
+Open Research History, select a complete or useful partial run, choose Executive memo or Detailed report and select Generate report. The Reports workspace at /reports lists saved publications with preview, download and a link back to research. Generation is local and makes no provider call.
+
+From the project root in PowerShell, install the pinned requirements and matching Chromium runtime once.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Use the existing startup commands. GENERATED_DIR defaults to data/generated_reports relative to the project. Keep the database and PDF directory together in private backups. Local Windows storage must support hard links. Chromium uses local fonts. Verify the rupee glyph on new hosts.

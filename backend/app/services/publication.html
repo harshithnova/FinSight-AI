@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>{{ m.title }}</title>
+<style>
+@page{size:A4;margin:15mm 17mm 17mm;@bottom-left{content:"FinSight AI    /    Institutional Intelligence";font:9pt Arial;color:#526378}@bottom-right{content:counter(page) "    /    " counter(pages);font:9pt Arial}}
+*{box-sizing:border-box;print-color-adjust:exact}
+body{max-width:176mm;margin:auto;color:#142941;font:10.5pt/1.4 Arial;overflow-wrap:anywhere}
+header,footer,.bar{display:flex;justify-content:space-between;align-items:center}
+header{border-bottom:2pt solid #0c8278;padding-bottom:8pt}
+strong{font-size:15pt;letter-spacing:-.6pt} strong svg{vertical-align:middle}
+b, a, h2{color:#006d66} a{text-underline-offset:2pt}
+h1{font-size:23pt;letter-spacing:-.6pt;margin:12pt 0 1pt}
+h2{font-size:13pt;margin:10pt 0 5pt;break-after:avoid}
+p{margin:4pt 0} small,footer,.ref{font-size:9pt;color:#455970}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th,td{padding:3pt 5pt;border-bottom:1px solid #d8e1e8;text-align:left}
+th{background:#eff5f6}td:nth-child(3),th:nth-child(3){text-align:right;font-weight:bold}
+tr,.bar,.ref,.chart,.quote,footer{break-inside:avoid}
+.bar{font-size:10pt;margin:4pt 0}.bar span{width:80pt;text-align:right}
+.chart{margin:9pt 0;border-left:2pt solid #08877c;padding:3pt 10pt;background:#f6f9fb}
+.warn{border-left:3pt solid #af6812;background:#fff5e3;padding:6pt;color:#714313}
+footer{margin-top:10pt;padding-top:6pt;border-top:1pt solid #adc2ca}
+.next{break-before:page}.ref{margin:3pt 0}.quote{margin:8pt 0}
+@media screen{body{padding:20px 0}}
+{% if memo %}body{font:10pt/1.3 Arial}.ref{font-size:8.6pt}.quote{margin:5pt 0}{% else %}.ref{margin:9pt 0}td{padding:6pt}.quote{font:10.5pt/1.4 Arial}{% endif %}</style></head><body>
+{% macro brand(section) %}
+<header><strong><svg width="25" height="26" viewBox="0 0 33 34"><path fill="#0d9185" d="M1 8L18 0H32L15 8ZM1 12L10 8V30L1 34Z"/><path fill="#142941" d="M14 12L30 5V13L14 20ZM14 24L23 20V26L14 30Z"/></svg> FinSight <b>AI</b></strong>
+<small>{{ section }} &nbsp; / &nbsp; {{ m.id[:8]|upper }}</small></header>
+{% endmacro %}
+{{ brand('EXECUTIVE MEMO' if memo else 'FINANCIAL RESEARCH') }}
+<h1>{{ m.title }}</h1>
+<p>{{ names|join("  /  ") }}</p>
+<small>Research {{ m.researched_at[:10] }} · Published {{ m.created_at[:10] }} · {{ m.status|upper }}{% if rows %} · Consolidated · INR crore{% endif %}</small>
+{% if gaps or m.status=='partial' %}<p class="warn">Incomplete coverage · {{ gaps|join(' · ')|replace('_',' ') }}</p>{% endif %}
+{% if rows %}
+<h2>Executive findings</h2>
+{% for label,group in visible|groupby('label') %}
+<p><b>{{ label }}</b> &nbsp; {% for r in group %}{{ r.company }} {{ r.shown }} <small>[{{ r.links|join(', ') }}]</small>{% if not loop.last %} &nbsp; / &nbsp; {% endif %}{% endfor %}</p>
+{% endfor %}
+<h2>Financial performance</h2>
+<table><thead><tr><th>Measure</th><th>Company</th><th>Result</th><th>Rank</th><th>Inputs</th></tr></thead>
+<tbody>{% for r in visible %}<tr><td>{{ r.label }}</td><td>{{ r.company }}</td><td>{{ r.shown }}</td><td>{{ r.lead or '—' }}</td><td>[{{ r.links|join(', ') }}]</td></tr>{% endfor %}</tbody></table>
+<div class="chart"><b>{{ bars[0].row.label }}</b> &nbsp; <small>Bar origin at zero · FY{{ m.year }}</small>
+{% for bar in bars %}
+<div class="bar">{{ bar.row.company }}
+<svg width="375" height="18" viewBox="-1 0 302 18" preserveAspectRatio="none"><rect x="{{ bar.x }}" y="2" width="{{ bar.width }}" height="14" fill="{{ bar.color }}"/><path d="M{{ bar.zero }} 0v18" stroke="#142941"/></svg>
+<span>{{ bar.row.shown }} [{{ bar.row.links|join(',') }}]</span></div>{% endfor %}</div>
+{% if not memo %}
+<h2>Calculation methodology</h2>
+{% for r in rows|unique(attribute='label') %}<p><b>{{ r.label }}</b> &nbsp; {{ r.formula|replace('_',' ') }}</p>{% endfor %}
+<p>{% if rows|selectattr('lead')|list %}Rankings use unrounded results.{% endif %} Input numbers in the table refer to the source register in formula order.</p>
+<h2>Supporting inputs</h2>
+{% for s in sources if s.money %}<p>[{{ s.n }}] {{ s.ref.company }} · {{ s.ref.raw_label }} · FY{{ s.ref.fiscal_year }} &nbsp; <b>{{ s.money }}</b></p>{% endfor %}
+{% endif %}{% endif %}
+{% if excerpts %}
+{% if not memo and rows %}<div class="next">{{ brand('REPORT EXCERPTS') }}</div>{% endif %}
+<h2>Business risks and disclosures</h2>
+<small>Management commentary · Selected report text, not measured performance</small>
+{% for e in excerpts %}{% if not memo or e.n in selected %}
+<div class="quote"><b>{{ e.company }} [{{ e.n }}]</b> &nbsp; {{ e.text|truncate(130,False,'…',0) if memo else e.text }}</div>
+{% endif %}{% endfor %}{% endif %}
+{% if not memo and rows and excerpts %}<div class="next">{{ brand('SOURCE REGISTER') }}</div>{% endif %}
+<h2>Sources and limitations</h2>
+{% for s in sources if not memo or s.n in selected %}{% set r=s.ref %}
+<div class="ref">[{{ s.n }}] <a href="{{ r.source_url }}#page={{ r.pdf_page }}">{{ r.company }} FY{{ r.report_year }} report</a> · PDF {{ r.pdf_page }}{% if r.printed_page %} / print {{ r.printed_page }}{% endif %}
+{% if s.money %} · {{ r.raw_label }} FY{{ r.fiscal_year }} · {{ s.money }}{% else %} · Passage {{ r.chunk_id }}{% endif %}
+{% if not memo %}<br>Report {{ r.report_id }} · SHA-256 {{ s.sha[:24] }}…{% if s.money %} · Fact {{ r.fact_id }} · {{ r.scope }} · {{ r.currency }} {{ r.unit }}{% endif %}{% endif %}</div>
+{% endfor %}
+{% if warnings %}<p><small>Evidence notes · {{ warnings|join(', ')|replace('_',' ') }}</small></p>{% endif %}
+<p><small>{{ limits|join(' ') }} {% if memo %}See the saved research for full findings and methods.{% endif %}</small></p>
+<footer>Historical research only. No investment advice.<span>FinSight AI · {{ m.version }}</span></footer>
+</body></html>

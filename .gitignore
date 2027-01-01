@@ -32,3 +32,5 @@ reports/
 /frontend/AGENTS.md
 *.part
 *.tmp
+data/generated_reports/
+!frontend/app/reports/

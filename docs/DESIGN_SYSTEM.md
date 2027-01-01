@@ -8,3 +8,6 @@ Use zero-based bars with signed ranges for changes, no interpolation or secondar
 ## Module 7.1 workspace refinement
 
 Use the company summaries and API rankings for the first scan. Keep the smaller snapshot below the chart and recent runs. Compare puts aligned financial rows first. Preserve two decimal places for rates and distinguish percentage points. Use issuer CSS variables for series colours and a neutral fallback for unmapped codes. On phones, scroll wide tables inside their containers. Keep original PDF actions with each input in the evidence drawer.
+## Module 8 publications
+
+Use A4 portrait, navy text, teal rules, FinSight mark, numbered source links and page counters. Preserve Indian currency grouping, percent and percentage points. Vector bars scale from zero with a central baseline for negative data. Include company names and numeric labels for grayscale. Reports is distinct from original documents and research history. Mobile readers can open or download the file directly.

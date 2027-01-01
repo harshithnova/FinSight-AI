@@ -51,3 +51,6 @@ Saved titles describe normalized scope because original questions are intentiona
 ## Module 7.1 workspace refinement
 
 Keep financial ranking and arithmetic on the server. Use a native dialog for command navigation. Derive library and history options from responses and constrain comparison to the supported pair. Load saved summaries in batches for cross-page filtering because the existing endpoint lacks full search filters. This increases initial history traffic as the archive grows. Consider server-side filtering before scaling.
+## Module 8 publications
+
+Playwright 1.60.0 prints selectable HTML and SVG in Chromium. Jinja2 3.1.6 provides strict variables and automatic escaping. This shares a layout with printable HTML at the cost of a browser installation. Existing PyMuPDF verifies output. Memo retries reduce metric groups, keeping company comparisons together. If essential content cannot fit, publication fails clearly. Change the template version when changing published layouts. Before multi-user deployment add authentication, per-user storage, retention, bounded job scheduling and server pagination.

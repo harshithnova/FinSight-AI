@@ -19,3 +19,6 @@ Local research now supports bounded English requests for reviewed amounts, calcu
 ## Day 4 / Module 7 - Institutional Intelligence
 
 Default route now shows the historical executive overview with separate issuer summaries, real saved research when present, period selection and grouped financial bars. Compare offers all eleven financial rows. AI Research and History expose bounded research and evidence. The library keeps quoted FTS and original PDF navigation. The product remains for historical analysis. Memo export and a production authentication layer remain outside this module.
+## Module 8 publications
+
+Executive A4 and detailed publications are available from saved, supported complete and partial research. Missing inputs remain visible. The original run supplies the objective through its scope, metrics and requested reports. The publication excludes raw prompts, provider logs and additional inference. Document-only runs have no financial chart.

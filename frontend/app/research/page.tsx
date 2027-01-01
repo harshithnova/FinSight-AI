@@ -1,4 +1,5 @@
 ﻿"use client";
+import { Actions } from "../reports/actions";
 import { duration, isCode, pair } from "../ui/format";
 import {
   Suspense,
@@ -136,6 +137,7 @@ function Findings({ r }: { r: ResearchRun }) {
             ))}
           </div>
         </section>
+        <Actions key={r.run_id} run={r} />
         <Timeline id={r.run_id} />
       </div>
       <div className="stack results">

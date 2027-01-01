@@ -142,3 +142,16 @@
 - ui/shell.tsx owns keyboard commands and dialogs. ui/history.tsx filters and pages saved summaries.
 - research/page.tsx handles suggestions, validation, results and recorded events. library/page.tsx renders reports and highlights matches as text. globals.css defines responsive layouts.
 - frontend/tests/workspace.py exercises browser flows with intercepted submissions.
+## Module 8 publications
+
+|File|Responsibility and caller|
+|---|---|
+|backend/app/api/publications.py|Registered by main.py. Uses the existing DB dependency, research guard and Result model to validate requests and serve PDFs.|
+|backend/app/services/publication.py|Called during API preparation. Checks historical citations, reviewed evidence, Module 4 formulas and rankings, then assembles display rows and chart scales.|
+|backend/app/services/renderer.py|Called by composition. Uses Jinja, Playwright Chromium and PyMuPDF to print and verify.|
+|backend/app/services/publication.html|Autoescaped shared print template loaded by renderer. Includes conditional tables, vector chart, disclosures and sources.|
+|backend/app/db/publications.py|API storage layer. Initializes the archive schema, checks SHA-256 and publishes files without replacement.|
+|frontend/app/reports/actions.tsx|Research results use this component and lib/api.ts for eligibility, formats, submission, retry and publication links.|
+|frontend/app/reports/page.tsx|Shell destination. Uses typed metadata and shared controls for library, search, pagination and PDF preview.|
+|backend/tests/test_publications.py|pytest synthetic research fixtures exercise storage, evidence, rendering and API errors.|
+|frontend/tests/publications.py|Standalone Playwright check against local saved runs. Generates or reuses real exports and blocks research submission.|
