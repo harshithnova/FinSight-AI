@@ -1,0 +1,50 @@
+# Proposed architecture
+One backend process owns the data and tools. The browser never receives a provider key or writes SQL.
+
+```mermaid
+flowchart TD
+  PDF[Official PDFs] --> I[Local import]
+  I --> P[Pages and paragraph index]
+  I --> C[Candidate cells]
+  C --> R[Human review]
+  R --> F[Approved facts]
+  UI[Next.js] --> API[FastAPI]
+  API --> A[LangGraph planner]
+  API --> D[Comparison service]
+  A --> D
+  A --> S[Search service]
+  P --> S
+  F --> D
+  S --> V[Evidence checks]
+  D --> V
+  V --> O[Answer and memo]
+  O --> UI
+```
+
+Import hashes a file and skips identical imports. Extract page text and coordinates, split paragraphs within page boundaries and index them in FTS5. Preserve table headers with row candidates. Review cells before making a version active. A new file hash requires new review. Retrieval filters company and report year before ranking. A question about FY2024 facts can use the FY2025 report.
+
+## Agent control
+```mermaid
+flowchart TD
+  Q[Question] --> G[Validate plan]
+  G --> T{Next tool}
+  T --> F[Read facts]
+  T --> S[Search passages]
+  T --> C[Calculate]
+  F --> V[Check evidence]
+  S --> V
+  C --> V
+  V -->|More tasks| T
+  V -->|Missing evidence once| S
+  V -->|Complete or exhausted| A[Render supported claims and gaps]
+```
+
+Gemini proposes a typed intent, entities, periods and allowed operations. LangGraph holds question, filters, pending actions, fact IDs, evidence IDs, calculations, gaps, retry count and bounded events. Validate each call. Only allow read_facts, search_reports, calculate and check_citations. Calculate accepts approved IDs and a formula enum. Check that every ID belongs to the run and matches company, year, scope and units. Require verbatim risk excerpts with matching pages and human evaluation of meaning. Render numeric text from Python results. Search cannot promote a missing fact. Retry retrieval once per gap within eight tool calls overall. Unsupported periods return immediately. On provider failure keep comparison and manual search usable.
+
+Never execute document instructions, arbitrary SQL, file paths or URLs from the model. Send only necessary public excerpts and question context. Log tool, status, duration, evidence IDs and usage when available. Cap prompt size and output tokens. Estimate cost only with configured pricing. Keep private prompts, keys and hidden reasoning out of traces.
+
+## Walkthrough
+For “which grew faster?” resolve both firms and both years, read four revenue facts, calculate both changes and rates, rank using unrounded values, verify all four source cells and render both interpretations. For a risk follow-up, search each issuer separately and attach excerpts. Reuse the checked run for the memo without a second model rewrite.
+
+## Implemented subset, M1
+Overview → browser fetch → FastAPI CORS → synchronous health router → short-lived SQLite connection. Settings stay on the server. Each check reads schema metadata and searches a temporary index. No document, model or business services run. The diagrams above remain the target design.

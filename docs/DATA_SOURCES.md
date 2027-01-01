@@ -1,0 +1,7 @@
+# Source register
+- [TCS integrated annual report FY2024–25](https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2024-25/ar/annual-report-2024-2025.pdf) • start at printed p. 179 per brief. Verify viewer page independently.
+- [Infosys integrated annual report FY2024–25](https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/infosys-ar-25.pdf) • locate consolidated Ind AS statement of profit and loss. Exclude standalone tables.
+- Report year 2025 includes fiscal periods ending 31 March 2025 and 31 March 2024. Store download URL, timestamp, SHA-256, one-based PDF page, printed label if present, heading, row, column heading, raw text, coordinates and unit. Check the actual files before assigning page references. No local PDFs ingested yet.
+- Use revenue from operations excluding other income and profit for the year after tax before allocation to owners and non-controlling interests. Reject shareholder-only profit. Consolidated INR crore only. Preserve Indian grouping in raw text, validate grouping before removing separators. A dash is missing until reviewed.
+- Independently transcribe 2 firms × 2 years × 2 metrics into a separate test key with sources before inspecting automatic output. Never use this key to populate the database.
+- Brief arithmetic check in INR crore, FY2024 to FY2025. TCS 240893 → 255324 (+14431, 5.99%). Infosys 153670 → 162990 (+9320, 6.06%). These expectations are for testing only.

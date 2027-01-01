@@ -1,0 +1,11 @@
+# Project status
+Phase 0 • proposal awaiting approval. Read the three-page brief and workflow instructions. Prepared project rules, contracts, learning plan and evaluation design. Recomputed the two growth examples from brief inputs. No application implementation, environment installation, ingestion, model calls, application tests or evaluation scores yet.
+
+Constraints include unverified PDF page mapping, manual answer key pending, provider access untested and no designated GitHub remote. This planning workspace is separate from the user's Windows VS Code checkout.
+
+Next after approval: M1 prerequisites and guided setup. For each module record date, scope, files, actual commands and results, failures, fixes, technical debt, checkpoint and next task. Record the commit hash in the completion report and at the next documentation update.
+
+## 2027-01-01 | Day 1, Module 1
+Phase 0 approved. This entry supersedes the planning status. Implemented local environment, API, SQLite diagnostics, responsive overview, tests and setup guide in the Windows checkout. See FILE_MAP and TESTING. Git main initialized for harshithnova/FinSight-AI. Checkpoint and remote outcome in the completion report.
+
+Review pending. Reserve 40 minutes for files and architecture, 30 for debugging, 30 for viva and exercise and 20 for documentation and next steps. Module 2 remains unstarted. No reports, evaluation, provider access or AI implementation.

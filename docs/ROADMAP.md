@@ -1,0 +1,12 @@
+# Five days • 52 hours including ten hours of learning
+Each module consumes the previous checkpoint. Stop for review before starting the next. Time boxes include testing and documentation.
+
+|Day|Modules in order|Exit check|
+|---|---|---|
+|1 • 11h|M1 setup 3h → M2 ingestion and search 6h → review 2h|API health, frontend shell, FTS5 and provider access check. Both PDFs searchable and exact pages open. Freeze independent key before M3|
+|2 • 11h|M3 extract and review 5h → M4 comparison 4h → review 2h|Save raw score first. Verify eight facts and test comparison API including missing inputs|
+|3 • 10h|M5 typed tools 3h → M6 agent 5h → review 2h|Trace a mixed question, a risk lookup and an unavailable year. Verify bounded retries and provider fallback|
+|4 • 10h|M7 comparison, sources and research views 5h → M8 memo 3h → review 2h|Trace a chart value to a page and print one page with cited commentary|
+|5 • 10h|M9 evaluation and fixes 5h → M10 release and demo 3h → review 2h|Reproduce from clean checkout, record scores and failures, README, CI if available, rehearsal and evidence-based resume bullets|
+
+Every review reserves 40 minutes for important files and architecture, 30 for test failures and debugging, 30 for viva and exercise, 20 for progress and next steps. If behind, cut separate pages, animations, hosting and Docker first. If parsing stalls, preserve failed predictions and review manually. If model access fails, deliver the deterministic comparison and explicitly mark the agent incomplete.

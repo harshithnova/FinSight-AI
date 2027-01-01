@@ -1,0 +1,45 @@
+﻿@import "tailwindcss";
+
+body { background:#f5f8fa; color:#112b46; font:16px/1.5 "Segoe UI",Arial,sans-serif }
+header,.panel { background:white; border-bottom:1px solid #dfe7ed }
+nav,main { width:min(92%,960px); margin:auto }
+nav { height:76px }
+.brand { font-weight:750; font-size:23px; letter-spacing:-1px }
+.logo { background:#102d48; display:flex; align-items:end; gap:3px; padding:9px; border-radius:10px }
+.logo i { background:#59e0cb; width:5px; height:10px; transform:skewY(-22deg) }
+.logo i:nth-child(2) { height:16px }
+.logo i:last-child { height:22px; background:white }
+.docs,button { font-weight:600; color:#006d68; font-size:14px }
+.docs:hover { text-decoration:underline }
+.hero { margin:36px 0 24px; position:relative; overflow:hidden; border-radius:18px; background:linear-gradient(110deg,#102942 40%,#11515b); color:white; padding:38px }
+.art { position:absolute; right:11%; top:50% }
+.art i { position:absolute; width:190px; height:330px; border:1px solid #65dcc591; border-radius:45px; transform-origin:0 0; top:-130px }
+small { font-size:11px; text-transform:uppercase; letter-spacing:2px; font-weight:700; color:#08756f }
+.hero small { color:#7de2d1 }
+h1 { font-size:clamp(28px,5vw,42px); line-height:1.2; font-weight:650; letter-spacing:-1.5px; margin:10px 0 }
+.hero p { color:#d2e2ec; max-width:60% }
+.panel { padding:24px 32px 6px; border:1px solid #dde6ec; border-radius:18px; box-shadow:0 4px 14px #112b4605 }
+h2 { font-size:21px; font-weight:650; letter-spacing:-.5px }
+button { display:flex; align-items:center; gap:7px; padding:8px 14px; border:1px solid #bddad7; border-radius:9px; cursor:pointer }
+button:hover { background:#eefaf8 }
+button svg { width:17px }
+.panel>div:first-child { margin-bottom:20px }
+.row { padding:18px 0; border-top:1px solid #e6edf1 }
+.icon { padding:12px; background:#eff5f8; border-radius:12px; color:#335772 }
+.row p,footer { font-size:14px; color:#576d80 }
+.pill { font-size:13px; font-weight:600; color:#516477; background:#eff3f7; padding:5px 12px; border-radius:24px }
+.pill:before { content:""; display:inline-block; width:7px; height:7px; background:currentColor; border-radius:50%; margin-right:7px }
+[data-state=Available],[data-state=Configured],[data-state=Connected] { background:#e3f8f2; color:#006958 }
+.error,[data-state=Unavailable],[data-state=Unverified] { color:#993623; background:#fff1eb }
+.error { padding:12px }
+footer { padding:24px 4px }
+@media(max-width:760px) {
+  .art,footer b { display:none }
+  .hero p { max-width:none }
+  .hero { margin-top:18px; padding:24px }
+  .panel { padding:16px 14px 0 }
+  .row { gap:8px; font-size:14px }
+  .pill { font-size:12px; padding:5px 8px }
+  .icon { padding:6px }
+}
+@media(max-width:410px) { .icon { display:none } }

@@ -1,0 +1,15 @@
+# Proposed decisions
+|Choice|How it helps and trade-off|
+|---|---|
+|Python 3.12, FastAPI, Uvicorn, Pydantic|Uvicorn serves HTTP, FastAPI maps routes to functions and Pydantic validates typed inputs and tool outputs. More structure than plain Flask|
+|SQLite, sqlite3 and FTS5|One local file for joins and keyword search. Use parameterized SQL and transactions. Check FTS5 support on Windows. Defer SQLAlchemy and PostgreSQL until concurrency or migrations justify them. Keyword search misses synonyms, so try curated alternate terms once before considering vectors|
+|PyMuPDF|Extract page text and positions with one parser. Add pdfplumber only if coordinates fail. No pandas for eight values. Review licensing before distribution|
+|Python Decimal|Compute with decimal arithmetic and round only for display. Model arithmetic is difficult to audit|
+|LangGraph and Gemini via google-genai|One stateful workflow with conditional tools, validation and a retry limit. More setup than fixed routing, but supports mixed questions. Check provider access on day one. Keep model configurable|
+|Next.js, React, TypeScript, Tailwind and Recharts|Routes and components share typed data and styles. Recharts builds grouped bars. More setup than Streamlit, better control of the source drawer. Use native accessible controls first, defer shadcn/ui|
+|Browser print styles|Save a checked HTML memo as PDF with no rendering server. Test A4 pagination in the demo browser|
+|pytest and HTTPX|Test calculations, fixtures and FastAPI routes without a live provider. Use frontend lint, type check, build and manual browser checks|
+|GitHub Actions, optional Docker|Run offline checks in CI when a remote exists. Containerize only after local setup works. Defer hosting if storage or secrets are unresolved|
+
+## M1 adopted
+Use pydantic-settings for environment precedence, typed paths and secret masking. Use explicit connection closing because sqlite3 transaction context alone leaves connections open. Keep missing FTS5 visible separately from connectivity. Use native fetch with runtime validation and cancellation to handle malformed or stale responses. Use system fonts for offline builds. Defer live provider verification per Module 1 scope.

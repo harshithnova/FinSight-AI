@@ -1,0 +1,27 @@
+# Evaluation protocol • no results yet
+Freeze an independently checked answer key outside runtime. Score each expected company, metric and period once. Require exact value, correct scope, unit, header and source page. Missing, ambiguous or duplicate unresolved cells fail. Record raw correct / 8 before review and reviewed correct / 8 separately. Report wrong cells and corrections. Target 8/8 reviewed. This tiny benchmark cannot establish general accuracy.
+
+Use Decimal for growth = 100 × (current / prior − 1), change = current − prior and margin = 100 × group profit / revenue. Round to two decimals only for display. Test reversed columns, Indian separators, wrong units, other income, standalone rows, shareholder profit, missing profit, zero denominator, missing prior year, ties and mismatched periods. Check duplicate import, exact page links, malformed filters and empty results.
+
+## Ten supported questions
+1. What was TCS FY2025 revenue?
+2. What was Infosys FY2024 revenue?
+3. Which had higher FY2025 revenue?
+4. Which added more INR crore year over year?
+5. Which had the higher percentage growth?
+6. What was TCS FY2025 group profit?
+7. What was Infosys FY2024 group profit?
+8. Compare FY2025 net margins.
+9. What business risk did TCS describe in its FY2025 report?
+10. What risk did Infosys describe and how did its revenue change?
+
+Manually open every cited page. Score a question supported only if complete and every material claim has matching evidence, including both years for growth. Report supported questions / 10 and supported claims / total claims. Count abstentions on supported questions as failures. Target 10/10. Record model, prompts, hashes, runtime, tool calls, retry counts and available token usage. Compare expected routes with observed tools.
+
+Separately test FY2023 revenue, FY2024 growth lacking FY2023, unindexed company and missing profit for honest abstention. Inject harmless instruction-like document text into a fixture and verify it cannot control tools. Simulate invalid model output, timeout and repeated empty search. Verify caps and sanitized logs. Run offline pytest, UI checks and a separate live smoke test. Manually trace a figure, open the correct page and inspect A4 print preview.
+
+## 2027-01-01 | Module 1 results
+From the root, .venv Python pip check and direct imports passed after installation finished. python -m pytest -q in the virtual environment passed 6 tests covering exact JSON, OpenAPI, key handling, SQLite and FTS5, closure and foreign keys, corrupt database recovery, degraded search and CORS. Starlette warns about future HTTPX TestClient support.
+
+In frontend, npm ls --depth=0 listed all direct packages and extraneous @emnapi/runtime and tslib. npm warned about ESLint 9 support. Installed React, import and accessibility plugins exclude ESLint 10. npm run lint and npm run typecheck produced no diagnostics. npm run build succeeded.
+
+Live /docs returned 200. Local Playwright Chromium received 200 for overview and health, showed Connected, Available twice and Not configured. Simulated network loss on Refresh produced Unverified and three Unknown states. Retry after reconnect fetched 200 and restored Connected. No horizontal overflow at 320, 375, 768 or 1280 pixels. Used UTF-8 console output after an initial Windows logging encoding error. Browser check was ad hoc. Financial evaluation remains pending.

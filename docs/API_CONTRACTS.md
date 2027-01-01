@@ -1,0 +1,26 @@
+# Proposed HTTP contracts
+Base /api/v1. JSON unless specified. Fiscal years are integers denoting March year-end. Company codes TCS and INFY. All examples describe planned behavior.
+
+|Method and path|Input|Success|
+|---|---|---|
+|GET /health|none|status, db, fts5, agent_configured|
+|GET /companies|none|items with code, name and available periods|
+|GET /reports|optional company|items with id, company, report_year, url, sha256|
+|GET /reports/{id}/pdf|known report ID only|application/pdf. Viewer appends #page=N|
+|GET /search|q, company, report_year, limit 1–10|ranked excerpts with citation objects|
+|GET /facts|company, fiscal_year|reviewed facts with metric, value, unit, scope and citation|
+|GET /compare|companies=TCS,INFY and fiscal_year=2025|rows, changes, growth, margins, rankings, citations and gaps|
+|POST /research|JSON question, companies array, fiscal_year|run_id, status, claims, calculations, citations, gaps|
+|GET /runs/{id}/events|run ID|ordered tool events with status and timing|
+|GET /runs/{id}/memo|checked run ID|printable one-page HTML with sources and limitations|
+
+Citation fields include id, report_id, source_url, company, report_year, pdf_page, printed_page (nullable), excerpt and optional fact_id, raw_label, year_header, raw_value, bbox. Calculations return formula, input IDs, citation IDs, decimal string value and display unit. A claim carries text, kind and citation IDs. Distinguish measured results and management statements.
+
+Example request to POST /research
+```json
+{"question":"Which company grew faster?","companies":["TCS","INFY"],"fiscal_year":2025}
+```
+Missing data is a valid response with status partial or unavailable, null affected values and explicit gaps. Never coerce to zero. Empty search returns an empty list. Use 404 for unknown resources, 422 for malformed filters, 409 for an unfinished memo and 503 for provider outage. Error body contains code, message and request_id. Ingestion and review are local commands only.
+
+## Implemented in M1
+GET /api/v1/health takes no arguments. HTTP 200 returns {"status":"ok","db":"ok","fts5":true,"agent_configured":false} with the final flag reflecting a nonblank key. Missing FTS5 yields status degraded and fts5 false. Database errors return HTTP 503 with code database_unavailable, safe message and request_id. The client treats missing checks as unknown. Other routes above are planned.

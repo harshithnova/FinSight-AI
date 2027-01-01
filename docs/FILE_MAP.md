@@ -1,0 +1,54 @@
+# File map
+|Current path|Purpose and consumer|
+|---|---|
+|AGENTS.md|Permanent rules read by Codex before each module|
+|.gitignore|Git exclusions for local state and secrets|
+|docs/PROJECT_SPEC.md|Product scope drives roadmap and acceptance|
+|docs/ARCHITECTURE.md|Data and control flow used by API and agent|
+|docs/ROADMAP.md|Module order and exit checks drive progress|
+|docs/PROGRESS.md|Current evidence and blockers read at startup|
+|docs/FILE_MAP.md|This index, updated with each changed responsibility|
+|docs/API_CONTRACTS.md|Shared backend and frontend shapes derived from schema|
+|docs/DATABASE.md|Relationships for import, review and retrieval|
+|docs/DECISIONS.md|Reasons and alternatives for dependency reviews|
+|docs/DATA_SOURCES.md|Official inputs and normalization rules for import and testing|
+|docs/LEARNING_NOTES.md|Concepts for daily review based on implemented modules|
+|docs/INTERVIEW.md|Viva and demo built from learning and measured results|
+|docs/TESTING.md|Acceptance cases and scoring used at module gates|
+
+## Proposed paths only
+|Path|Depends on and serves|
+|---|---|
+|backend/app/main.py and api/|Wire settings and routes to services for the browser|
+|backend/app/db/|SQLite schema and repositories used by ingestion and tools|
+|backend/app/ingestion/|Reads data/raw and writes pages, chunks and candidates via db|
+|backend/app/services/|Review, search, finance and evidence checks shared by routes and tools|
+|backend/app/agent/|State, planner and tools call services and produce verified runs|
+|backend/tests/ and eval/|Offline tests, isolated key, question set and scoring|
+|frontend/app/|Compare, research, sources and print routes use shared components|
+|frontend/components/ and frontend/lib/api.ts|Chart, evidence and typed HTTP client consume API contracts|
+|backend/requirements.txt and frontend/package*.json|Runtime and test dependency manifests for setup and CI|
+|.env.example and README.md|Placeholder settings and verified Windows setup steps|
+|.github/workflows/|Offline checks after local verification|
+
+## Implemented in M1 (supersedes corresponding proposals)
+
+|Path|Dependencies and use|
+|---|---|
+|README.md|Setup, run and check commands using both manifests|
+|backend/requirements.txt|Direct versions for pip in .venv|
+|backend/.env.example and frontend/.env.example|Defaults for Settings and the browser client respectively|
+|backend/app/core/config.py|Pydantic Settings resolves the root and reads server configuration|
+|backend/app/main.py|Uvicorn imports app. create_app wires Settings, CORS and router for tests and local use|
+|backend/app/api/health.py|FastAPI router uses probe and Pydantic models to return health or a safe failure|
+|backend/app/db/connection.py|sqlite3 connection lifetime, schema and FTS5 checks used by health|
+|backend/tests/test_health.py|pytest fixtures and HTTPX TestClient exercise app and database|
+|frontend/package.json and package-lock.json|npm scripts, direct versions and resolved tree for ci|
+|frontend/app/layout.tsx|Next root document loads globals.css|
+|frontend/app/globals.css|Tailwind and responsive shell styles for layout and page|
+|frontend/app/page.tsx|React state and effect render health from lib/api.ts and handle retry|
+|frontend/lib/api.ts|Browser fetch validates API JSON and applies a timeout|
+|frontend/next.config.ts|Next development display settings|
+|frontend/tsconfig.json|TypeScript strict compiler options used by Next and tsc|
+|frontend/postcss.config.mjs|PostCSS loads Tailwind for Next|
+|frontend/eslint.config.mjs|ESLint runs Next and TypeScript rules|
