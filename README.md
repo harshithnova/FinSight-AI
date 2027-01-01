@@ -177,3 +177,6 @@ From the project root in PowerShell, install the pinned requirements and matchin
 ```
 
 Use the existing startup commands. GENERATED_DIR defaults to data/generated_reports relative to the project. Keep the database and PDF directory together in private backups. Local Windows storage must support hard links. Chromium uses local fonts. Verify the rupee glyph on new hosts.
+## Module 8.1 report quality
+
+The Reports library shows template versions. Generate from the original research again to obtain version 1.1. The archive keeps existing version 1.0 PDFs. An evidence gap means the saved text does not support a reliable quotation.

@@ -5,7 +5,8 @@ import pymupdf
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from playwright.sync_api import sync_playwright
 
-from .publication import PublicationError
+from .publication import PublicationError, chart
+from .insights import comparisons, risks
 
 templates = Environment(loader=FileSystemLoader(Path(__file__).parent),
                         autoescape=True, undefined=StrictUndefined)
@@ -17,14 +18,12 @@ def layout(meta, view, limit=6):
     labels = list(dict.fromkeys(r["label"] for r in view["rows"]))
     visible = [r for r in view["rows"] if not memo or r["label"] in labels[:limit]]
     selected = {i for r in visible for i in r["links"]}
-    selected.update(i for b in view["bars"] for i in b["row"]["links"])
-    seen = set()
-    for e in view["excerpts"]:
-        if e["company"] not in seen:
-            selected.add(e["n"])
-            seen.add(e["company"])
+    disclosures = risks(view["excerpts"])
+    selected.update(i for e in disclosures for i in e["links"])
+    view = dict(view, bars=chart(visible))
     return templates.get_template("publication.html").render(
-        **view, m=meta, memo=memo, selected=selected, visible=visible)
+        **view, disclosures=disclosures, groups=list(comparisons(visible)),
+        reasons={e['n']: e['scope'] for e in view['excerpts']}, m=meta, memo=memo, selected=selected, visible=visible)
 
 
 def render(meta, view):

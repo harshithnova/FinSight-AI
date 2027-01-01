@@ -54,3 +54,6 @@ Keep financial ranking and arithmetic on the server. Use a native dialog for com
 ## Module 8 publications
 
 Playwright 1.60.0 prints selectable HTML and SVG in Chromium. Jinja2 3.1.6 provides strict variables and automatic escaping. This shares a layout with printable HTML at the cost of a browser installation. Existing PyMuPDF verifies output. Memo retries reduce metric groups, keeping company comparisons together. If essential content cannot fit, publication fails clearly. Change the template version when changing published layouts. Before multi-user deployment add authentication, per-user storage, retention, bounded job scheduling and server pagination.
+## Module 8.1 report quality
+
+Compare saved unrounded Decimal results and round the spread once. Preserve the original input IDs. Prefer explicit group exposure sentences over company commentary. Reject uncertain words, fragments and opportunity text rather than guessing corrections. A narrow English phrase filter can miss valid risks. Original source passages remain available in saved research.

@@ -294,6 +294,7 @@ export type Publication = PublicationScope & {
   report_type: Format;
   created_at: string;
   file_size: number;
+  version: string;
   page_count: number;
   preview_url: string;
   download_url: string;

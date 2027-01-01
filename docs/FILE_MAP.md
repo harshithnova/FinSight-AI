@@ -155,3 +155,6 @@
 |frontend/app/reports/page.tsx|Shell destination. Uses typed metadata and shared controls for library, search, pagination and PDF preview.|
 |backend/tests/test_publications.py|pytest synthetic research fixtures exercise storage, evidence, rendering and API errors.|
 |frontend/tests/publications.py|Standalone Playwright check against local saved runs. Generates or reuses real exports and blocks research submission.|
+## Module 8.1 report quality
+
+backend/app/services/insights.py supplies canonical labels to publication.py and deterministic comparisons and scoped disclosure selection to renderer.py. It uses Decimal and Module 4 display rounding. publication.html renders citations and the appendix. The typed Reports page identifies publication versions.

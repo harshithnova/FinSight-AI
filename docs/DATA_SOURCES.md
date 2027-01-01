@@ -23,3 +23,6 @@ Accept Revenue from operations only. Exclude other income, total income and segm
 ## Module 8 publications
 
 Publications use stored reviewed inputs and exact registered chunk bodies. A claim must match its run, task, source report, page and fact or chunk. Report identity remains valid after deactivation. Official URLs must match the source registry. Reused facts share numbers. An executive excerpt can be shortened and retain its detailed reference number. Historical report text may contain extraction spacing or overlapping passages. Read the linked annual report in context.
+## Module 8.1 report quality
+
+For the saved FY2025 comparison, Infosys PDF 304 provides an explicit group currency exposure. PDF 225 is company commentary. TCS PDF 91 contains damaged risk text and PDF 90 includes outlook language. Neither TCS passage supports a clean group risk quotation. This finding is limited to the saved passages.

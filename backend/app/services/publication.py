@@ -3,6 +3,7 @@ from decimal import Decimal, localcontext, ROUND_HALF_EVEN
 from collections import defaultdict
 
 from ..ingestion.sources import SOURCES
+from .insights import LABELS
 from .comparison import FORMULAS, SLOTS, ranking
 from .financial_calculations import display
 
@@ -105,7 +106,7 @@ def build(db, result):
         for row in answer.rows:
             require(row.company in plan.companies and row.company in scope.companies)
             for name, metric in row.metrics.items():
-                label = name.replace("_", " ").capitalize().replace("Profit", "Group profit").replace("Net margin", "Net profit margin")
+                label = LABELS[name]
                 if metric.status != "available":
                     gaps.append(f"{row.company} {label} / {metric.reason or 'unavailable'}")
                     continue
@@ -126,13 +127,14 @@ def build(db, result):
                 verify_amount(spec, inputs, Decimal(metric.value))
                 rank = answer.rankings.get(name)
                 rows.append(dict(company=row.company, label=label, value=metric.display,
+                    unit=metric.unit, exact=metric.value,
                     shown=amount(metric.display, metric.unit), links=links, formula=metric.formula,
                     lead=("Tie" if rank.status == "tie" else "Higher") if rank and row.company in rank.leaders else ""))
         for hit in answer.passages:
             require(hit.company in plan.companies and hit.company in scope.companies
                     and hit.report_year == scope.year and hit.excerpt.strip())
-            excerpts.append(dict(company=hit.company, text=" ".join(hit.excerpt.split()), n=source(task, hit, False)))
+            excerpts.append(dict(company=hit.company, text=hit.excerpt, n=source(task, hit, False)))
     require(rows or excerpts)
-    return dict(rows=rows, bars=chart(rows), excerpts=excerpts, sources=list(sources.values()),
+    return dict(rows=rows, excerpts=excerpts, sources=list(sources.values()),
                 gaps=list(dict.fromkeys(gaps)), warnings=result.warnings, limits=result.limitations,
                 names=[SOURCES[c][0] for c in scope.companies])

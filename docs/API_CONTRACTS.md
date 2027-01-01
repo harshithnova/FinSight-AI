@@ -88,3 +88,6 @@ All paths below use /api/v1 and the local research guard. Annual reports retain 
 |GET /research-reports/{id}/download|Attachment application/pdf|
 
 Invalid format or UUID returns 422. Unknown resources return 404. Ineligible, inconsistent or oversized memos and integrity conflicts return 409. Missing files return 410. Renderer failure returns 503. The browser can open the PDF separately when embedding is unsupported.
+## Module 8.1 report quality
+
+Publication metadata version identifies the layout in the library. Existing IDs still return original bytes. POST reuses a publication only for the same run, format and template version.

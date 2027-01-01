@@ -23,7 +23,11 @@ tr,.bar,.ref,.chart,.quote,footer{break-inside:avoid}
 footer{margin-top:10pt;padding-top:6pt;border-top:1pt solid #adc2ca}
 .next{break-before:page}.ref{margin:3pt 0}.quote{margin:8pt 0}
 @media screen{body{padding:20px 0}}
-{% if memo %}body{font:10pt/1.3 Arial}.ref{font-size:8.6pt}.quote{margin:5pt 0}{% else %}.ref{margin:9pt 0}td{padding:6pt}.quote{font:10.5pt/1.4 Arial}{% endif %}</style></head><body>
+{% if memo %}body{font:10pt/1.3 Arial}.ref{font-size:8.6pt}.quote{margin:5pt 0}{% else %}.ref{margin:9pt 0}td{padding:6pt}.quote{font:10.5pt/1.4 Arial}{% endif %}td:not(:first-child),th:not(:first-child){text-align:right}
+td:not(:first-child){font-weight:bold}td small{font-weight:normal}
+.bar span{width:101pt;text-align:right}.bar svg{flex:1;margin:0 12pt}
+.ref{line-height:1.28}.quote{margin:6pt 0}code{font:8pt Consolas,monospace}
+</style></head><body>
 {% macro brand(section) %}
 <header><strong><svg width="25" height="26" viewBox="0 0 33 34"><path fill="#0d9185" d="M1 8L18 0H32L15 8ZM1 12L10 8V30L1 34Z"/><path fill="#142941" d="M14 12L30 5V13L14 20ZM14 24L23 20V26L14 30Z"/></svg> FinSight <b>AI</b></strong>
 <small>{{ section }} &nbsp; / &nbsp; {{ m.id[:8]|upper }}</small></header>
@@ -35,39 +39,52 @@ footer{margin-top:10pt;padding-top:6pt;border-top:1pt solid #adc2ca}
 {% if gaps or m.status=='partial' %}<p class="warn">Incomplete coverage · {{ gaps|join(' · ')|replace('_',' ') }}</p>{% endif %}
 {% if rows %}
 <h2>Executive findings</h2>
-{% for label,group in visible|groupby('label') %}
-<p><b>{{ label }}</b> &nbsp; {% for r in group %}{{ r.company }} {{ r.shown }} <small>[{{ r.links|join(', ') }}]</small>{% if not loop.last %} &nbsp; / &nbsp; {% endif %}{% endfor %}</p>
+{% for g in groups[:2] if g.sentence %}
+<p>{{ g.sentence }} <small>[{{ g.refs|join(', ') }}]</small></p>
 {% endfor %}
 <h2>Financial performance</h2>
-<table><thead><tr><th>Measure</th><th>Company</th><th>Result</th><th>Rank</th><th>Inputs</th></tr></thead>
-<tbody>{% for r in visible %}<tr><td>{{ r.label }}</td><td>{{ r.company }}</td><td>{{ r.shown }}</td><td>{{ r.lead or '—' }}</td><td>[{{ r.links|join(', ') }}]</td></tr>{% endfor %}</tbody></table>
-<div class="chart"><b>{{ bars[0].row.label }}</b> &nbsp; <small>Bar origin at zero · FY{{ m.year }}</small>
+<table><thead><tr><th>Measure</th>{% for co in m.companies %}<th>{{ co }}</th>{% endfor %}{% if m.companies|length > 1 %}<th>Higher value</th>{% endif %}</tr></thead>
+<tbody>{% for g in groups %}<tr><td>{{ g.label }}</td>
+{% for co in m.companies %}{% set r=g.cells.get(co) %}<td>{% if r %}{{ r.shown }} <small>[{{ r.links|join(', ') }}]</small>{% else %}Unavailable{% endif %}</td>{% endfor %}
+{% if m.companies|length > 1 %}<td>{{ g.leader }}</td>{% endif %}</tr>{% endfor %}</tbody></table>
+<div class="chart"><b>{{ bars[0].row.label }}</b> &nbsp; <small>FY{{ m.year }} · Bars start at zero</small>
 {% for bar in bars %}
 <div class="bar">{{ bar.row.company }}
-<svg width="375" height="18" viewBox="-1 0 302 18" preserveAspectRatio="none"><rect x="{{ bar.x }}" y="2" width="{{ bar.width }}" height="14" fill="{{ bar.color }}"/><path d="M{{ bar.zero }} 0v18" stroke="#142941"/></svg>
-<span>{{ bar.row.shown }} [{{ bar.row.links|join(',') }}]</span></div>{% endfor %}</div>
-{% if not memo %}
-<h2>Calculation methodology</h2>
-{% for r in rows|unique(attribute='label') %}<p><b>{{ r.label }}</b> &nbsp; {{ r.formula|replace('_',' ') }}</p>{% endfor %}
-<p>{% if rows|selectattr('lead')|list %}Rankings use unrounded results.{% endif %} Input numbers in the table refer to the source register in formula order.</p>
-<h2>Supporting inputs</h2>
-{% for s in sources if s.money %}<p>[{{ s.n }}] {{ s.ref.company }} · {{ s.ref.raw_label }} · FY{{ s.ref.fiscal_year }} &nbsp; <b>{{ s.money }}</b></p>{% endfor %}
-{% endif %}{% endif %}
-{% if excerpts %}
-{% if not memo and rows %}<div class="next">{{ brand('REPORT EXCERPTS') }}</div>{% endif %}
+<svg width="320" height="20" viewBox="-1 0 302 20" preserveAspectRatio="none"><rect x="{{ bar.x }}" y="3" width="{{ bar.width }}" height="14" fill="{{ bar.color }}"/><path d="M{{ bar.zero }} 0v20" stroke="#142941"/></svg>
+<span><b>{{ bar.row.shown }}</b> <small>[{{ bar.row.links|join(',') }}]</small></span></div>{% endfor %}</div>
+{% endif %}
+{% if disclosures %}
 <h2>Business risks and disclosures</h2>
-<small>Management commentary · Selected report text, not measured performance</small>
-{% for e in excerpts %}{% if not memo or e.n in selected %}
-<div class="quote"><b>{{ e.company }} [{{ e.n }}]</b> &nbsp; {{ e.text|truncate(130,False,'…',0) if memo else e.text }}</div>
-{% endif %}{% endfor %}{% endif %}
-{% if not memo and rows and excerpts %}<div class="next">{{ brand('SOURCE REGISTER') }}</div>{% endif %}
+{% for e in disclosures %}
+<div class="quote"><b>{{ e.company }} · {{ e.scope }} [{{ e.links|join(', ') }}]</b><br>
+{% if e.quote %}“{{ e.quote }}”{% else %}No group risk quotation could be verified. {{ e.reason }}{% endif %}</div>
+{% endfor %}
+<small>Quotations preserve source wording with line breaks and spacing normalized.</small>
+{% endif %}
+{% if not memo and rows %}
+<h2>How to read the figures</h2>
+{% for r in rows|unique(attribute='label') %}<p><b>{{ r.label }}</b> &nbsp; {{ r.formula|replace('_',' ')|replace(' * ',' × ')|replace(' / ',' ÷ ') }}</p>{% endfor %}
+<p>Bracketed numbers identify inputs in formula order. Differences use unrounded values and may differ from subtraction of the displayed figures. Differences between rates are expressed in percentage points.</p>
+{% endif %}
+{% if not memo %}<div class="next">{{ brand('EVIDENCE APPENDIX') }}</div>
+<h2>Publication record</h2>
+<small>Research {{ m.run_id }} · {{ m.researched_at }}<br>Publication {{ m.id }} · {{ m.created_at }} · Template {{ m.version }}</small>
+{% for report,entries in sources|groupby('ref.report_id') %}{% set s=entries[0] %}
+<div class="ref"><b>{{ s.ref.company }} FY{{ s.ref.report_year }} annual report · Report ID {{ report }}</b><br>
+SHA-256 &nbsp; <code>{{ s.sha }}</code></div>{% endfor %}
+{% endif %}
 <h2>Sources and limitations</h2>
 {% for s in sources if not memo or s.n in selected %}{% set r=s.ref %}
 <div class="ref">[{{ s.n }}] <a href="{{ r.source_url }}#page={{ r.pdf_page }}">{{ r.company }} FY{{ r.report_year }} report</a> · PDF {{ r.pdf_page }}{% if r.printed_page %} / print {{ r.printed_page }}{% endif %}
-{% if s.money %} · {{ r.raw_label }} FY{{ r.fiscal_year }} · {{ s.money }}{% else %} · Passage {{ r.chunk_id }}{% endif %}
-{% if not memo %}<br>Report {{ r.report_id }} · SHA-256 {{ s.sha[:24] }}…{% if s.money %} · Fact {{ r.fact_id }} · {{ r.scope }} · {{ r.currency }} {{ r.unit }}{% endif %}{% endif %}</div>
+{% if s.money %} · {{ 'Revenue from operations' if r.metric=='revenue_from_operations' else 'Profit for the year' }} FY{{ r.fiscal_year }} · {{ s.money }}{% elif memo %} · Disclosure review{% endif %}
+{% if not memo %}
+{% if s.money %}<br>Fact {{ r.fact_id }} · Candidate {{ r.candidate_id }} · {{ r.scope }} · {{ r.currency }} {{ r.unit }} · {% if r.validation_reason=='glyph_recovered' %}Digit recovered and reviewed{% else %}Reviewed{% endif %}
+{% if r.raw_label.split()|join(' ')|lower != ('revenue from operations' if r.metric=='revenue_from_operations' else 'profit for the year') %} · Source label spacing irregular{% endif %}
+<br>Extracted cell (verbatim) “{{ r.raw_value|trim }}” · Reviewed {{ r.reviewed_at }}
+{% else %} · Passage {{ r.chunk_id }} · {{ reasons[s.n] }}{% endif %}
+{% endif %}</div>
 {% endfor %}
-{% if warnings %}<p><small>Evidence notes · {{ warnings|join(', ')|replace('_',' ') }}</small></p>{% endif %}
-<p><small>{{ limits|join(' ') }} {% if memo %}See the saved research for full findings and methods.{% endif %}</small></p>
+{% if warnings %}<p><small>{% for w in warnings %}{% if w=='glyph_recovered' %}The PDF encoded some digits as other characters. Reviewers checked the recovered amounts against the source.{% else %}{{ w|replace('_',' ') }}.{% endif %}{% endfor %}</small></p>{% endif %}
+<p><small>{% for limit in limits %}{{ "Read disclosures in the context of the full report." if limit=="Report excerpts are untrusted disclosures. Review their meaning in context." else limit }} {% endfor %} {% if memo %}See saved research for full findings and methods.{% endif %}</small></p>
 <footer>Historical research only. No investment advice.<span>FinSight AI · {{ m.version }}</span></footer>
 </body></html>

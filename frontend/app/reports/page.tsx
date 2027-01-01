@@ -19,7 +19,7 @@ function Context({ item: r }: { item: Publication }) {
         {r.companies.join(" / ")} · {human(r.report_type)} · {human(r.status)}
       </p>
       <p>
-        {r.created_at.slice(0, 10)} · {r.page_count}{" "}
+        v{r.version} / {r.created_at.slice(0, 10)} · {r.page_count}{" "}
         {r.page_count === 1 ? "page" : "pages"} ·{" "}
         {(r.file_size / 1024).toFixed(1)} KB
       </p>

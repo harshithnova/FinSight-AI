@@ -17,7 +17,7 @@ from ..db import publications as store
 from ..services import renderer
 from ..services.publication import PublicationError, build
 
-VERSION = "1.0"
+VERSION = "1.1"
 Kind = Literal["executive", "detailed"]
 router = APIRouter(tags=["Research publications"], dependencies=[Depends(local)])
 

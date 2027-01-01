@@ -65,3 +65,6 @@ A saved run is like a Java object loaded from storage. The builder converts it t
 Jinja fills HTML placeholders and escapes document text so it cannot become code. Chromium prints the HTML into a real PDF. PyMuPDF checks page count and tests read the text. The stored HTML and PDF freeze the publication even if active sources change. SHA-256 is a fingerprint used to detect changed bytes.
 
 HTTP Content-Type describes the file using the application/pdf MIME type. Content-Disposition suggests viewing inline or saving an attachment. These small files are read and checked before sending bytes. Streaming would send pieces incrementally and would need a separate integrity check first. Browser automation exercises the actual buttons, PDF viewer and download while blocking new research requests.
+## Module 8.1 report quality
+
+A percentage point measures the distance between two rates. Subtract the unrounded results first. Each comparison carries both sets of source numbers. A quotation must be a complete statement with an identifiable subject. We normalize whitespace and disclose that change. We leave damaged words out and explain why. Template versions keep the earlier publication reproducible.

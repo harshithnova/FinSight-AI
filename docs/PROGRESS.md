@@ -42,3 +42,6 @@ Refined all five workspace routes and added keyboard commands. Saved research us
 ## Module 8 publications
 
 Implemented the Module 8 publication service and Reports workspace after the Module 7.1 checkpoint. The saved FY2025 growth and margin comparison produced an A4 memo and a three-page detailed report. Financial approvals, annual reports and research runs remain unchanged. Day 4 learning review and viva are still open.
+## Module 8.1 report quality
+
+Module 8.1 completed. The saved FY2025 comparison produced a one-page executive memo and a two-page detailed publication. The original two PDFs remain intact. Day 4 learning and viva await review.

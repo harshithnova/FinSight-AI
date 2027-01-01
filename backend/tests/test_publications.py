@@ -67,7 +67,16 @@ def test_publication(publication, kind):
         assert "mock-private" not in text
         assert any(p.get_links() for p in document)
     html=c.get(url+"/memo").text
-    assert "&lt;script&gt;" in html and "<script>" not in html
+    assert "<script>" not in html and "file:///private" not in html
+    assert "Evidence gap" in html
+    # Unsafe passages are now omitted. Also exercise escaping of displayed content.
+    from backend.app.api.publications import prepare
+    import sqlite3
+    db.row_factory=sqlite3.Row
+    view,metadata=prepare(db,run["run_id"])
+    view["limits"].append("<script>alert(1)</script>")
+    escaped=renderer.layout(meta,view)
+    assert "&lt;script&gt;" in escaped and "<script>" not in escaped
     assert html.count("Revenue from operations FY2025")==2
     file=next(folder.iterdir())
     file.write_bytes(b"invalid")
@@ -183,3 +192,45 @@ def test_recurring_comparison_precision():
         ctx.prec = 72
         saved = spec.compute(*inputs)
     verify_amount(spec, inputs, saved)
+def test_comparison_uses_saved_precision():
+    from backend.app.services.insights import comparisons
+    rows = [dict(company=c, label="Revenue growth", exact=v, links=refs, unit="percent", lead=lead)
+            for c,v,refs,lead in [("AA","3.004",[1,2],"Higher"),("BB","2.996",[3,4],"")]]
+    group, = comparisons(rows)
+    assert "0.01 percentage points" in group["sentence"]
+    assert group["refs"]==[1,2,3,4] and group["leader"]=="AA"
+
+
+def test_scope_priority():
+    from backend.app.services.insights import risks
+    entries = [dict(company="AA",n=1,text="The Company faces credit risk."),
+               dict(company="AA",n=2,text="Annual Report 2025\n\nThe Group is exposed to\ncredit risk.\n\n2025 888")]
+    finding, = risks(entries)
+    assert finding["quote"]=="The Group is exposed to credit risk."
+    assert finding["links"]==[2] and finding["scope"]=="Group disclosure"
+    assert "\n" in entries[1]["text"]
+
+
+@pytest.mark.parametrize("text",[
+    "The Group is exposed to opportunity and risk.",
+    "The Company faces grow th risk.",
+    "The Group faces credit risk in",
+    "Opportunities will strengthen resilience.",
+    "2025 Group risk 1 2 3.",
+    "The Company faces <script>risk</script>.",
+])
+def test_exclude_uncertain_passages(text):
+    from backend.app.services.insights import disclosure
+    assert disclosure(text)[1] is None
+
+
+def test_immutable_versions(publication, monkeypatch):
+    from backend.app.api import publications
+    c,db,folder,run,url=publication
+    first=post(c,url).json()
+    data=c.get(first["download_url"]).content
+    monkeypatch.setattr(publications,"VERSION","next")
+    second=post(c,url).json()
+    assert first["id"]!=second["id"]
+    assert data==c.get(first["download_url"]).content
+    assert len(list(folder.iterdir()))==2

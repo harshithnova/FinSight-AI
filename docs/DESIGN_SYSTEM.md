@@ -11,3 +11,6 @@ Use the company summaries and API rankings for the first scan. Keep the smaller 
 ## Module 8 publications
 
 Use A4 portrait, navy text, teal rules, FinSight mark, numbered source links and page counters. Preserve Indian currency grouping, percent and percentage points. Vector bars scale from zero with a central baseline for negative data. Include company names and numeric labels for grayscale. Reports is distinct from original documents and research history. Mobile readers can open or download the file directly.
+## Module 8.1 report quality
+
+Template 1.1 retains the A4 navy and teal layout. Side-by-side columns show each company's result, input numbers and the higher value. Vector bars share a scale. The appendix groups source hashes once per report and labels verbatim extracted cells separately from reviewed amounts.
