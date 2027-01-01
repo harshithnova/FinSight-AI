@@ -16,3 +16,6 @@ Local import and retrieval now work for both approved PDFs. Automated requests r
 
 ## Day 2 / Module 3 gate
 Implementation checkpoint only. Independent visual transcription is frozen locally pending user confirmation. Review all eight source cells and authorize decisions separately. Score the raw and reviewed sets independently. Reserve the two-hour learning review before advancing. Module 4 has not started.
+
+## Module 3 completion | 2027-01-01
+Module 3 review gate closed. Eight reference cells and eight live candidates approved. Independent evaluation and regression checks passed. Module 4 has not started.

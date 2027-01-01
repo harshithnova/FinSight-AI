@@ -79,4 +79,4 @@
 |backend/app/api/facts.py|Router registered in main.py uses library.DB, Code and Pydantic to return reviewed facts.|
 |backend/tests/test_extraction.py|pytest synthetic tables, temporary PDF ingestion, SQLite, TestClient and evaluator checks.|
 |eval/evaluate_extraction.py|Independent offline scorer reads local CSV and queries SQLite read-only via the connection helper.|
-|eval/financial_gold.csv|Ignored pending reference. Visual transcription precedes extractor output. Application code has no access path to it.|
+|eval/financial_gold.csv|Approved eight-cell benchmark for offline evaluation only. Visual transcription precedes extractor output. Application code has no access path to it.|

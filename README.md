@@ -1,6 +1,6 @@
 ﻿# FinSight AI
 
-A financial research workspace designed to connect historical comparisons to evidence in company reports. Day 1, Module 1 delivers a local service overview. It checks API reachability, SQLite, full-text search and optional key presence. Module 2 adds local PDF import, full-text retrieval and a document library. Financial extraction, comparisons and AI calls are future work. No investment advice.
+A financial research workspace designed to connect historical comparisons to evidence in company reports. Day 1, Module 1 delivers a local service overview. It checks API reachability, SQLite, full-text search and optional key presence. Module 2 adds local PDF import, full-text retrieval and a document library. Module 3 adds deterministic extraction and reviewed facts. Comparisons and AI calls remain future work. No investment advice.
 
 ## Windows setup
 
@@ -83,7 +83,7 @@ $hash = Read-Host 'Reviewed SHA-256'
 
 Keep PDFs and SQLite local. No OCR, financial table interpretation, model or unrestricted ingestion endpoint is included.
 
-## Day 2 / Module 3 implementation checkpoint
+## Day 2 / Module 3 completed
 
 Extraction uses the active hash-checked FY2025 archives. From the project root in PowerShell run
 
@@ -98,7 +98,7 @@ $py = '.\.venv\Scripts\python.exe'
 Invoke-RestMethod 'http://127.0.0.1:8000/api/v1/facts?company=INFY&fiscal_year=2025'
 ```
 
-Use extract to initialize the financial schema after ingestion. Each run records page diagnostics and missing slots. List shows raw text, coordinates in PDF points, year header, source identity, warning and evidence URL. No key is needed to extract. The evaluator alone requires local eval/financial_gold.csv. See docs/TESTING.md for the independent review gate.
+Use extract to initialize the financial schema after ingestion. Each run records page diagnostics and missing slots. List shows raw text, coordinates in PDF points, year header, source identity, warning and evidence URL. No key is needed to extract. Only the offline evaluator reads the approved eval/financial_gold.csv. The reviewed local database contains eight facts. Fresh checkouts require separate imports, verified page labels and human decisions. Never seed facts from the CSV. See docs/TESTING.md for the independent review gate.
 
 Only a human who has checked the original statement, period, amount and units should choose ONE decision per candidate. Decisions are final for that candidate. Never use reference matches as authorization. Example syntax using a selected ID follows.
 

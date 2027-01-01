@@ -36,3 +36,6 @@ GET /api/v1/health takes no arguments. HTTP 200 returns {"status":"ok","db":"ok"
 Optional company (INFY or TCS) and fiscal_year (1900 through 9999, March year-end). HTTP 200 array of approved or corrected active facts only, ordered by company, period and metric. [] for unavailable records. Invalid filters return 422. Library failures use 503. No review endpoints.
 
 Fact includes fact_id, candidate_id, company, metric, fiscal_year, period_end, amount_crore (exact decimal string), currency, unit, scope, report_id, sha256, source_url, pdf_page, nullable printed_page, raw_label, raw_value, year_header, bbox, reviewed_at and nullable correction_note. The raw value survives correction. No unreviewed candidates are exposed.
+
+## Module 3 completion | 2027-01-01
+The reviewed local database returned eight active facts and two per company and fiscal year combination for INFY and TCS in FY2024 and FY2025. These counts describe this snapshot only.

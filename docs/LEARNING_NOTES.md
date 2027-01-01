@@ -23,3 +23,6 @@ A PDF page is the address. A chunk is a searchable part of that page. FTS5 maps 
 FTS gives a list of pages to inspect. A heading alone can also occur in the contents. The locator checks a date band, unit and tax context. A box is four PDF coordinates (left, top, right, bottom). Compare horizontal centers of each cell and year heading to avoid treating a note number as money. The year can move between columns.
 
 A candidate is like a Java DTO holding a proposal and its evidence. Decimal is similar to BigDecimal. The SQL transaction saves a review and its permitted fact together or neither. Coverage asks how many slots produced usable proposals. Accuracy asks how many match all reference fields. Corrections never replace a raw prediction.
+
+## Module 3 completion | 2027-01-01
+Coverage measures available predictions. Raw accuracy checks untouched automatic predictions against independently approved evidence. Reviewed accuracy checks the resulting facts. All three equal 8/8 here because every cell was extracted correctly and approved without correction. This does not predict accuracy for new issuers.

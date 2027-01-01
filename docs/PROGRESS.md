@@ -20,3 +20,6 @@ Await review. Reserve 40 minutes for ingestion and retrieval flow, 30 for failur
 
 ## Day 2 / Module 3 implementation checkpoint
 Day 1 preflight passed on f5b137d. Added deterministic extraction, local human review, reviewed-only facts API and independent evaluation. Repeated extraction returned unchanged for both active archives. Two runs (one per report), eight proposals, no missing slots or unresolved ties, two font recovery warnings. No live reviews or facts. The local key requires user confirmation. Raw and reviewed accuracy are pending. See TESTING for validation results and README for CLI commands. Module 3 remains open. No Module 4 work.
+
+## Module 3 completion | 2027-01-01
+Module 3 complete. On 2027-01-01 the user approved the eight independent references and candidates 1-8, including both TCS recovery warnings. Rechecked original archive hashes and candidate evidence against checkpoint ac617bb. Recorded eight approvals through the existing review workflow, no corrections. Coverage, raw accuracy and reviewed accuracy were each 8/8. No Module 4 work.
