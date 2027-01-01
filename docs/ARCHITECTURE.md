@@ -53,3 +53,8 @@ Overview → browser fetch → FastAPI CORS → synchronous health router → sh
 Local CLI → approved HTTPS or user-verified original → limited temporary file → PDF validation and SHA-256 → immutable archive and SQLite transaction. PyMuPDF preserves plain page text and uses blocks for searchable chunks. Later coordinate work can reopen the archived PDF at pdf_page minus one. No coordinates or financial facts are inferred here.
 
 Overview → /library → typed fetch → FastAPI → request-scoped SQLite connection → active reports and FTS passages → inline PDF by immutable report ID. A connection may move between FastAPI worker threads sequentially. It is never shared across requests. The fragment stays in the viewer.
+
+## Module 3 checkpoint
+Local CLI -> verify active company, registered URL, year, safe archive name and SHA-256 -> FTS-prioritized page scan with normalized full-page fallback -> layout validation -> candidate transaction. The verified page hints are for people only. All plausible pages survive as ambiguous when more than one validates. Raw text remains in pages and original PDFs stay local.
+
+A separate local decision creates a review. SQLite creates a fact only for an approved extraction or a reasoned correction. FastAPI queries active facts through the joined evidence view. Independent evaluation is offline and has no write path to reviews. No financial calculations or frontend changes.

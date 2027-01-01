@@ -15,3 +15,8 @@ Both URLs above returned HTTP 403 to HTTPX2. User supplied manually downloaded o
 |TCS|TCS_FY2025.pdf|62ace414871697ed4c7ef34fd235fc3c89ed6208a30afe5ff2e49b5260fd8a57|336|1262|1, 333, 334|
 
 Consolidated statement title located on INFY viewer page 276 (printed 304) and TCS viewer page 181 (printed 179) from extracted headers. No global offset inferred. Chromium confirmed both printed labels. Only these two were entered in the local database by matching sha256 and pdf_page. Other labels remain null. Fresh imports require separate visual review. These are navigation checks only.
+
+## Module 3 / Reference provenance
+Rendered the two active archives listed above and transcribed the group rows directly from the consolidated statements before developing the parser. Both original files and archived copies matched registered hashes. Key verification status is visual_transcription_pending_user. The .gitignored CSV remains local until explicitly approved. The reference is separate from candidate decisions.
+
+Accept Revenue from operations only. Exclude other income, total income and segment amounts. Accept Profit for the year following tax and before other comprehensive income or attribution. Exclude operating and pre-tax profit, shareholder and non-controlling allocations, comprehensive income, standalone and notes. TCS uses an embedded Rupee font and a missing digit mapping in its light typeface. Two revenue cells preserve a recovered-glyph warning.

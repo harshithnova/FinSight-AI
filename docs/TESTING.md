@@ -44,3 +44,15 @@ First viewer pages for quoted FY2025 queries after heading priority, not verifie
 |Risk management|122|260|
 |Artificial intelligence|28|311|
 |Profit for the year|283|254|
+
+## Day 2 / Module 3 checkpoint
+Preflight 24 passed. Final offline pytest 73 passed in 9.12 seconds, including synthetic reversed columns, split rows, note references, missing and ambiguous evidence, malformed amounts, scope and metric exclusions, transaction rollback, review constraints, facts API and strict evaluation. Fixed grouped Decimal conversion before the first successful run and candidate_id response mapping detected by the synthetic approved-facts test. pip check passed. npm ls, lint, typecheck and production build passed (4/4 pages).
+
+Both live archives and local originals matched SHA-256. SQLite integrity ok, no foreign-key violations or mismatched FTS bodies. Companies/reports/pages/chunks/FTS unchanged at 2/2/705/2683/2683. Health, companies, reports, search and facts returned 200. Facts returned [] with or without the tested filters. Invalid company and fiscal year returned 422. Swagger schema includes /facts.
+
+Extractor 1.0 selected INFY PDF 276 and TCS PDF 181. Four proposals per issuer across both metrics and March 2024/2025. Two TCS revenue cells have glyph_recovered. No other warnings. Reruns recomputed identical evidence. Coverage 8/8. No reviewed facts. Accuracy pending.
+
+### Separate evaluation gate
+The local provisional CSV was transcribed visually before extractor output. Original SHA-256 4FFF3A3153F45D2E11211E02D6C7E45A752D479E4D67D771F7B5E9BBEE10ED74 (Windows file bytes). Columns are company, metric, period_end, expected, currency, unit, scope, sha256, source_url, pdf_page, printed_page, raw_label, verification. Only after explicit independent user confirmation may the corresponding verification fields become human_approved. Keep corrections to the reference documented separately from prediction history.
+
+Run python -m eval.evaluate_extraction --version 1.0 from the root with the project interpreter. All eight references must be approved to score. Missing, duplicate or unresolved raw slots fail. Key by company, metric and period, require exact monetary value, scope, unit, currency, hash, URL and both page references. Coverage counts single parsed extracted slots separately. The reviewed aggregate stays pending until all slots have reviewed amounts. This narrow benchmark cannot establish general accuracy.

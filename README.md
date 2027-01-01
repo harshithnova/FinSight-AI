@@ -82,3 +82,31 @@ $hash = Read-Host 'Reviewed SHA-256'
 ```
 
 Keep PDFs and SQLite local. No OCR, financial table interpretation, model or unrestricted ingestion endpoint is included.
+
+## Day 2 / Module 3 implementation checkpoint
+
+Extraction uses the active hash-checked FY2025 archives. From the project root in PowerShell run
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -m backend.app.extraction.cli extract
+& $py -m backend.app.extraction.cli extract --company INFY
+& $py -m backend.app.extraction.cli extract --company TCS
+& $py -m backend.app.extraction.cli list
+& $py -m backend.app.extraction.cli list --id 1
+& $py -m eval.evaluate_extraction --version 1.0
+Invoke-RestMethod 'http://127.0.0.1:8000/api/v1/facts?company=INFY&fiscal_year=2025'
+```
+
+Use extract to initialize the financial schema after ingestion. Each run records page diagnostics and missing slots. List shows raw text, coordinates in PDF points, year header, source identity, warning and evidence URL. No key is needed to extract. The evaluator alone requires local eval/financial_gold.csv. See docs/TESTING.md for the independent review gate.
+
+Only a human who has checked the original statement, period, amount and units should choose ONE decision per candidate. Decisions are final for that candidate. Never use reference matches as authorization. Example syntax using a selected ID follows.
+
+```powershell
+$idToReview = Read-Host 'Candidate ID checked in the original PDF'
+& $py -m backend.app.extraction.cli approve --id $idToReview
+& $py -m backend.app.extraction.cli reject --id $idToReview --reason 'Enter evidence issue'
+& $py -m backend.app.extraction.cli correct --id $idToReview --value (Read-Host 'Verified amount') --reason (Read-Host 'Correction reason')
+```
+
+Use correction only for a verified amount on otherwise correct evidence. Reject wrong context. The API returns [] when no approved active facts exist. No growth, comparison or agent services are included.

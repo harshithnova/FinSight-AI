@@ -17,3 +17,6 @@ Verified initial checkpoint 5edb10d on origin/main. All twelve checks passed aft
 Built on verified M1 checkpoint e722ca6. Implemented the local importer, page chunks, versioned SQLite storage, FTS search and Document Library. Both automated downloads were denied (403). Verified the two manually supplied originals through local import, repeat import and live search. 705 pages and 2683 chunks. See DATA_SOURCES, FILE_MAP and TESTING for hashes, limitations and checks. No financial facts extracted.
 
 Await review. Reserve 40 minutes for ingestion and retrieval flow, 30 for failures and testing, 30 for interview and debugging practice, 20 for documentation and next steps. Independent key and M3 remain pending.
+
+## Day 2 / Module 3 implementation checkpoint
+Day 1 preflight passed on f5b137d. Added deterministic extraction, local human review, reviewed-only facts API and independent evaluation. Repeated extraction returned unchanged for both active archives. Two runs (one per report), eight proposals, no missing slots or unresolved ties, two font recovery warnings. No live reviews or facts. The local key requires user confirmation. Raw and reviewed accuracy are pending. See TESTING for validation results and README for CLI commands. Module 3 remains open. No Module 4 work.

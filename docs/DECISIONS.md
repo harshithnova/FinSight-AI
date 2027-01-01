@@ -18,3 +18,8 @@ Use pydantic-settings for environment precedence, typed paths and secret masking
 Use standalone PyMuPDF 1.28.2 for page text and blocks. The 2.3 bundle pulled in unnecessary layout and inference packages. Reuse HTTPX2. Reject redirects because only two complete URLs are approved. Three attempts maximum for transient errors, stop on long Retry-After or denial. Bound file size before in-memory validation to avoid Windows locks on malformed files.
 
 Prefer 1200-character chunks with up to 150 characters of overlap to retain context while limiting repetition. Split at paragraphs, lines, spaces or finally character boundaries. SQLite FTS5 avoids an external index. An exact standalone line outranks inline mentions because BM25 alone buried the actual statement behind contents and notes. Within each group rank by BM25 then stable ID. Keep one hit per page. This hides some secondary matches and cannot resolve table semantics.
+
+## Module 3
+Existing PyMuPDF 1.28.2 exposes line boxes, glyph traces and embedded font maps. No new dependencies. Use exact normalized labels and position instead of token order. Horizontal distance to the matching year anchor must be below 43 percent of the column spacing and closer than a note header. Group lines within three vertical points. Join up to three label lines. Recovery requires a missing Unicode trace and unique digit mapping from a matching embedded typeface. Preserve raw and parsed evidence separately.
+
+Decimal validates grouped strings before separators are removed. Missing markers stay unavailable. No unit conversions. Store a new run version for changed predictions. Prefer immutable one-shot review over a dashboard for this module.

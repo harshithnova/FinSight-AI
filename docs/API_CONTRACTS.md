@@ -31,3 +31,8 @@ GET /api/v1/health takes no arguments. HTTP 200 returns {"status":"ok","db":"ok"
 - /reports/{id}/pdf returns inline application/pdf for a stored version, including archived versions. Append #page=N. 404 for absent or unsafe file.
 - /search requires q (1–200 characters, up to 32 terms or quoted groups), optional company, report_year (1900–9999) and limit (1–10, default 5). Returns a flat array with report_id, company, report_year, source_url, pdf_page, printed_page, chunk_id, section, excerpt and score. Empty matches return []. Exact standalone lines precede ascending BM25 and chunk ID. One result per page.
 - Invalid filters return 422 and storage failures 503 with code, message and request_id. Health is unchanged. Ingestion is CLI only.
+
+## Module 3 / GET /api/v1/facts
+Optional company (INFY or TCS) and fiscal_year (1900 through 9999, March year-end). HTTP 200 array of approved or corrected active facts only, ordered by company, period and metric. [] for unavailable records. Invalid filters return 422. Library failures use 503. No review endpoints.
+
+Fact includes fact_id, candidate_id, company, metric, fiscal_year, period_end, amount_crore (exact decimal string), currency, unit, scope, report_id, sha256, source_url, pdf_page, nullable printed_page, raw_label, raw_value, year_header, bbox, reviewed_at and nullable correction_note. The raw value survives correction. No unreviewed candidates are exposed.

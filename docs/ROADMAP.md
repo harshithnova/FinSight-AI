@@ -13,3 +13,6 @@ Every review reserves 40 minutes for important files and architecture, 30 for te
 
 ## Day 1 M2 checkpoint
 Local import and retrieval now work for both approved PDFs. Automated requests returned 403. Use the verified local fallback. Review the page links and sparse pages, then freeze an independently transcribed evaluation key outside runtime before M3. Provider access remains deferred. M3 has not started.
+
+## Day 2 / Module 3 gate
+Implementation checkpoint only. Independent visual transcription is frozen locally pending user confirmation. Review all eight source cells and authorize decisions separately. Score the raw and reviewed sets independently. Reserve the two-hour learning review before advancing. Module 4 has not started.

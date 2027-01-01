@@ -18,3 +18,8 @@ A passing test can still use a deprecated dependency. Running pytest with -W err
 A hash is a fingerprint of file bytes. Changing only the filename keeps it the same. A transaction groups SQL changes like a Java JDBC commit or rollback. A trigger is a database action that keeps the search index up to date when a chunk changes.
 
 A PDF page is the address. A chunk is a searchable part of that page. FTS5 maps words to chunk IDs. BM25 weighs rare terms and repetition relative to passage length. SQLite sorts stronger scores first using smaller values. An exact line can also signal a heading. The viewer reads #page=N, while Python indexes pages from zero. Always check the statement scope and headers before interpreting numbers.
+
+## Module 3 walkthrough
+FTS gives a list of pages to inspect. A heading alone can also occur in the contents. The locator checks a date band, unit and tax context. A box is four PDF coordinates (left, top, right, bottom). Compare horizontal centers of each cell and year heading to avoid treating a note number as money. The year can move between columns.
+
+A candidate is like a Java DTO holding a proposal and its evidence. Decimal is similar to BigDecimal. The SQL transaction saves a review and its permitted fact together or neither. Coverage asks how many slots produced usable proposals. Accuracy asks how many match all reference fields. Corrections never replace a raw prediction.

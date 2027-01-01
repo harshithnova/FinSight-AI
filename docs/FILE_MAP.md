@@ -67,3 +67,16 @@
 |backend/tests/test_library.py|pytest uses temporary PyMuPDF fixtures, HTTPX2 mock transport and TestClient for offline regression|
 |frontend/app/library/page.tsx|Overview links to this React route using frontend/lib/api.ts for active reports, search and PDF URLs|
 |Existing integration|main.py registers library and handlers. config.py and backend/.env.example add storage and limits. connection.py supports sequential FastAPI worker handoff. globals.css styles controls. requirements.txt pins PyMuPDF.|
+
+## Module 3
+
+|Path|Role and caller|
+|---|---|
+|backend/app/extraction/layout.py|Pipeline calls read_rows on PyMuPDF pages, identify for statement checks, extract for cells and amount for exact decimal parsing. Review also uses amount.|
+|backend/app/extraction/pipeline.py|CLI calls migrate, verify and run. Uses existing Settings, source registry, FTS search, stored pages and layout parser. Checks prior predictions on repeat.|
+|backend/app/extraction/cli.py|Local argparse entry for extract, list and explicit review commands using connect and the pipeline.|
+|backend/app/db/financial.sql|migrate loads additive tables, identity constraints, review triggers and financial_evidence view.|
+|backend/app/api/facts.py|Router registered in main.py uses library.DB, Code and Pydantic to return reviewed facts.|
+|backend/tests/test_extraction.py|pytest synthetic tables, temporary PDF ingestion, SQLite, TestClient and evaluator checks.|
+|eval/evaluate_extraction.py|Independent offline scorer reads local CSV and queries SQLite read-only via the connection helper.|
+|eval/financial_gold.csv|Ignored pending reference. Visual transcription precedes extractor output. Application code has no access path to it.|
