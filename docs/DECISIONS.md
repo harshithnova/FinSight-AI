@@ -8,7 +8,7 @@
 |LangGraph and Gemini via google-genai|One stateful workflow with conditional tools, validation and a retry limit. More setup than fixed routing, but supports mixed questions. Check provider access on day one. Keep model configurable|
 |Next.js, React, TypeScript, Tailwind and Recharts|Routes and components share typed data and styles. Recharts builds grouped bars. More setup than Streamlit, better control of the source drawer. Use native accessible controls first, defer shadcn/ui|
 |Browser print styles|Save a checked HTML memo as PDF with no rendering server. Test A4 pagination in the demo browser|
-|pytest and HTTPX|Test calculations, fixtures and FastAPI routes without a live provider. Use frontend lint, type check, build and manual browser checks|
+|pytest and HTTPX2|Test calculations, fixtures and FastAPI routes without a live provider. Use frontend lint, type check, build and manual browser checks|
 |GitHub Actions, optional Docker|Run offline checks in CI when a remote exists. Containerize only after local setup works. Defer hosting if storage or secrets are unresolved|
 
 ## M1 adopted

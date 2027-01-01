@@ -42,7 +42,7 @@
 |backend/app/main.py|Uvicorn imports app. create_app wires Settings, CORS and router for tests and local use|
 |backend/app/api/health.py|FastAPI router uses probe and Pydantic models to return health or a safe failure|
 |backend/app/db/connection.py|sqlite3 connection lifetime, schema and FTS5 checks used by health|
-|backend/tests/test_health.py|pytest fixtures and HTTPX TestClient exercise app and database|
+|backend/tests/test_health.py|pytest fixtures and HTTPX2-backed TestClient exercise app and database|
 |frontend/package.json and package-lock.json|npm scripts, direct versions and resolved tree for ci|
 |frontend/app/layout.tsx|Next root document loads globals.css|
 |frontend/app/globals.css|Tailwind and responsive shell styles for layout and page|
