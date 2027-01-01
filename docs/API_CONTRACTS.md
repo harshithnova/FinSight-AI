@@ -63,3 +63,10 @@ No new HTTP route. CLI --live accepts one question (600 characters by default). 
 |clarify / unsupported|missing field / empty object|clarification_required / unsupported_request|
 
 Use year 1900-9999 and INFY or TCS. Derived metrics are revenue_change, profit_change, revenue_growth, profit_growth, net_margin and margin_change. Returned evidence retains the comparison citation or library Hit shape. No direct source IDs, external URLs, monetary operands or expressions accepted. The verification step operates exclusively on the current tool result. Unknown codes, unexpected fields and multiple calls fail closed.
+## Day 3 / Module 6
+
+Loopback only. Local frontend and same-origin Swagger allowed. POST /api/v1/research accepts a JSON question of 1-600 characters, optional companies array of one or two INFY/TCS identifiers and optional fiscal_year integer 1900-9999. Example in README. Malformed body 422, nonlocal 403. Unknown valid UUID 404. Storage errors 503.
+
+HTTP 200 includes run_id, status (complete, partial, unavailable, failed or clarification_required), scope, validated plan, summary, findings keyed by task ID, missing, warnings, limitations, citations and execution. Findings reuse M5 Answer including metric inputs, rankings, fact references and exact passage hits. Resolve fact:N and chunk:N inside the same run only. The plan reflects final search terms. Events retain each attempt. Scope includes available query alternatives. A partial result may contain prior data without growth. Inspect per-metric status.
+
+GET /api/v1/runs/{id} reads a snapshot. GET /api/v1/runs/{id}/events returns sequence, node, status, duration_ms and optional task, tool, description, query, retry and evidence. These endpoints do not resume execution. No UI or streaming.

@@ -136,3 +136,26 @@ From the repository root use the existing virtual environment. Keep GEMINI_API_K
 ```
 
 The local CLI needs the populated library and reviewed facts for supported answers. Use one named issuer (both for comparison), an explicit four-digit year and one metric or topic. Never include secrets or private content. JSON shows verified input references, gaps and usage. See docs/TESTING.md for observed calls. No public model proxy or UI changes.
+## Day 3 / Module 6
+
+### Day 3 / Module 6 - local research
+Keep the backend bound to loopback. Start it from the repository root with the populated reviewed library and ignored backend/.env. Use public questions only. POST sends the question and scoped filters to Gemini. Confirm the project quota before testing. Saved runs and their events can be read offline.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second PowerShell window or via http://127.0.0.1:8000/docs
+
+```powershell
+$api = "http://127.0.0.1:8000/api/v1"
+$body = @{question="Compare TCS and Infosys revenue growth and net profit margins in FY2025. Identify one documented business risk for each company and provide supporting citations."; companies=@("TCS","INFY"); fiscal_year=2025} | ConvertTo-Json
+$r = Invoke-RestMethod "$api/research" -Method Post -ContentType application/json -Body $body
+$r.summary
+Invoke-RestMethod "$api/runs/$($r.run_id)"
+Invoke-RestMethod "$api/runs/$($r.run_id)/events"
+```
+
+Use one March year and named issuers or explicit filters. Check missing, warnings and the individual finding sources. No public deployment or private prompts.

@@ -103,3 +103,18 @@
 |backend/app/agent/tools.py|execute validates selection, calls existing search, approved_facts, calculate_row or compare and checks active evidence with verify_citations. Called by run.|
 |backend/app/agent/cli.py|PowerShell entry point. Creates query-only connection via connect, calls provider and executor, emits status, evidence and safe usage.|
 |backend/tests/test_agent.py|pytest offline failures, grounding and security with SDK objects and synthetic test_comparison fixtures.|
+## Day 3 / Module 6
+
+|File|Role and dependencies|
+|---|---|
+|backend/app/agent/planner.py|Request, Scope, Task and Plan. Derives scope, checks ordered dependencies and converts to M5 typed arguments. Called by graph and provider.|
+|backend/app/agent/graph.py|Per-request LangGraph StateGraph and deterministic synthesis. Uses planner, controlled executor, evidence verifier and research persistence. Called by research router.|
+|backend/app/agent/provider.py|Shared SDK request and retry path for M5 selection and M6 JSON plans.|
+|backend/app/agent/tools.py|Shared validated executor and narrow metric selection for CLI and graph.|
+|backend/app/core/config.py and backend/.env.example|Budget fields consumed by graph and API adapter.|
+|backend/app/db/research.py|SQLite schema, save and read functions used by graph and API.|
+|backend/app/api/research.py|Loopback dependency, provider injection, result schema and three routes on existing DB dependency.|
+|backend/app/main.py|Mounts research router and allows local JSON POST.|
+|backend/requirements.txt|Pins LangGraph for backend.|
+|backend/tests/test_research.py|Injected planner, temporary M4 database and FastAPI tests for graph, API and evidence.|
+|frontend/lib/api.ts|ResearchRequest, ResearchRun, ResearchEvent and submitResearch/getRun/getRunEvents reuse comparison and passage interfaces for future views.|

@@ -69,3 +69,31 @@ Each row validates four source slots separately. Formula definitions specify the
 The local CLI injects Gemini.select into run. The m5.1 system instruction and a separate user message request exactly one function in ANY mode. Function arguments supply the structured intent in the same response. No separate classifier, model-written answer, automatic SDK execution or second conversation turn. No replay of model parts or signatures is needed in this single turn.
 
 The registry selects a strict Pydantic schema. The executor checks explicitly named companies and year and screens obvious metric conflicts. The database connection uses query_only. Search returns FTS5 passages. Other routes reuse approved_facts with calculate_row or compare. Rows are narrowed before release. Mandatory verification rechecks input slots against current approved facts or joins exact chunk text to the active page and source. Nothing retrieved is sent back to Gemini. This checks reference integrity, not semantic entailment. A future workflow can call the validated services with its own bounded context. No graph or run storage here.
+## Day 3 / Module 6
+
+One sequential StateGraph is compiled per invocation. START and END bracket the following implemented transitions. Any planning or request rejection goes straight to synthesis.
+
+```mermaid
+flowchart TD
+  START --> receive
+  receive --> plan
+  plan --> validate_plan
+  receive --> synthesize
+  plan --> synthesize
+  validate_plan --> synthesize
+  validate_plan --> select
+  select -->|dependency unavailable| select
+  select -->|pending and within budget| execute
+  execute -->|done or failed| select
+  execute -->|recoverable empty search| recover
+  recover --> select
+  select -->|finished or budget exhausted| synthesize
+  synthesize --> finalize
+  finalize --> END
+```
+
+The typed State contains a request, scope, transient planner JSON, ordered tasks, cursor, current task, counters, retry IDs, results by task ID, gaps, routing target and final response. Nodes return deltas. A single writer replaces collections with copied lists or merged dictionaries. Runtime closures own the connection, Gemini adapter, usage, timers, events and per-task result digests. LangSmith tracing is disabled in the invocation. No external checkpoint or inter-request conversation memory.
+
+The M5 adapter now also requests constrained JSON with m6.1. Validate the model choices against issuer aliases, years and financial terms. The original request and raw plan never reach SQLite. Only registered operations with strict arguments pass. Backward dependencies only. A comparison filters the M4 output after computing it once. Document evidence stays out of Gemini. A failed empty search may switch to the other term within the same topic, issuer and report year. Never search for substitute financial values.
+
+Execution performs M5 verification and saves a run-local digest. Synthesis checks each result again, drops changed or invalid evidence, renders existing decimal displays and rankings, and keeps passages separate. Finalization saves an atomic snapshot and timeline. Citation checks establish provenance, not semantic agreement.

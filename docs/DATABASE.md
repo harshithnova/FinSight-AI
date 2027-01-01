@@ -48,3 +48,8 @@ Local review snapshot has eight immutable candidates, eight approve decisions an
 ## Module 4 / Read path
 
 No migration. The financial_evidence view supplies active facts with an explicit approve or correct decision. Money comes from facts.amount_crore. Candidate fields supply provenance only. March period_end selects the year even when the report was published later. The query excludes unreviewed and inactive values. Duplicate slots are unavailable. Growth, margin and margin change require a single report ID and hash per company calculation. Mixed report versions are rejected conservatively. Derived results are never persisted.
+## Day 3 / Module 6
+
+The idempotent research extension runs before planning. runs stores UUID hex, timestamps, terminal status and JSON snapshot including sanitized scope, verified results, usage and gaps. events uses (run_id, sequence) as primary key and a JSON payload. citations links run and claim to report, composite page/report and exactly one fact or chunk. A unique expression index prevents repeating a reference within a claim. Calculation claims use task.company.metric and retain each underlying fact ID. Passages use the task ID. Snapshots preserve historical references even if a new report later becomes active.
+
+One short transaction saves all three sets after network work. Failure rolls back the entire snapshot. No question, planner prompt, credentials, hidden reasoning or full document is stored. No in-flight checkpoints. Keep the database private and local.

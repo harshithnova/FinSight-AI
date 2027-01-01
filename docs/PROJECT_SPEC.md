@@ -13,3 +13,6 @@ Default to Compare. Put the two-company table above grouped annual revenue bars 
 
 ## Later
 Separate dashboards, company profiles, report history, activity pages, OCR, live prices, news, embeddings, more ratios and more firms. Add another year only after checking restatements and re-running evaluation. A third company adds four reviewed cells and another statement layout. Keep both extensions outside the five-day commitment.
+## Day 3 / Module 6
+
+Local research now supports bounded English requests for reviewed amounts, calculations, two-company comparisons and risk quotations, with saved evidence and events. Use explicit names and a year or filters. Both companies can share a comparison year. Consecutive years with growth use the later year and its prior inputs. Separate financial and report years in one mixed request are outside this version. No personalized advice, chat UI, exports or persistent conversation memory.

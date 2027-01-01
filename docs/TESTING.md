@@ -96,3 +96,18 @@ Live checks used the CLI run function with query_only, Gemini 3.1 Flash-Lite, pr
 |Infosys FY2025 foreign exchange risk|search_reports complete, extractive only|verified PDF 304 chunk 1154 and PDF 225 chunk 843|1145 / 32 / 1177|1328 / 31|
 
 All invoked verify_citations. Page 304 describes the Group while 225 uses Company wording. Do not merge scopes. 4694 reported tokens, cost unknown. Tests show these routes on these prompts only. Live failure handling and the other tools were tested offline. To repeat a live check after confirming quota, see README.
+## Day 3 / Module 6
+
+Preflight main 8a96e8c matched GitHub, 181 tests passed. Final 243 passed in 22.46 s including 62 new offline cases. Synthetic SQLite and injected planners exercise routes, scope, recovery, maximum six-task path, budgets, partial failures, replay, timeout, validation and rollback. pip check, npm ls, lint, typecheck and production build (4/4) passed. SQLite integrity ok, no FK failures. Same approved evidence fingerprint and archives, eight facts, two reports, 705 pages, 2683 chunks. Reference coverage, raw and reviewed each 8/8. Health, search, PDFs, facts and comparison regressions passed.
+
+Live FastAPI TestClient with a real Gemini 3.1 Flash-Lite planner and one attempt per invocation. Three generations total, zero SDK retries. No further calls after the local API hardening. Token columns are input/output/total. Time is in ms through finalization before SQLite commit, separate from provider time.
+
+|Run|Outcome|Tokens|Provider / run ms|Events|
+|---|---|---|---|---|
+|4b0d196b842846f69350d82bd411fa8a|m6.1 invalid_scope, zero tools|266/463/729|2609/2625|5|
+|da02284752ba4b9e8ff2c0b31d2b7b6c|m6.2 complete FY2025|320/263/583|2047/2125|15|
+|8abb15a6d12a4340be719246fe6ff714|m6.2 partial FY2024|279/131/410|1953/1968|9|
+
+Primary question in README. compare_companies returned INFY 6.06% revenue growth, 16.41% net margin and TCS 5.99%, 19.11%. Input facts 1,2,3,5,6,7. search_reports for Infosys currency risk returned PDF 225/843 and 304/1154 (page/chunk). Group excerpt on page 304 includes "the Group is exposed to foreign exchange risk". TCS cybersecurity risk search returned 91/1755 and 90/1750. The former mentions "cybersecurity, sanctions compliance and human rights" and separate talent scarcity risk. Read the surrounding text before characterizing it. No retrieval retries. Three final checks passed. Ten distinct references, twelve claim links, 16 ms total tool time.
+
+Secondary question: Compare TCS and Infosys financial performance for FY2024 and explain what growth information is unavailable. One comparison, four sources, no retries, sub-millisecond-resolution tool time recorded as 0 ms. FY2024 INFY and TCS margins 17.08% and 19.14%. Growth unavailable with missing_previous_value. Both snapshots replayed identically. Local Swagger HTTP 200 and completed run history verified over loopback. Reported tokens across three requests 1722. Cost unknown. These two successful examples are not a general accuracy estimate.

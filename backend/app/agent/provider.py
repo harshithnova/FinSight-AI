@@ -37,7 +37,7 @@ def config(settings):
         tool_config=types.ToolConfig(function_calling_config=types.FunctionCallingConfig(mode="ANY")))
 
 
-def parse(response, usage):
+def parse(response, usage, planning=False):
     meta = response.usage_metadata
     if meta:
         usage.input_tokens = meta.prompt_token_count
@@ -54,6 +54,8 @@ def parse(response, usage):
         raise Failure("safety_refusal")
     if candidate.finish_reason != "STOP" or not candidate.content:
         raise Failure("invalid_output")
+    if planning:
+        return response.text or ""
     calls = [p.function_call for p in candidate.content.parts or [] if p.function_call]
     if len(calls) > 1:
         raise Failure("too_many_calls")
@@ -104,6 +106,17 @@ class Gemini:
         self.factory = factory
 
     def select(self, question, usage):
+        return self._request(question, usage, config(self.settings), None)
+
+    def plan(self, question, target, usage, deadline):
+        from .planner import instructions
+        prompt, schema = instructions(target)
+        cfg = types.GenerateContentConfig(system_instruction=prompt, temperature=0,
+            response_mime_type="application/json", response_json_schema=schema,
+            max_output_tokens=self.settings.gemini_max_output_tokens)
+        return self._request(question + "\nRequired scope " + target.model_dump_json(), usage, cfg, deadline)
+
+    def _request(self, question, usage, cfg, deadline):
         s = self.settings
         if not s.agent_configured:
             raise Failure("missing_key")
@@ -114,8 +127,9 @@ class Gemini:
                                     retry_options=types.HttpRetryOptions(attempts=1))
         with self.factory(api_key=s.gemini_api_key.get_secret_value().strip(), vertexai=False,
                           http_options=options) as client:
-            cfg = config(s)
             for attempt in range(s.gemini_max_retries + 1):
+                if deadline and time.monotonic() >= deadline:
+                    raise Failure("research_timeout")
                 usage.requests += 1
                 usage.retries = attempt
                 try:
@@ -127,6 +141,8 @@ class Gemini:
                     delay = wait_seconds(exc, attempt)
                     if attempt >= s.gemini_max_retries or delay is None:
                         raise Failure(reason) from None
+                    if deadline and time.monotonic()+delay+s.gemini_timeout_seconds > deadline:
+                        raise Failure(reason) from None
                     time.sleep(delay)
                 else:
-                    return parse(response, usage)
+                    return parse(response, usage, planning=deadline is not None)

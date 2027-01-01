@@ -89,3 +89,34 @@ export async function compareCompanies(companies: [string, string], fiscalYear: 
   }
   return data;
 }
+export type ResearchRequest = {question: string; companies?: ("INFY"|"TCS")[]; fiscal_year?: number};
+export type ResearchStatus = "complete"|"partial"|"unavailable"|"failed"|"clarification_required";
+export interface ResearchEvent {
+  sequence: number; node: string; status: string; duration_ms: number;
+  task?: string; tool?: string; query?: string; retry?: number; description?: string; evidence?: string[];
+}
+export interface ResearchRun {
+  run_id: string; status: ResearchStatus; summary: string[]; citations: string[];
+  missing: string[]; warnings: string[]; limitations: string[];
+  scope: {companies:string[]; year:number; metrics:string[]; include_previous:boolean; searches:string[]; source:boolean}|null;
+  plan: {id:string; tool:string; companies:string[]; year:number; metrics:string[]; query:string; depends_on:string[]}[];
+  findings: Record<string, Pick<Comparison,"rows"|"rankings"|"citations"> & {
+    intent:string; year:number; status:ResearchStatus; passages:Passage[]; verified:boolean; missing:string[];
+  }>;
+  execution: {duration_ms:number; tool_calls:number; failed_calls:number; successful_calls:number;
+    retrieval_retries:number; verified_citations:number; unavailable_tasks:number;
+    usage:{model:string; requests:number; retries:number; total_tokens:number|null; provider_ms:number; tool_ms:number}};
+}
+
+async function researchJson<T>(path:string, body?:ResearchRequest):Promise<T> {
+  const response = await fetch(base + "/api/v1/" + path, {
+    cache:"no-store", signal:AbortSignal.timeout(130000),
+    ...(body ? {method:"POST", headers:{"Content-Type":"application/json"},body:JSON.stringify(body)} : {})
+  });
+  if (!response.ok) throw new Error("Research unavailable (" + response.status + ")");
+  return response.json();
+}
+
+export const submitResearch = (body:ResearchRequest) => researchJson<ResearchRun>("research",body);
+export const getRun = (id:string) => researchJson<ResearchRun>("runs/"+encodeURIComponent(id));
+export const getRunEvents = (id:string) => researchJson<ResearchEvent[]>("runs/"+encodeURIComponent(id)+"/events");

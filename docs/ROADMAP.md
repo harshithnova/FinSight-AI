@@ -26,3 +26,6 @@ Modules 3 and 4 verified. Reserve 40 minutes for source and architecture review,
 ## Day 3 / Module 5
 
 Single-operation Gemini CLI and controlled tools verified. Review the code and live evidence before any Module 6 work. Reserve 40 minutes for request flow, 30 for testing and debugging, 30 for viva and 20 for notes. Multi-step planning, run history and LangGraph remain pending.
+## Day 3 / Module 6
+
+Day 3 development gate passed. Review a saved run and its evidence for 40 minutes, use 30 for recovery tests, 30 for the viva and debugging exercise and 20 for notes. Await review before Module 7.

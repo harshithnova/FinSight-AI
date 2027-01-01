@@ -41,3 +41,10 @@ Think of the provider as a Java interface and the fake provider as a test implem
 Trace TCS FY2025 revenue. Gemini selected read_facts. Python matched TCS and 2025 to the question. calculate_row took the approved revenue from fact 5. Its citation points to report 2, viewer page 181, printed page 179. Python returned 255324 INR crore. The original glyph warning remains visible. For Infosys FY2020 the same route returned a missing value. No amount was guessed.
 
 A passage can contain words that look like commands. Since search is the last operation and quotes never go back into the prompt, the passage has no opportunity to call a method. A valid citation tells you where the text came from. Read it yourself before drawing a conclusion.
+## Day 3 / Module 6
+
+Imagine a Java workflow with an enum for the next step and a record holding progress. LangGraph calls a node, merges its returned fields and follows a conditional edge. A tool call can consume several graph steps. A cursor visits tasks in order, and a retry replaces one query without moving the cursor. Checking dependencies against already seen task IDs makes cycles impossible.
+
+Open run da02284752ba4b9e8ff2c0b31d2b7b6c. Gemini chose one comparison and two searches. The first result used the same approved revenue and profit inputs as the comparison API. The next two results kept the first result intact. Look at t2 on PDF 304 and t3 on PDF 91. Retrieval adds source text to the response without giving that text permission to issue commands. Inspect each citation and its original paragraph. Ten distinct sources produce twelve claim links because some inputs support more than one formula.
+
+Compare this to the partial run. A missing denominator leaves a gap. Returning available amounts and naming the absent prior facts preserves useful evidence. Replay reads a snapshot like loading a saved DTO, without rerunning a model.

@@ -30,3 +30,6 @@ Built on 1332ad3. Shared the approved-fact query, added validated on-demand Deci
 ## Day 3 / Module 5
 
 Built on a1b9732. Module 5 implemented with a typed Gemini CLI and verified through four live generation requests following offline tests. One additional model metadata request confirmed access. No retries, financial writes, new endpoints, UI or billing changes. See TESTING for results. Explicit company and year required. Natural language routing can still misunderstand a question. Semantic review of quotations remains manual. Stop for review before Module 6.
+## Day 3 / Module 6
+
+Module 6 and Day 3 development complete. Started from verified origin/main 8a96e8c. Added local multi-step research, history and typed client. Offline suite and live mixed and partial verification passed after a rejected plan. See TESTING for all attempts. The two-hour learning session and viva are pending. No Module 7 or export work.

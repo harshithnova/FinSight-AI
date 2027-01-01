@@ -56,7 +56,7 @@ def verify_citations(db, request, result):
     check(used == set(result.citations))
 
 
-def financial(db, req, intent):
+def financial(db, req, intent, selection=None):
     if isinstance(req, Compare):
         data = Comparison.model_validate(compare(db, req.companies, req.year))
         rows, citations, rankings = data.rows, data.citations, data.rankings
@@ -65,7 +65,12 @@ def financial(db, req, intent):
         citations, rankings = {}, {}
         row = calculate_row(req.company, req.year, records, citations)
         rows = [Row.model_validate(row)]
-    if req.metric != "all":
+    if selection:
+        for row in rows:
+            row.metrics = {k: row.metrics[k] for k in selection}
+            row.gaps = {k: v for k, v in row.gaps.items() if any(k in m.missing for m in row.metrics.values())}
+        rankings = {k:v for k,v in rankings.items() if k in selection}
+    elif req.metric != "all":
         for row in rows:
             row.metrics = {req.metric: row.metrics[req.metric]}
             row.gaps = {k: v for k, v in row.gaps.items() if k in row.metrics[req.metric].missing}
@@ -113,6 +118,11 @@ def execute(db, question, name, args, usage):
                 gaps.append("metric")
     if gaps:
         return Answer(intent="clarification_required", status="clarification_required", missing=gaps)
+    return execute_validated(db, name, req, usage)
+
+
+def execute_validated(db, name, req, usage, selection=None):
+    intent = TOOLS[name][1]
     usage.tools.append(name)
     if isinstance(req, Search):
         hits = search(db, req.query, req.company, req.year, req.limit)
@@ -120,7 +130,7 @@ def execute(db, question, name, args, usage):
         result = Answer(intent=intent, year=req.year, passages=hits,
                         status="complete" if hits else "unavailable", missing=[] if hits else ["no_passages"])
     else:
-        result = financial(db, req, intent)
+        result = financial(db, req, intent, selection)
     if name != "verify_citations":
         usage.tools.append("verify_citations")
     verify_citations(db, req, result)

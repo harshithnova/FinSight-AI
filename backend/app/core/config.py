@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     frontend_origin: str = "http://localhost:3000"
     gemini_api_key: SecretStr = SecretStr("")
 
+    research_max_tasks: int = Field(default=6, ge=1, le=6)
+    research_max_tools: int = Field(default=8, ge=1, le=8)
+    research_max_requests: int = Field(default=2, ge=1, le=2)
+    research_timeout_seconds: int = Field(default=45, ge=1, le=120)
     gemini_model: str = "gemini-3.1-flash-lite"
     gemini_timeout_seconds: int = Field(default=20, ge=1, le=60)
     gemini_max_output_tokens: int = Field(default=512, ge=128, le=2048)
