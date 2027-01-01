@@ -31,3 +31,8 @@ Do not overwrite historical evidence. Store calculated values in the run snapsho
 
 ## M1 implementation
 Only a local file and a connection-scoped temporary FTS5 probe exist. Every connection enables foreign keys. Reading main.sqlite_schema catches invalid files even if a constant SELECT would succeed. The proposed entities are pending.
+
+## M2 implemented schema
+companies → reports → pages → chunks via required foreign keys. Unique code, global SHA-256 and archive key, one active version per issuer/year via partial index, unique report/page and page/ordinal. fetched_at is UTC ingestion time for local copies. Pages retain one-based viewer number, nullable printed_page and raw_text. Section stays null. Sparse warning counts raw pages with fewer than 40 trimmed characters.
+
+BEGIN IMMEDIATE serializes imports. Inserting, changing or deleting a chunk updates chunks_fts with rowid equal to chunk id via triggers. All versions remain indexed. Search filters active rows. Rebuild deletes and repopulates FTS in a transaction. A failed SQL import rolls back. File rename precedes commit, so an interrupted commit could leave an unreferenced hash file. Reimport validates and reuses it.

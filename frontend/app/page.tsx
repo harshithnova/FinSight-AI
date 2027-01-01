@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { base, getHealth, type Health } from "../lib/api";
 
@@ -72,7 +73,7 @@ export default function Overview() {
         </div>
       </section>
       <footer className="flex flex-wrap items-center gap-4">
-        <small>Upcoming</small> Report search <b>·</b> Company comparison <b>·</b> AI research
+        <Link className="docs" href="/library">Document library →</Link> <small>Upcoming</small> Company comparison <b>·</b> AI research
       </footer>
     </main>
   </>;

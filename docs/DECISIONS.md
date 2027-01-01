@@ -13,3 +13,8 @@
 
 ## M1 adopted
 Use pydantic-settings for environment precedence, typed paths and secret masking. Use explicit connection closing because sqlite3 transaction context alone leaves connections open. Keep missing FTS5 visible separately from connectivity. Use native fetch with runtime validation and cancellation to handle malformed or stale responses. Use system fonts for offline builds. Defer live provider verification per Module 1 scope.
+
+## M2
+Use standalone PyMuPDF 1.28.2 for page text and blocks. The 2.3 bundle pulled in unnecessary layout and inference packages. Reuse HTTPX2. Reject redirects because only two complete URLs are approved. Three attempts maximum for transient errors, stop on long Retry-After or denial. Bound file size before in-memory validation to avoid Windows locks on malformed files.
+
+Prefer 1200-character chunks with up to 150 characters of overlap to retain context while limiting repetition. Split at paragraphs, lines, spaces or finally character boundaries. SQLite FTS5 avoids an external index. An exact standalone line outranks inline mentions because BM25 alone buried the actual statement behind contents and notes. Within each group rank by BM25 then stable ID. Keep one hit per page. This hides some secondary matches and cannot resolve table semantics.

@@ -13,3 +13,8 @@ The virtual environment gives this checkout its own Python packages. npm ci recr
 React runs useEffect after rendering. Refresh changes the attempt counter and starts a new request. Cleanup cancels stale work. TypeScript checks code before it runs, so getHealth also checks the JSON at runtime. CORS lets the configured browser origin read the reply. A 503 proves the server answered. A network failure leaves database health unknown. A configured key says nothing about provider availability.
 
 A passing test can still use a deprecated dependency. Running pytest with -W error makes warnings fail the check. npm prune --dry-run previews which unnecessary local packages npm would remove.
+
+## M2 walkthrough
+A hash is a fingerprint of file bytes. Changing only the filename keeps it the same. A transaction groups SQL changes like a Java JDBC commit or rollback. A trigger is a database action that keeps the search index up to date when a chunk changes.
+
+A PDF page is the address. A chunk is a searchable part of that page. FTS5 maps words to chunk IDs. BM25 weighs rare terms and repetition relative to passage length. SQLite sorts stronger scores first using smaller values. An exact line can also signal a heading. The viewer reads #page=N, while Python indexes pages from zero. Always check the statement scope and headers before interpreting numbers.

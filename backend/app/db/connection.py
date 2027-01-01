@@ -9,7 +9,7 @@ from ..core.config import ROOT
 def connect(path: Path):
     target = ROOT / path
     target.parent.mkdir(parents=True, exist_ok=True)
-    with closing(sqlite3.connect(target, timeout=2)) as db:
+    with closing(sqlite3.connect(target, timeout=2, check_same_thread=False)) as db:
         db.execute("PRAGMA foreign_keys = ON")
         yield db
 

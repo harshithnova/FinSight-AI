@@ -48,3 +48,8 @@ For “which grew faster?” resolve both firms and both years, read four revenu
 
 ## Implemented subset, M1
 Overview → browser fetch → FastAPI CORS → synchronous health router → short-lived SQLite connection. Settings stay on the server. Each check reads schema metadata and searches a temporary index. No document, model or business services run. The diagrams above remain the target design.
+
+## M2 implemented path
+Local CLI → approved HTTPS or user-verified original → limited temporary file → PDF validation and SHA-256 → immutable archive and SQLite transaction. PyMuPDF preserves plain page text and uses blocks for searchable chunks. Later coordinate work can reopen the archived PDF at pdf_page minus one. No coordinates or financial facts are inferred here.
+
+Overview → /library → typed fetch → FastAPI → request-scoped SQLite connection → active reports and FTS passages → inline PDF by immutable report ID. A connection may move between FastAPI worker threads sequentially. It is never shared across requests. The fragment stays in the viewer.

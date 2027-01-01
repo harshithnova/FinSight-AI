@@ -12,3 +12,8 @@ Review pending. Reserve 40 minutes for files and architecture, 30 for debugging,
 
 ## Module 1 audit | 2027-01-01
 Verified initial checkpoint 5edb10d on origin/main. All twelve checks passed after dependency cleanup. See TESTING for results. Awaiting review before Module 2.
+
+## 2027-01-01 | Day 1, Module 2
+Built on verified M1 checkpoint e722ca6. Implemented the local importer, page chunks, versioned SQLite storage, FTS search and Document Library. Both automated downloads were denied (403). Verified the two manually supplied originals through local import, repeat import and live search. 705 pages and 2683 chunks. See DATA_SOURCES, FILE_MAP and TESTING for hashes, limitations and checks. No financial facts extracted.
+
+Await review. Reserve 40 minutes for ingestion and retrieval flow, 30 for failures and testing, 30 for interview and debugging practice, 20 for documentation and next steps. Independent key and M3 remain pending.

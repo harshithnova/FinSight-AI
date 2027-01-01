@@ -1,6 +1,6 @@
 ﻿# FinSight AI
 
-A financial research workspace designed to connect historical comparisons to evidence in company reports. Day 1, Module 1 delivers a local service overview. It checks API reachability, SQLite, full-text search and optional key presence. Report import, financial data, comparisons and AI calls are future work. No investment advice.
+A financial research workspace designed to connect historical comparisons to evidence in company reports. Day 1, Module 1 delivers a local service overview. It checks API reachability, SQLite, full-text search and optional key presence. Module 2 adds local PDF import, full-text retrieval and a document library. Financial extraction, comparisons and AI calls are future work. No investment advice.
 
 ## Windows setup
 
@@ -46,3 +46,39 @@ npm.cmd --prefix frontend run build
 ```
 
 FastAPI serves typed JSON through Uvicorn. SQLite uses Python's standard library. Next.js App Router renders React with TypeScript and Tailwind CSS. See [file map](docs/FILE_MAP.md) and [test record](docs/TESTING.md).
+
+## Document library (Day 1, Module 2)
+
+From the repository root in PowerShell, install the pinned requirements as above. Use the following commands individually. The first tries both official sites. The next two select one issuer each.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -m backend.app.ingestion.importer
+& $py -m backend.app.ingestion.importer --company INFY
+& $py -m backend.app.ingestion.importer --company TCS
+```
+
+If a site rejects automation, use the [approved issuer links](docs/DATA_SOURCES.md). Verify the issuer and FY2024-25 on the original PDF before assigning a code. The local importer relies on your source identification. For manually saved originals in Downloads run
+
+```powershell
+& $py -m backend.app.ingestion.importer --company INFY --local "$HOME\Downloads\INFY_FY2025.pdf"
+& $py -m backend.app.ingestion.importer --company TCS --local "$HOME\Downloads\TCS_FY2025.pdf"
+```
+
+Run the same command again to check duplicate status. Both paths archive a validated copy with its hash under RAW_DIR (data/raw). MAX_PDF_BYTES defaults to 104857600. CHUNK_SIZE defaults to 1200 characters and CHUNK_OVERLAP to 150. Keep overlap nonnegative and below size. Changes apply to new imports only.
+
+Open [Document library](http://localhost:3000/library) with both services running. Search keywords or a quoted phrase, filter by company and report year, then open a PDF page. A match can be a contents entry or a standalone disclosure. Always inspect the original. Printed labels remain unknown unless independently reviewed for that file hash.
+
+```powershell
+Invoke-RestMethod 'http://127.0.0.1:8000/api/v1/search?q=risk%20management&company=INFY&report_year=2025&limit=3'
+& $py -m backend.app.ingestion.importer --rebuild
+```
+
+Rebuild restores FTS from stored chunks. New hashes for an existing period stay pending. Inspect the archived PDF against the official source. Only after review switch the active version with the full digest from the import summary.
+
+```powershell
+$hash = Read-Host 'Reviewed SHA-256'
+& $py -m backend.app.ingestion.importer --activate-reviewed $hash
+```
+
+Keep PDFs and SQLite local. No OCR, financial table interpretation, model or unrestricted ingestion endpoint is included.

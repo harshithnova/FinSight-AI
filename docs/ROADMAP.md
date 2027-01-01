@@ -10,3 +10,6 @@ Each module consumes the previous checkpoint. Stop for review before starting th
 |5 • 10h|M9 evaluation and fixes 5h → M10 release and demo 3h → review 2h|Reproduce from clean checkout, record scores and failures, README, CI if available, rehearsal and evidence-based resume bullets|
 
 Every review reserves 40 minutes for important files and architecture, 30 for test failures and debugging, 30 for viva and exercise, 20 for progress and next steps. If behind, cut separate pages, animations, hosting and Docker first. If parsing stalls, preserve failed predictions and review manually. If model access fails, deliver the deterministic comparison and explicitly mark the agent incomplete.
+
+## Day 1 M2 checkpoint
+Local import and retrieval now work for both approved PDFs. Automated requests returned 403. Use the verified local fallback. Review the page links and sparse pages, then freeze an independently transcribed evaluation key outside runtime before M3. Provider access remains deferred. M3 has not started.

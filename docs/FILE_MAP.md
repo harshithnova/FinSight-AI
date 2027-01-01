@@ -52,3 +52,18 @@
 |frontend/tsconfig.json|TypeScript strict compiler options used by Next and tsc|
 |frontend/postcss.config.mjs|PostCSS loads Tailwind for Next|
 |frontend/eslint.config.mjs|ESLint runs Next and TypeScript rules|
+
+## M2 implemented files
+
+|Path|Purpose, dependencies and callers|
+|---|---|
+|backend/app/ingestion/sources.py|CLI importer uses the two-source registry, HTTPX2 streaming, hashlib and PyMuPDF validation for remote and local bytes|
+|backend/app/ingestion/chunking.py|index_pages uses deterministic single-page paragraph and word splitting|
+|backend/app/ingestion/importer.py|PowerShell module entry point uses Settings, connect, source acquisition, PyMuPDF and chunking to version reports, rebuild or switch reviewed versions|
+|backend/app/db/library.sql|SQLite tables, unique indexes and FTS triggers loaded by initialize|
+|backend/app/db/library.py|API and importer schema bootstrap, CLI counts and rebuild using sqlite3|
+|backend/app/db/search.py|Reusable parameterized FTS query and page deduplication for the library router|
+|backend/app/api/library.py|FastAPI dependency opens a request connection, calls search and serves typed metadata and inline evidence|
+|backend/tests/test_library.py|pytest uses temporary PyMuPDF fixtures, HTTPX2 mock transport and TestClient for offline regression|
+|frontend/app/library/page.tsx|Overview links to this React route using frontend/lib/api.ts for active reports, search and PDF URLs|
+|Existing integration|main.py registers library and handlers. config.py and backend/.env.example add storage and limits. connection.py supports sequential FastAPI worker handoff. globals.css styles controls. requirements.txt pins PyMuPDF.|

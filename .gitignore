@@ -30,3 +30,5 @@ reports/
 *.pfx
 *.p12
 /frontend/AGENTS.md
+*.part
+*.tmp

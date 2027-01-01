@@ -43,3 +43,11 @@ footer { padding:24px 4px }
   .icon { padding:6px }
 }
 @media(max-width:410px) { .icon { display:none } }
+.library { padding-bottom:40px }
+.library .panel { padding-bottom:22px; margin:18px 0 }
+.library label { display:grid; gap:6px; color:#335772; font-size:14px; min-width:0 }
+.library input,.library select { width:100%; min-width:0; border:1px solid #c6d6df; border-radius:8px; height:44px; padding:0 10px; color:#112b46 }
+.library button { background:#006d68; color:white; height:44px }
+.library button:disabled { opacity:.55; cursor:default }
+.library h2 { margin-bottom:12px }
+.library .docs:hover { text-decoration:underline }

@@ -1,6 +1,8 @@
 ﻿from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
+from .api import library
 from .api.health import router
 from .core.config import Settings
 
@@ -11,6 +13,9 @@ def create_app(settings: Settings) -> FastAPI:
     api.add_middleware(CORSMiddleware, allow_origins=[settings.frontend_origin],
                        allow_methods=["GET"])
     api.include_router(router, prefix="/api/v1")
+    api.include_router(library.router, prefix="/api/v1")
+    api.add_exception_handler(library.LibraryError, library.unavailable)
+    api.add_exception_handler(RequestValidationError, library.invalid)
     return api
 
 

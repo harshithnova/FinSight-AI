@@ -19,3 +19,32 @@ export async function getHealth(signal: AbortSignal): Promise<Health | "database
   }
   return data;
 }
+export interface Report {
+  id: number; company: string; report_year: number; url: string; sha256: string;
+}
+export interface Passage {
+  report_id: number; company: string; report_year: number; source_url: string;
+  pdf_page: number; printed_page: string | null; chunk_id: number;
+  section: string | null; excerpt: string; score: number;
+}
+
+async function list<T>(path: string): Promise<T[]> {
+  const response = await fetch(base + "/api/v1/" + path, {
+    cache: "no-store", signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error(response.status === 422 ?
+    "Use up to 32 search terms." : "Library unavailable.");
+  const data = await response.json();
+  if (!Array.isArray(data)) throw new Error("Invalid response");
+  return data;
+}
+
+export const reports = () => list<Report>("reports");
+export const pdfUrl = (id: number, page?: number) =>
+  base + "/api/v1/reports/" + id + "/pdf" + (page ? "#page=" + page : "");
+export function search(q: string, company: string, year: string) {
+  const params = new URLSearchParams({ q });
+  if (company) params.set("company", company);
+  if (year) params.set("report_year", year);
+  return list<Passage>("search?" + params);
+}

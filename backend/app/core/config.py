@@ -16,3 +16,12 @@ class Settings(BaseSettings):
     @property
     def agent_configured(self) -> bool:
         return bool(self.gemini_api_key.get_secret_value().strip())
+
+    raw_dir: Path = Path("data/raw")
+    max_pdf_bytes: int = 104857600
+    chunk_size: int = 1200
+    chunk_overlap: int = 150
+
+    @property
+    def storage(self):
+        return (ROOT / self.raw_dir).resolve()

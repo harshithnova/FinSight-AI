@@ -24,3 +24,10 @@ Missing data is a valid response with status partial or unavailable, null affect
 
 ## Implemented in M1
 GET /api/v1/health takes no arguments. HTTP 200 returns {"status":"ok","db":"ok","fts5":true,"agent_configured":false} with the final flag reflecting a nonblank key. Missing FTS5 yields status degraded and fts5 false. Database errors return HTTP 503 with code database_unavailable, safe message and request_id. The client treats missing checks as unknown. Other routes above are planned.
+
+## M2 implemented GET routes under /api/v1
+- /companies returns an array of code, name and periods (active report years).
+- /reports accepts optional company INFY or TCS and returns active id, company, report_year, url and sha256.
+- /reports/{id}/pdf returns inline application/pdf for a stored version, including archived versions. Append #page=N. 404 for absent or unsafe file.
+- /search requires q (1–200 characters, up to 32 terms or quoted groups), optional company, report_year (1900–9999) and limit (1–10, default 5). Returns a flat array with report_id, company, report_year, source_url, pdf_page, printed_page, chunk_id, section, excerpt and score. Empty matches return []. Exact standalone lines precede ascending BM25 and chunk ID. One result per page.
+- Invalid filters return 422 and storage failures 503 with code, message and request_id. Health is unchanged. Ingestion is CLI only.
