@@ -77,3 +77,7 @@ intake_extractions stores a JSON candidate snapshot keyed by staged document FK,
 ## M8.5C financial verification and human approval
 
 intake_reviews holds append-only event snapshots keyed by document, snapshot digest and metric-year slot, with revision, action, reason, evidence, checks, time and optional unique fact link. A new extraction snapshot invalidates prior selections while preserving their history. The existing candidates table now supports ten metrics and March fiscal periods. The promotion adapter lazily rebuilds its legacy CHECKs in a separate SQLite schema transaction with foreign key checks. The existing reviews trigger creates facts. A single transaction covers each selected batch, including new company, report and page references. No chunk insertion. New source URLs must be supplied by the human reviewer. Printed labels on shared spreads resolve from the individual review evidence.
+
+## M8.5E dynamic workspace
+
+No destructive migration. The report URL column can contain a local API path when an official upload is confirmed without an external URL. Reports retain the SHA-256 identity and intake link. The existing approval event retains raw evidence, original scale and printed page, including different printed pages on one physical page. db.registry.backfill(db, settings) indexes approved older intake reports with no chunks after archive verification. Existing pages are reused and financial rows are untouched.

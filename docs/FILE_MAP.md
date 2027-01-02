@@ -192,3 +192,7 @@ frontend/app/ui/shell.tsx adds Documents. frontend/app/documents/page.tsx lists 
 ## M8.5D.1 extraction reliability
 
 ingestion/metadata.py recognizes title variants and facing tables. extraction/tables.py maps split dates and labels, table_worker.py collects source cells and verification.py proposes liabilities. staged.py and cell_prompt.py constrain optional semantic selection. review.py blocks circular validation. frontend/lib/documents.ts and the document detail page expose both input links. backend/tests/test_generalization.py uses synthetic layouts. eval/evaluate_generalization.py reads staged_cells.csv and additional_cells.csv against local snapshots.
+
+## M8.5E dynamic workspace
+
+backend/app/db/registry.py resolves names, aliases, stable IDs, approved years and indexing. db/promotion.py handles atomic registration. api/library.py exposes workspace data. services/comparison.py and financial_validation.py read approved inputs via db/facts.py. agent/planner.py, models.py and tools.py validate dynamic research. services/publication.py, renderer.py and publication.html build saved exports. frontend/lib/workspace.ts persists the selection shared by dashboard.tsx and research/page.tsx. documents/[id]/page.tsx manages explicit approvals. backend/tests/test_workspace.py exercises synthetic approvals through exports.

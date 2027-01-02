@@ -86,3 +86,7 @@ Separate onboarding from production library search. Count approvals and rejectio
 ## M8.5D.1 extraction reliability
 
 Use separate detector and extraction versions. Retain previous snapshots and reviews. Require both unique consolidated balance sheet inputs from one hash-checked archive, year and scale for a staged subtraction. Re-read the evidence at validation. Keep the balance group unresolved when its only check would repeat the formula. A reported total takes precedence. A missing aggregate revenue row stays missing.
+
+## M8.5E dynamic workspace
+
+Prefer exact normalized legal names and unique explicitly labelled NSE symbols. Otherwise assign an ID-prefixed internal code based on the normalized name. Initials are search hints only. Ambiguous matches require clarification. Do not silently merge renamed entities or replace a report for an active issuer-year. Prior importer sources remain available for historical compatibility. Derived balance proposals remain blocked until supported independently.

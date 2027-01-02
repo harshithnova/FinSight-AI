@@ -29,6 +29,7 @@ class Approval(Strict):
     targets: list[Target]=Field(min_length=1,max_length=20)
     confirm: Literal["APPROVE"]
     company_code: str | None=Field(default=None,pattern=r"^[A-Z][A-Z0-9_-]{1,19}$")
+    confirm_official: bool = False
     source_url: HttpUrl | None=None
     reason: Reason | None=None
 

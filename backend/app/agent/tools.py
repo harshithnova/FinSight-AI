@@ -1,4 +1,4 @@
-﻿"""Execute one validated operation. Verify against current evidence before release."""
+"""Execute one validated operation. Verify against current evidence before release."""
 import re
 
 from pydantic import ValidationError
@@ -6,7 +6,8 @@ from pydantic import ValidationError
 from ..api.comparison import Citation, Comparison, Row
 from ..db.facts import approved_facts
 from ..db.search import search
-from ..ingestion.sources import SOURCES
+from ..db.registry import aliases, registered
+from ..services.comparison import EXTRA
 from ..services.comparison import FORMULAS, SLOTS, calculate_row, compare
 from ..services.financial_validation import validate
 from .models import ALIASES, TOOLS, Answer, Clarify, Compare, Search, Unsupported
@@ -25,7 +26,7 @@ def verify_citations(db, request, result):
     if isinstance(request, Search):
         for hit in result.passages:
             check(hit.company == request.company and hit.report_year == request.year
-                  and hit.source_url == SOURCES[request.company][1])
+                  and hit.source_url)
             check(db.execute("""
                 SELECT 1 FROM chunks c JOIN pages p ON c.page_id=p.id
                 JOIN reports r ON r.id=p.report_id JOIN companies co ON co.id=r.company_id
@@ -58,12 +59,12 @@ def verify_citations(db, request, result):
 
 def financial(db, req, intent, selection=None):
     if isinstance(req, Compare):
-        data = Comparison.model_validate(compare(db, req.companies, req.year))
+        data = Comparison.model_validate(compare(db, req.companies, req.year,extended=bool(EXTRA.intersection(selection or [req.metric]))))
         rows, citations, rankings = data.rows, data.citations, data.rankings
     else:
         records = approved_facts(db, [req.company], [req.year, req.year-1])
         citations, rankings = {}, {}
-        row = calculate_row(req.company, req.year, records, citations)
+        row = calculate_row(req.company, req.year, records, citations,registered(db),True)
         rows = [Row.model_validate(row)]
     if selection:
         for row in rows:
@@ -94,10 +95,16 @@ def execute(db, question, name, args, usage):
     if isinstance(req, (Clarify, Unsupported)):
         return Answer(intent=intent, status=intent, missing=[req.missing] if isinstance(req, Clarify) else [])
 
-    years = set(re.findall(r"(?<!\d)\d{4}(?!\d)", question))
+    requested = req.companies if isinstance(req,Compare) else [req.company]
+    remaining=question
+    for code in requested:
+        remaining=re.sub(r"\b"+re.escape(code)+r"\b","",remaining,flags=re.I)
+    years=set(re.findall(r"(?<!\d)\d{4}(?!\d)",remaining))
     text = " ".join(question.lower().split())
-    codes = {v for k, v in ALIASES.items() if re.search(r"\b"+re.escape(k)+r"\b", text)}
+    codes = {v for k, values in aliases(db).items() for v in values if re.search(r"\b"+re.escape(k)+r"\b", text)}
     wanted = set(req.companies) if isinstance(req, Compare) else {req.company}
+    if not wanted <= registered(db).keys():
+        raise Failure("invalid_arguments")
     gaps = []
     if years != {str(req.year)}:
         gaps.append("year")

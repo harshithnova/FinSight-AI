@@ -68,3 +68,7 @@ M8.5D onboarding and financial review UI implemented. M8.5E dashboard integratio
 ## M8.5D.1 extraction reliability
 
 M8.5D.1 adds staging generalization and derived evidence display. Independent review and missing aggregate disclosures remain open. No dashboard integration.
+
+## M8.5E dynamic workspace
+
+M8.5E connects the reviewed upload workflow to comparison, research and publication. Live provider assessment and independent human review of remaining reports are separate from offline integration checks.

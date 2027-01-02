@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
 <title>{{ m.title }}</title>
@@ -27,7 +27,7 @@ footer{margin-top:10pt;padding-top:6pt;border-top:1pt solid #adc2ca}
 td:not(:first-child){font-weight:bold}td small{font-weight:normal}
 .bar span{width:101pt;text-align:right}.bar svg{flex:1;margin:0 12pt}
 .ref{line-height:1.28}.quote{margin:6pt 0}code{font:8pt Consolas,monospace}
-</style></head><body>
+th,td,.bar {overflow-wrap:anywhere} tr,.bar {break-inside:avoid} .chart {break-inside:auto}</style></head><body>
 {% macro brand(section) %}
 <header><strong><svg width="25" height="26" viewBox="0 0 33 34"><path fill="#0d9185" d="M1 8L18 0H32L15 8ZM1 12L10 8V30L1 34Z"/><path fill="#142941" d="M14 12L30 5V13L14 20ZM14 24L23 20V26L14 30Z"/></svg> FinSight <b>AI</b></strong>
 <small>{{ section }} &nbsp; / &nbsp; {{ m.id[:8]|upper }}</small></header>
@@ -43,10 +43,10 @@ td:not(:first-child){font-weight:bold}td small{font-weight:normal}
 <p>{{ g.sentence }} <small>[{{ g.refs|join(', ') }}]</small></p>
 {% endfor %}
 <h2>Financial performance</h2>
-<table><thead><tr><th>Measure</th>{% for co in m.companies %}<th>{{ co }}</th>{% endfor %}{% if m.companies|length > 1 %}<th>Higher value</th>{% endif %}</tr></thead>
+{% for subset in m.companies|batch(3) %}<table><thead><tr><th>Measure</th>{% for co in subset %}<th>{{ co }}</th>{% endfor %}{% if m.companies|length > 1 %}<th>Higher value</th>{% endif %}</tr></thead>
 <tbody>{% for g in groups %}<tr><td>{{ g.label }}</td>
-{% for co in m.companies %}{% set r=g.cells.get(co) %}<td>{% if r %}{{ r.shown }} <small>[{{ r.links|join(', ') }}]</small>{% else %}Unavailable{% endif %}</td>{% endfor %}
-{% if m.companies|length > 1 %}<td>{{ g.leader }}</td>{% endif %}</tr>{% endfor %}</tbody></table>
+{% for co in subset %}{% set r=g.cells.get(co) %}<td>{% if r %}{{ r.shown }} <small>[{{ r.links|join(', ') }}]</small>{% else %}Unavailable{% endif %}</td>{% endfor %}
+{% if m.companies|length > 1 %}<td>{{ g.leader }}</td>{% endif %}</tr>{% endfor %}</tbody></table>{% endfor %}
 <div class="chart"><b>{{ bars[0].row.label }}</b> &nbsp; <small>FY{{ m.year }} · Bars start at zero</small>
 {% for bar in bars %}
 <div class="bar">{{ bar.row.company }}
@@ -75,11 +75,11 @@ SHA-256 &nbsp; <code>{{ s.sha }}</code></div>{% endfor %}
 {% endif %}
 <h2>Sources and limitations</h2>
 {% for s in sources if not memo or s.n in selected %}{% set r=s.ref %}
-<div class="ref">[{{ s.n }}] <a href="{{ r.source_url }}#page={{ r.pdf_page }}">{{ r.company }} FY{{ r.report_year }} report</a> · PDF {{ r.pdf_page }}{% if r.printed_page %} / print {{ r.printed_page }}{% endif %}
-{% if s.money %} · {{ 'Revenue from operations' if r.metric=='revenue_from_operations' else 'Profit for the year' }} FY{{ r.fiscal_year }} · {{ s.money }}{% elif memo %} · Disclosure review{% endif %}
+<div class="ref">[{{ s.n }}] <a href="{{ s.href }}#page={{ r.pdf_page }}">{{ r.company }} FY{{ r.report_year }} report</a>{% if r.source_url.startswith("/api/") %} (reviewer-confirmed upload){% endif %} · PDF {{ r.pdf_page }}{% if r.printed_page %} / print {{ r.printed_page }}{% endif %}
+{% if s.money %} · {{ 'Revenue from operations' if r.metric=='revenue_from_operations' else 'Profit for the year' if r.metric=='profit_for_year' else r.metric|replace('_',' ')|capitalize }} FY{{ r.fiscal_year }} · {{ s.money }}{% elif memo %} · Disclosure review{% endif %}
 {% if not memo %}
 {% if s.money %}<br>Fact {{ r.fact_id }} · Candidate {{ r.candidate_id }} · {{ r.scope }} · {{ r.currency }} {{ r.unit }} · {% if r.validation_reason=='glyph_recovered' %}Digit recovered and reviewed{% else %}Reviewed{% endif %}
-{% if r.raw_label.split()|join(' ')|lower != ('revenue from operations' if r.metric=='revenue_from_operations' else 'profit for the year') %} · Source label spacing irregular{% endif %}
+{% if r.metric in ('revenue_from_operations','profit_for_year') and r.raw_label.split()|join(' ')|lower != ('revenue from operations' if r.metric=='revenue_from_operations' else 'profit for the year') %} · Source label spacing irregular{% endif %}
 <br>Extracted cell (verbatim) “{{ r.raw_value|trim }}” · Reviewed {{ r.reviewed_at }}
 {% else %} · Passage {{ r.chunk_id }} · {{ reasons[s.n] }}{% endif %}
 {% endif %}</div>

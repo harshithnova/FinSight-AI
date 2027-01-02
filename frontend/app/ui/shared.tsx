@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect, useRef, useId, type ReactNode } from "react";
 import { X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { pdfUrl } from "../../lib/api";
@@ -144,8 +144,8 @@ export function Select({
     </span>
   );
 }
-export function Years() {
-  return [2025, 2024, 2023, 2020].map((y) => (
+export function Years({ years }: { years: number[] }) {
+  return years.map((y) => (
     <option key={y} value={y}>
       FY{y}
     </option>
@@ -182,10 +182,15 @@ export function Pdf({ id, page }: { id: number; page?: number }) {
     </a>
   );
 }
+export function series(code: string) {
+  let hash = 0;
+  for (const c of code) hash = (hash * 31 + c.charCodeAt(0)) % 360;
+  return "hsl(" + hash + " 54% 38%)";
+}
 export function Issuer({ code }: { code: string }) {
   return (
     <span className={"issuer " + code}>
-      <i />
+      <i style={{ background: series(code) }} />
       {code}
     </span>
   );

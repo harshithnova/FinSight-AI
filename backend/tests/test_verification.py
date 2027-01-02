@@ -1,4 +1,4 @@
-﻿"""Review integration uses only synthetic local reports."""
+"""Review integration uses only synthetic local reports."""
 import json
 import sqlite3
 
@@ -88,11 +88,12 @@ def test_review(api):
     assert c.post(url+"/reject",json=dict(targets=[missing],reason=" ")).status_code==422
     assert c.post(url+"/reject",json=dict(targets=[missing],reason="absent")).status_code==200
     assert c.post(url+"/approve",json=approve(missing)).status_code==409
+    assert db.execute("select count(*) from chunks").fetchone()[0]==0
     for _ in range(2):
         assert c.post(url+"/approve",json=approve(target)).status_code==200
     facts=c.get("/api/v1/facts?company=EX").json()
     assert len(facts)==1 and facts[0]["amount_crore"]=="150"
-    assert db.execute("select count(*) from chunks").fetchone()[0]==0
+    assert db.execute("select count(*) from chunks").fetchone()[0]==3
     assert c.get(url+"/evidence/total_assets-2030").json()["item"]["state"]=="REJECTED"
     assert sum(x["action"]=="approve" for x in c.get(url+"/history").json())==1
 

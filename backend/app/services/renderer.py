@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from threading import BoundedSemaphore
 
 import pymupdf
@@ -38,7 +38,7 @@ def render(meta, view):
                 page.set_content(html)
                 pdf = page.pdf(format="A4", prefer_css_page_size=True, print_background=True)
                 with pymupdf.open(stream=pdf, filetype="pdf") as doc:
-                    if meta["report_type"] == "executive" and len(doc) != 1:
+                    if meta["report_type"] == "executive" and len(meta["companies"])<=3 and len(doc) != 1:
                         continue
                     if not len(doc) or not all(p.get_text().strip() for p in doc):
                         raise PublicationError("PDF verification failed.", 503)

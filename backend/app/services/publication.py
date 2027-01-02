@@ -1,8 +1,8 @@
-﻿"""Project verified historical results onto print rows, without running tools."""
+"""Project verified historical results onto print rows, without running tools."""
 from decimal import Decimal, localcontext, ROUND_HALF_EVEN
 from collections import defaultdict
 
-from ..ingestion.sources import SOURCES
+from ..db.registry import registered
 from .insights import LABELS
 from .comparison import FORMULAS, SLOTS, ranking
 from .financial_calculations import display
@@ -74,15 +74,19 @@ def build(db, result):
             JOIN pages p ON p.id=c.page_id JOIN reports r ON r.id=p.report_id
             JOIN companies co ON co.id=r.company_id
             WHERE c.run_id=? AND c.claim=? AND c.{field}=? AND c.report_id=?
-            AND p.pdf_page=? AND p.printed_page IS ? AND r.source_url=?
+            AND p.pdf_page=? AND (p.printed_page IS ? OR (r.local_key LIKE 'intake/%' AND p.printed_page IS NULL)) AND r.source_url=?
             AND r.report_year=? AND co.code=? AND c.page_id=
             (SELECT page_id FROM {'financial_evidence WHERE fact_id' if fact else 'chunks WHERE id'}=?)""",
             (result.run_id, claim, key, ref.report_id, ref.pdf_page, ref.printed_page,
              ref.source_url, ref.report_year, ref.company, key)).fetchone()
-        require(record and ref.source_url == SOURCES[ref.company][1])
+        require(record and ref.source_url)
         if fact:
             evidence = db.execute("""SELECT * FROM financial_evidence WHERE fact_id=?
                 AND decision IN ('approve','correct')""", (key,)).fetchone()
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='intake_reviews'").fetchone():
+                audit=db.execute("SELECT json_extract(payload,'$.source.printed_page') FROM intake_reviews WHERE fact_id=?",(key,)).fetchone()
+                if audit:
+                    require(audit[0]==ref.printed_page)
             require(evidence and all(evidence[k] == getattr(ref, k) for k in (
                 "amount_crore", "metric", "raw_label", "period_end", "sha256", "raw_value",
                 "company", "scope", "currency", "unit", "report_id", "year_header")))
@@ -90,6 +94,7 @@ def build(db, result):
         else:
             require(db.execute("SELECT 1 FROM chunks WHERE id=? AND body=?", (key, ref.excerpt)).fetchone())
         return sources.setdefault((field, key), dict(n=len(sources)+1, ref=ref, sha=record[0],
+            href=("http://127.0.0.1:8000" if ref.source_url.startswith("/api/") else "")+ref.source_url,
             money=amount(ref.amount_crore, "crore") if fact else None))["n"]
 
     for task, answer in result.findings.items():
@@ -137,4 +142,4 @@ def build(db, result):
     require(rows or excerpts)
     return dict(rows=rows, excerpts=excerpts, sources=list(sources.values()),
                 gaps=list(dict.fromkeys(gaps)), warnings=result.warnings, limits=result.limitations,
-                names=[SOURCES[c][0] for c in scope.companies])
+                names=[registered(db)[c] for c in scope.companies])

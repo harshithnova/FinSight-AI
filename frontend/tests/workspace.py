@@ -1,4 +1,4 @@
-﻿"""Run with Python Playwright against both local dev servers. Every POST is intercepted."""
+"""Run with Python Playwright against both local dev servers. Every POST is intercepted."""
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = "http://localhost:3000"
@@ -32,6 +32,15 @@ def check(page):
         page.locator(locator).first.wait_for()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), path
 
+    go("/",".companyChoices")
+    expect(page.locator(".highlight")).to_have_count(0)
+    page.get_by_role("button",name="Select all",exact=True).click()
+    count=page.locator(".companyChoices label").count()
+    expect(page.locator(".highlight")).to_have_count(count)
+    page.get_by_role("button",name="Clear selection",exact=True).click()
+    for code in ("INFY","TCS"):
+        page.locator(".companyChoices label").filter(has_text=code).locator("input").check()
+    expect(page.locator(".highlight")).to_have_count(2)
     for width in [1920,1440,1366,1280,1024,768,390,375]:
         page.set_viewport_size({"width":width,"height":{1920:1080,1366:768,1280:800,1024:768,768:1024,390:844,375:812}.get(width,900)})
         for path, locator in [("/",".plotButton"),("/compare",".plotButton"),("/research","textarea"),
@@ -78,11 +87,13 @@ def check(page):
         expect(page.locator("dialog[open]")).to_contain_text("Calculation")
         expect(page.locator("dialog[open] .source")).to_have_count(2)
         page.keyboard.press("Escape")
-    page.get_by_label("Companies", exact=True).select_option("INFY")
+    page.locator(".companyChoices label").filter(has_text="TCS").locator("input").uncheck()
+    page.get_by_label("Chart metric").select_option("revenue_growth")
     expect(page.locator(".plotButton")).to_have_count(1)
     page.get_by_label("Fiscal year").select_option("2024")
     expect(page.locator(".notice").first).to_contain_text("Partial coverage")
-    page.get_by_label("Fiscal year").select_option("2023")
+    assert page.locator("option[value='2023']").count()==0
+    page.get_by_label("Chart metric").select_option("revenue_growth")
     expect(page.locator(".empty")).to_contain_text("No values")
     go("/library",".passage")
     page.get_by_label("Company",exact=True).select_option("INFY")
@@ -132,7 +143,7 @@ def check(page):
     submit.click()
     expect(page.locator("[role=status]")).to_contain_text("Could not complete")
     page.route("**/compare?*",lambda route:route.abort())
-    go("/","[role=alert]")
+    go("/","[role=alert] button")
     page.unroute("**/compare?*")
     page.get_by_text("Retry",exact=True).first.click()
     page.locator(".plotButton").first.wait_for()

@@ -1,4 +1,4 @@
-﻿"""A function name is the intent discriminator. No model-authored answer field."""
+"""A function name is the intent discriminator. No model-authored answer field."""
 import re
 from typing import Annotated, Literal
 
@@ -22,7 +22,9 @@ Company = Annotated[Code, BeforeValidator(normalize)]
 Year = Annotated[int, Field(ge=1900, le=9999)]
 Derived = Literal["revenue_change", "profit_change", "revenue_growth", "profit_growth",
                   "net_margin", "margin_change"]
-MetricName = Literal["revenue", "profit", "revenue_change", "profit_change",
+Statement = Literal["revenue","profit","profit_before_tax","total_expenses","total_assets",
+                    "total_liabilities","total_equity","operating_cash_flow","investing_cash_flow","financing_cash_flow"]
+MetricName = Statement | Literal[ "revenue_change", "profit_change",
                      "revenue_growth", "profit_growth", "net_margin", "margin_change"]
 
 
@@ -33,7 +35,7 @@ class Args(BaseModel):
 class Lookup(Args):
     company: Company
     year: Year
-    metric: Literal["revenue", "profit"]
+    metric: Statement
 
 
 class Calculate(Args):
@@ -43,14 +45,14 @@ class Calculate(Args):
 
 
 class Compare(Args):
-    companies: list[Company] = Field(min_length=2, max_length=2)
+    companies: list[Company] = Field(min_length=2, max_length=256)
     year: Year
     metric: MetricName | Literal["all"] = "all"
 
     @field_validator("companies")
     @classmethod
     def distinct(cls, codes):
-        if len(set(codes)) != 2:
+        if len(set(codes)) != len(codes):
             raise ValueError("duplicate_company")
         return codes
 
@@ -79,9 +81,9 @@ class Unsupported(Args):
 
 # Source requests look up a reviewed cell first. No caller-supplied citation IDs.
 TOOLS = {
-    "read_facts": (Lookup, "financial_fact_lookup", "Read consolidated revenue or group profit in INR crore."),
+    "read_facts": (Lookup, "financial_fact_lookup", "Read an approved consolidated statement amount in INR crore."),
     "calculate_metrics": (Calculate, "financial_calculation", "Calculate one change, growth rate or margin."),
-    "compare_companies": (Compare, "company_comparison", "Compare both companies and rank a metric."),
+    "compare_companies": (Compare, "company_comparison", "Compare selected companies and rank a metric."),
     "search_reports": (Search, "document_search", "Find passages by short literal keywords and report year."),
     "verify_citations": (Lookup, "source_verification", "Locate and verify the source of an approved fact."),
     "clarify": (Clarify, "clarification_required", "Identify a missing or ambiguous input."),

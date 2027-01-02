@@ -72,3 +72,7 @@ M8.5D connects the local document register and financial review workspace. Appro
 ## M8.5D.1 extraction reliability
 
 M8.5D.1 re-extracted and validated nine private reports using the local API. The original six had 108 direct cells. The new reports initially had 10 populated slots for HUL, six for Wipro and a blocked Maruti request. Now 166 direct cells match references and 12 additional liabilities match independent subtraction of the reference inputs. Asian Paints has two missing revenue totals. No approvals or live model requests. M8.5E remains pending.
+
+## M8.5E dynamic workspace
+
+Dynamic company selection, approved-year filtering, selected approval, full-report indexing and version 1.2 publication support implemented. Local state at verification included three issuers and nine existing approved facts. Backfilled the previously approved upload only. No new real approvals. M9 and M10 remain pending.

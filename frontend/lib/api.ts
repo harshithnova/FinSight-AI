@@ -1,4 +1,4 @@
-﻿export const base = (
+export const base = (
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000"
 ).replace(/\/$/, "");
 
@@ -144,7 +144,7 @@ export interface Comparison {
 }
 
 export async function compareCompanies(
-  companies: [string, string],
+  companies: string[],
   fiscalYear: number,
 ): Promise<Comparison> {
   const params = new URLSearchParams({
@@ -165,7 +165,7 @@ export async function compareCompanies(
 }
 export type ResearchRequest = {
   question: string;
-  companies?: ("INFY" | "TCS")[];
+  companies?: string[];
   fiscal_year?: number;
 };
 export type ResearchStatus =

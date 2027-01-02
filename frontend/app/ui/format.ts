@@ -13,7 +13,4 @@ export const issuers = {
   INFY: "Infosys",
   TCS: "Tata Consultancy Services",
 } as const;
-export type Code = keyof typeof issuers;
-export const codes = Object.keys(issuers) as Code[];
-export const pair: [Code, Code] = [codes[0], codes[1]];
-export const isCode = (s: string): s is Code => Object.hasOwn(issuers, s);
+export type Code = string;

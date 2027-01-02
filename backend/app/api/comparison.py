@@ -1,9 +1,10 @@
-﻿from typing import Annotated, Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Query
 from pydantic import BaseModel
 
-from ..ingestion.sources import SOURCES
+import re
+from ..db.registry import registered
 from ..services.comparison import compare
 from .facts import Fact
 from .health import Failure
@@ -64,17 +65,17 @@ class Comparison(BaseModel):
     422: {"model": Failure, "description": "Missing or invalid year, duplicate or malformed codes"},
     503: {"model": Failure, "description": "Storage unavailable"},
 })
-def comparison(db: DB, companies: Annotated[str, Query(max_length=64, examples=["TCS,INFY"])],
+def comparison(db: DB, companies: Annotated[str, Query(max_length=8192, examples=["TCS,INFY"])],
                fiscal_year: Annotated[int, Query(ge=1900, le=9999, examples=[2025])]):
-    """Compare two companies. Metric inputs reference citations by fact ID.
+    """Compare approved companies. Metric inputs reference citations by fact ID.
 
     GET /api/v1/compare?companies=TCS,INFY&fiscal_year=2025
     Missing data yields HTTP 200 partial or unavailable. Display values use two decimals.
     """
     codes = [part.strip().upper() for part in companies.split(",")]
-    if (len(codes) != 2 or len(set(codes)) != 2 or
-            any(not c.isascii() or not c.isalpha() for c in codes)):
-        return failure(422, "invalid_companies", "Enter two distinct comma-separated company codes.")
-    if not set(codes) <= SOURCES.keys():
+    if (len(codes) != len(set(codes)) or
+            any(not re.fullmatch("[A-Z][A-Z0-9_-]{1,19}",c) for c in codes)):
+        return failure(422, "invalid_companies", "Enter distinct comma-separated company codes.")
+    if not set(codes) <= registered(db).keys():
         return failure(404, "unknown_company", "Company is not in the approved registry.")
     return compare(db, codes, fiscal_year)

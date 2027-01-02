@@ -97,3 +97,7 @@ Upload progress measures bytes sent. Metadata detection continues after transfer
 ## M8.5D.1 extraction reliability
 
 A single PDF page can show two printed pages. For example, the first half can hold assets and the second half equity. Match each half to its own date columns. Assets minus equity gives a proposed liability amount. Adding that result back to equity would always reproduce assets, so this is no independent check.
+
+## M8.5E dynamic workspace
+
+A company can have one approved revenue value and no group profit. It belongs in the selector, but its net margin must stay unavailable. The numerator and denominator must both be approved, comparable and cited. Selecting a company changes the view only. Approval changes the database. If a transaction fails midway, the report, index and financial writes roll back together.

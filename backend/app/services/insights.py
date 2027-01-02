@@ -1,4 +1,4 @@
-﻿"""Publication-only presentation. Never repair or rewrite archived excerpts."""
+"""Publication-only presentation. Never repair or rewrite archived excerpts."""
 import re
 from decimal import Decimal, localcontext
 
@@ -10,6 +10,8 @@ LABELS = {
     "revenue_growth": "Revenue growth", "profit_growth": "Group profit growth",
     "net_margin": "Net profit margin", "margin_change": "Net margin change",
 }
+from .comparison import EXTRA
+LABELS.update({name:name.replace("_"," ").capitalize() for name in EXTRA})
 for key in ("revenue", "profit", "net_margin"):
     LABELS["previous_" + key] = LABELS[key] + " (prior year)"
 
@@ -86,6 +88,8 @@ def comparisons(visible):
             if gap == "0.00":
                 delta = "less than 0.01 " + ("crore" if high["unit"] == "crore" else "percentage points")
             sentence = f"{high['company']}’s {label.lower()} exceeded {low['company']}’s by {delta}."
+        elif len(cells)>2 and len(leaders)==1:
+            sentence=f"{leaders[0]['company']} led on {label.lower()} among {len(cells)} available values."
         elif len(leaders) > 1:
             sentence = f"{' and '.join(r['company'] for r in leaders)} tied on {label.lower()}."
         elif len(cells) == 1:

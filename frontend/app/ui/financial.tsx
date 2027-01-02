@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import {
   BookOpen,
@@ -8,10 +8,18 @@ import {
   ArrowDownRight,
 } from "lucide-react";
 import { Comparison, ComparisonMetric as Metric, Passage } from "../../lib/api";
-import { human, Panel, Pdf, Select, Issuer } from "./shared";
+import { human, Panel, Pdf, Select, Issuer, series } from "./shared";
 
 export type Data = Pick<Comparison, "rows" | "citations" | "rankings">;
 export const titles: Record<string, string> = {
+  profit_before_tax: "Profit before tax",
+  total_expenses: "Total expenses",
+  total_assets: "Total assets",
+  total_equity: "Total equity",
+  total_liabilities: "Total liabilities",
+  operating_cash_flow: "Operating cash flow",
+  investing_cash_flow: "Investing cash flow",
+  financing_cash_flow: "Financing cash flow",
   revenue: "Revenue",
   profit: "Group profit",
   net_margin: "Net profit margin",
@@ -177,6 +185,15 @@ const groups: [string, string[]][] = [
   [
     "Growth",
     ["revenue_change", "revenue_growth", "profit_change", "profit_growth"],
+  ],
+  [
+    "Statement totals",
+    Object.keys(titles).filter(
+      (k) =>
+        k.includes("total_") ||
+        k.includes("cash_flow") ||
+        k === "profit_before_tax",
+    ),
   ],
   ["Profitability", ["net_margin", "previous_net_margin", "margin_change"]],
 ];
@@ -346,18 +363,20 @@ export function Chart({ data, year }: { data: Data; year: number }) {
   const pct = (n: number) => (100 * n) / range + "%";
   const measure = unit(rows[0].metrics[key]);
   return (
-    <section className="surface chart">
+    <section className="surface chart" style={{ overflowX: "auto" }}>
       <div className="line">
         <h2>
           <ChartNoAxesColumn />
           Financial comparison
         </h2>
         <Select label="Chart metric" value={key} change={set}>
-          {Object.keys(titles).map((k) => (
-            <option key={k} value={k}>
-              {title(k)}
-            </option>
-          ))}
+          {Object.keys(titles)
+            .filter((k) => rows[0].metrics[k])
+            .map((k) => (
+              <option key={k} value={k}>
+                {title(k)}
+              </option>
+            ))}
         </Select>
       </div>
       <div className="line legend">
@@ -379,7 +398,10 @@ export function Chart({ data, year }: { data: Data; year: number }) {
           No values for {title(key).toLowerCase()} in this period.
         </p>
       ) : (
-        <div className="plot">
+        <div
+          className="plot"
+          style={{ minWidth: rows.length > 2 ? rows.length * 164 : undefined }}
+        >
           {Array.from(
             { length: Math.round((top - floor) / step) + 1 },
             (_, i) => {
@@ -404,7 +426,13 @@ export function Chart({ data, year }: { data: Data; year: number }) {
                 const m = r.metrics[k],
                   n = Number(m.value);
                 return (
-                  <div key={r.company} className={"column " + r.company}>
+                  <div
+                    key={r.company}
+                    style={
+                      { "--series": series(r.company) } as React.CSSProperties
+                    }
+                    className={"column " + r.company}
+                  >
                     {m.value === null || !Number.isFinite(n) ? (
                       <span className="absent">N/A</span>
                     ) : (

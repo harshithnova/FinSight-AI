@@ -130,3 +130,7 @@ GET /api/v1/documents/{document_id}/pdf serves the local staged PDF inline after
 ## M8.5D.1 extraction reliability
 
 Extraction version 8.5D.1 adds optional method derived with inputs (two complete evidence objects) and formula total_assets - total_equity. The page anchor points to assets. Use both inputs for citations. The proposal has no reported raw value or cell box. Review returns balance_not_independent and prevents approval. A blocked extraction returns 409 unresolved_report with specific fields. The existing frontend renders the server message.
+
+## M8.5E dynamic workspace
+
+GET /api/v1/workspace returns code, name, years and reports (hashes) for approved active companies. GET /api/v1/compare accepts one or more distinct codes. Statement totals are included when extended facts exist. Review approve retains explicit targets, revisions and APPROVE. company_code and source_url are optional. New uploads without a URL require confirm_official=true. A local /api/v1/documents/{id}/pdf citation represents a reviewer-confirmed upload, not an independently verified web address. Existing registered report metadata wins. Planner 6.3 supports multiple companies in one comparison within the existing task budget.

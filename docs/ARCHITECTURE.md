@@ -138,3 +138,7 @@ The sidebar links to /documents and /documents/[id]. The register pages through 
 ## M8.5D.1 extraction reliability
 
 Detector 8.5A.5 accepts Annual Integrated Report, plural statement titles and same-spread continuations with comparative and subtotal signals. The table worker handles split March headers and bracketed cash flow references, skipping convenience translations. The source-cell-2 fallback admits plausible alternate labels with mapped year pairs. Send up to 24 candidate IDs with nearby rows and adjacent statement evidence, zero retries, and at most one optional image for unreliable glyphs. No ID means no model-sourced value. Image selection is opt-in and never OCR-only extraction.
+
+## M8.5E dynamic workspace
+
+A first human approval registers the issuer and active report, copies intake pages and chunks to production FTS5, then records reviewed facts within one transaction. Only active approved periods populate the workspace. One approved fact admits the confirmed report's passages for research, never its unapproved numerical candidates. Python compares available reviewed slots and keeps the common-report guard for ratios and growth. Browser storage holds company codes and fiscal year, never source data.

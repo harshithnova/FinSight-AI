@@ -1,4 +1,4 @@
-﻿"""On-demand comparisons from one approved-fact snapshot."""
+"""On-demand comparisons from one approved-fact snapshot."""
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from functools import partial
@@ -6,7 +6,8 @@ import logging
 from typing import Callable
 
 from ..db.facts import approved_facts
-from ..ingestion.sources import SOURCES
+from ..db.registry import registered
+from ..extraction.tables import KINDS
 from .financial_calculations import Unavailable, change, display, growth, margin, margin_change, require
 from .financial_validation import PROFIT, REVENUE, validate, validate_group
 
@@ -43,6 +44,8 @@ class Formula:
     compute: Callable[..., Decimal]
 
 
+EXTRA=set(KINDS)-{REVENUE,PROFIT}
+SLOTS.update({name:(name,0) for name in sorted(EXTRA)})
 FORMULAS = {
     key: Formula((key,), "crore", metric, require) for key, (metric, _) in SLOTS.items()
 }
@@ -76,9 +79,11 @@ def ranking(values, metric):
                 reason=None, explanation=explanation)
 
 
-def calculate_row(code, year, records, citations):
+def calculate_row(code, year, records, citations, names=None, extended=False):
     slots, gaps = {}, {}
     for slot, (metric, offset) in SLOTS.items():
+        if slot in EXTRA and not extended:
+            continue
         matches = [r for r in records if r["company"] == code and r["metric"] == metric
                    and r["fiscal_year"] == year + offset]
         if not matches:
@@ -98,6 +103,8 @@ def calculate_row(code, year, records, citations):
 
     metrics = {}
     for name, formula in FORMULAS.items():
+        if name in EXTRA and not extended:
+            continue
         inputs = [slots[s] for s in formula.inputs if s in slots]
         missing = [s for s in formula.inputs if s in gaps]
         reason = gaps[missing[0]] if missing else None
@@ -117,12 +124,13 @@ def calculate_row(code, year, records, citations):
             display=display(value) if value is not None else None,
             inputs={s: slots[s][0]["fact_id"] for s in formula.inputs if s in slots},
             missing=missing, reason=reason, explanation=REASONS.get(reason), warnings=warnings)
-    return dict(company=code, name=SOURCES[code][0], metrics=metrics, gaps=gaps)
+    return dict(company=code, name=(names or {}).get(code,code), metrics=metrics, gaps=gaps)
 
 
-def compare(db, companies, year):
+def compare(db, companies, year, *, extended=False):
     codes = sorted(companies)
-    if len(codes) != 2 or len(set(codes)) != 2 or not set(codes) <= SOURCES.keys():
+    names=registered(db)
+    if not codes or len(set(codes)) != len(codes) or not set(codes) <= names.keys():
         raise ValueError("invalid_companies")
     records = approved_facts(db, codes, (year, year-1))
     citations = {}
@@ -133,10 +141,11 @@ def compare(db, companies, year):
     with localcontext() as ctx:
         ctx.prec = max(60, 10 * width + 12)
         ctx.rounding = ROUND_HALF_EVEN
-        rows = [calculate_row(code, year, records, citations) for code in codes]
+        extended=extended or any(r["metric"] in EXTRA for r in records)
+        rows = [calculate_row(code, year, records, citations,names,extended) for code in codes]
     rankings = {}
     for name in FORMULAS:
-        if not name.startswith("previous_"):
+        if name in rows[0]["metrics"] and not name.startswith("previous_"):
             values = {row["company"]: Decimal(row["metrics"][name]["value"]) for row in rows
                       if row["metrics"][name]["value"] is not None}
             rankings[name] = ranking(values, name)

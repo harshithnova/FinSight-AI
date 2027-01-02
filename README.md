@@ -211,3 +211,7 @@ Local review lives at /api/v1/documents/{id}/review. POST /validate then GET the
 ## M8.5D document onboarding and review
 
 Open http://localhost:3000/documents with both local servers running. Upload a PDF or open a staged report. Choose Extract financials and Validate when available. Review each source before selecting facts. The Document Library remains the search view for published sources.
+
+## M8.5E dynamic workspace
+
+Open Documents, upload an official consolidated annual report, extract and validate. Inspect the cells, choose eligible years or values and confirm only those you have checked. Registration reuses the company when possible. Without a URL the reviewer must confirm the upload is official. The local PDF remains the evidence. Use View on Dashboard to choose approved companies and year. Run research from AI Research and export a verified result from saved research. No selection is required on first visit.

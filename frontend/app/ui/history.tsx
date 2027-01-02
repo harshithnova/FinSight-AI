@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import Link from "next/link";
 import { History, ArrowRight, ChevronRight, ChevronLeft } from "lucide-react";
@@ -198,7 +198,15 @@ function Records({ items, compact }: { items: Summary[]; compact: boolean }) {
     </>
   );
 }
-export function HistoryList({ compact = false }: { compact?: boolean }) {
+export function HistoryList({
+  compact = false,
+  codes,
+  year,
+}: {
+  compact?: boolean;
+  codes?: string[];
+  year?: number;
+}) {
   return (
     <section
       className={"surface history " + (compact ? "compact" : "fullHistory")}
@@ -214,8 +222,21 @@ export function HistoryList({ compact = false }: { compact?: boolean }) {
           </Link>
         </div>
       )}
-      <Load load={compact ? latest : allRuns}>
-        {(items) => <Records compact={compact} items={items} />}
+      <Load load={compact && !codes ? latest : allRuns}>
+        {(items) => (
+          <Records
+            compact={compact}
+            items={
+              codes
+                ? items.filter(
+                    (i) =>
+                      i.fiscal_year === year &&
+                      i.companies.some((c) => codes.includes(c)),
+                  )
+                : items
+            }
+          />
+        )}
       </Load>
     </section>
   );

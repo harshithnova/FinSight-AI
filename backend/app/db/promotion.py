@@ -1,5 +1,6 @@
-﻿"""Atomic bridge to the original review trigger and facts table."""
+"""Atomic bridge to the original review trigger and facts table."""
 from pathlib import Path
+from .registry import registration, index_report
 import json
 import sqlite3
 
@@ -67,19 +68,29 @@ def identity(db,doc,meta):
 def promote(db,doc,meta,item,action):
     report=identity(db,doc,meta)
     if not report:
-        if not action.company_code or not action.source_url:
-            conflict("explicit_company_code_and_official_url_required")
-        company=db.execute("SELECT * FROM companies WHERE code=?",(action.company_code,)).fetchone()
+        if not action.source_url and not action.confirm_official:
+            raise UploadError(409,"official_source_required","Confirm the uploaded report is an official publication.")
+        code=action.company_code or registration(db,doc,meta["company"])
+        url=str(action.source_url) if action.source_url else "/api/v1/documents/"+doc["id"]+"/pdf"
+        company=db.execute("SELECT * FROM companies WHERE code=?",(code,)).fetchone()
+        if not company:
+            from ..ingestion.sources import SOURCES
+            if code in SOURCES and compact(SOURCES[code][0])!=compact(meta["company"]):
+                conflict("reserved_company_code")
         if company and compact(company["name"])!=compact(meta["company"]):
             conflict("company_code_mismatch")
         if not company:
             if any(compact(c[0])==compact(meta["company"]) for c in db.execute("SELECT name FROM companies")):
                 conflict("company_exists")
-            db.execute("INSERT INTO companies(code,name) VALUES(?,?)",(action.company_code,meta["company"]))
+            db.execute("INSERT INTO companies(code,name) VALUES(?,?)",(code,meta["company"]))
+        if db.execute("""SELECT 1 FROM reports JOIN companies ON companies.id=company_id
+                       WHERE code=? AND report_year=? AND active""",(code,meta["fiscal_year"])).fetchone():
+            conflict("active_report_exists")
         db.execute("""INSERT INTO reports(company_id,report_year,source_url,local_key,sha256,active)
             SELECT id,?,?,?,?,1 FROM companies WHERE code=?""",
-            (meta["fiscal_year"],str(action.source_url),"intake/"+doc["storage_key"],doc["sha256"],action.company_code))
+            (meta["fiscal_year"],url,"intake/"+doc["storage_key"],doc["sha256"],code))
         report=identity(db,doc,meta)
+        index_report(db,doc["id"],report["id"])
     if (action.company_code and action.company_code!=report["code"]) or (
             action.source_url and str(action.source_url)!=report["source_url"]):
         conflict("report_conflict")

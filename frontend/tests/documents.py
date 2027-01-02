@@ -1,4 +1,4 @@
-﻿"""Run with python -m frontend.tests.documents against the local UI.
+"""Run with python -m frontend.tests.documents against the local UI.
 Intercept every API request and use an isolated FastAPI app with synthetic PDFs.
 """
 from pathlib import Path
@@ -115,6 +115,17 @@ def check(page,api,folder):
     assert len(api.get(review+"?include_final=true").json())==20
     assert len(api.get(review+"?state=APPROVED").json())==3
     assert api.get(urlsplit(url).path,headers={"Origin":"https://outside.example"}).status_code==403
+    page.set_viewport_size({"width":1440,"height":900})
+    page.goto("http://localhost:3000/")
+    expect(page.locator(".companyChoices input")).to_be_checked()
+    expect(page.locator(".highlight")).to_contain_text("Example Limited")
+    button("Clear selection").click()
+    expect(page.locator(".highlight")).to_have_count(0)
+    button("Select all").click()
+    page.get_by_label("Fiscal year").select_option("2029")
+    page.reload()
+    expect(page.get_by_label("Fiscal year")).to_have_value("2029")
+    expect(page.locator(".companyChoices input")).to_be_checked()
     # Deliberately damage only the temporary fixture to verify the digest guard.
     fixture=api.app.state.settings.upload_dir
     assert fixture.is_absolute() and fixture.parent==Path(folder)

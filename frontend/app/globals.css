@@ -1738,3 +1738,17 @@ mark {
     gap: 12px;
   }
 }
+
+.companyPicker {margin-bottom:20px;display:grid;gap:14px}
+.companyPicker .inline,.companyChoices,.selectionTools,.chart .legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.companyPicker input[type=search]{max-width:100%;width:320px;padding:10px 14px;border:1px solid #ccd8df;border-radius:6px}
+.companyChoices{max-height:180px;overflow:auto}
+.companyChoices label,.selectionTools label{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.companyChoices label{padding:10px;border:1px solid #dce5ec;border-radius:6px}
+.companyChoices label:has(:checked){background:#eef9f7;border-color:#61aca3}
+.companyChoices small{color:#52677b}
+.companyChoices input,.selectionTools input,progress{accent-color:#00796f}
+.executive .highlights{grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}
+.highlight,.column,.issuer{--series:#6655a6;--shade:#f2effb;--text:#534488}
+.highlight:nth-child(3n){--series:#3568d4}
+.highlight:nth-child(3n+1){--series:#0d9185}

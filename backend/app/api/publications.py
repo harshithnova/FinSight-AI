@@ -1,4 +1,4 @@
-﻿"""Local publication routes. Source annual reports keep their existing namespace."""
+"""Local publication routes. Source annual reports keep their existing namespace."""
 import hashlib
 import json
 import logging
@@ -17,7 +17,7 @@ from ..db import publications as store
 from ..services import renderer
 from ..services.publication import PublicationError, build
 
-VERSION = "1.1"
+VERSION = "1.2"
 Kind = Literal["executive", "detailed"]
 router = APIRouter(tags=["Research publications"], dependencies=[Depends(local)])
 

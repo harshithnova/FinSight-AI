@@ -30,6 +30,8 @@ def approved_facts(db, companies=(), years=()):
         if linked:
             audit=db.execute("SELECT payload FROM intake_reviews WHERE fact_id=?",(row["fact_id"],)).fetchone()
             if audit:
-                fact["printed_page"]=json.loads(audit[0])["source"]["printed_page"]
+                source=json.loads(audit[0])["source"]
+                fact["printed_page"]=source["printed_page"]
+                fact["review_source"]=source
         result.append(fact)
     return result

@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import { includeApproved } from "../../../lib/workspace";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
@@ -137,6 +138,28 @@ function Workspace({ data, reload }: { data: Entry; reload: () => void }) {
       (i) => i.metric === metrics[0] && i.original.fiscal_year === year,
     ) ??
     rows[0];
+  const eligible = rows.filter((i) => i.state === "VALIDATED");
+  const approved = rows.filter((i) => i.state === "APPROVED").length;
+  function selection(label: string, values: Fact[]) {
+    const slots = values.map((v) => v.slot);
+    return (
+      <label key={label}>
+        <input
+          type="checkbox"
+          disabled={!!busy || !slots.length}
+          checked={!!slots.length && slots.every((s) => picked.includes(s))}
+          onChange={(e) =>
+            pick(
+              e.target.checked
+                ? [...new Set([...picked, ...slots])]
+                : picked.filter((s) => !slots.includes(s)),
+            )
+          }
+        />
+        {label}
+      </label>
+    );
+  }
   const checked = rows.filter(
     (i) => picked.includes(i.slot) && i.state === "VALIDATED",
   );
@@ -168,6 +191,10 @@ function Workspace({ data, reload }: { data: Entry; reload: () => void }) {
         );
       } else {
         setItems(await review(id, operation, body));
+        if (operation === "approve")
+          await includeApproved(doc.sha256).catch(() =>
+            fail("Approved. Select the company on the dashboard."),
+          );
         notify(
           (
             {
@@ -294,6 +321,41 @@ function Workspace({ data, reload }: { data: Entry; reload: () => void }) {
                 <ListChecks />
                 {pending ? "Validate" : "Revalidate"}
               </button>
+            </div>
+            <div className="surface padded stack">
+              <div className="line">
+                <strong>
+                  {rows.length} values / {eligible.length} validated /{" "}
+                  {rows.filter((i) => i.state === "NEEDS_REVIEW").length}{" "}
+                  require review / {approved} approved
+                </strong>
+                <progress
+                  aria-label="Approval progress"
+                  value={approved}
+                  max={rows.length || 1}
+                />
+                {approved > 0 && (
+                  <Link className="action" href="/">
+                    View on Dashboard
+                  </Link>
+                )}
+              </div>
+              <div className="selectionTools">
+                {selection("Select all eligible", eligible)}
+                {[year, (year ?? 0) - 1].map((y) =>
+                  selection(
+                    "FY" + y,
+                    eligible.filter((i) => i.original.fiscal_year === y),
+                  ),
+                )}
+                <button
+                  className="outline"
+                  disabled={!picked.length || !!busy}
+                  onClick={() => pick([])}
+                >
+                  Clear selection
+                </button>
+              </div>
             </div>
             <div className="reviewGrid">
               <section className="surface metricSheet">
@@ -625,8 +687,11 @@ function Decision({
           if (!fields.has("confirm")) return;
           body.confirm = "APPROVE";
           if (fields.has("company_code")) {
-            body.company_code = fields.get("company_code");
-            body.source_url = fields.get("source_url");
+            body.confirm_official = true;
+            if (fields.get("company_code"))
+              body.company_code = fields.get("company_code");
+            if (fields.get("source_url"))
+              body.source_url = fields.get("source_url");
           }
         } else {
           body.reason = fields.get("reason");
@@ -652,7 +717,20 @@ function Decision({
         </button>
       </div>
       <strong>{company(data.doc)}</strong>
-      <ul>
+      {action === "approve" && (
+        <p>
+          {targets.length} selected / FY
+          {[...new Set(targets.map((f) => f.original.fiscal_year))].join(
+            ", FY",
+          )}{" "}
+          / {targets.filter((f) => source(f)?.method === "derived").length}{" "}
+          derived /{" "}
+          {targets.flatMap((f) => f.warnings).join(", ") ||
+            "No selection warnings"}
+          . Unresolved values excluded.
+        </p>
+      )}
+      <ul style={{ maxHeight: 180, overflowY: "auto" }}>
         {targets.map((f) => (
           <li className="line" key={f.slot}>
             {metric(f.metric)} · FY{f.original.fiscal_year}
@@ -667,14 +745,14 @@ function Decision({
               {!list.some((r) => r.sha256 === data.doc.sha256) && (
                 <>
                   <p>
-                    First approval registers this report. Verify the company
-                    code and official report link.
+                    Registration reuses the issuer or assigns a code
+                    automatically. Both fields are optional. Without a link,
+                    citations open the uploaded PDF.
                   </p>
                   <label>
                     Company code
                     <input
                       name="company_code"
-                      required
                       pattern="[A-Z][A-Z0-9_\-]{1,19}"
                       placeholder="Uppercase issuer code"
                     />
@@ -684,7 +762,6 @@ function Decision({
                     <input
                       type="url"
                       name="source_url"
-                      required
                       placeholder="https://"
                     />
                   </label>
@@ -692,7 +769,8 @@ function Decision({
               )}
               <label className="confirm">
                 <input type="checkbox" name="confirm" required />I checked the
-                sources and approve these {targets.length} selected{" "}
+                official report, company and sources and approve these{" "}
+                {targets.length} selected{" "}
                 {targets.length === 1 ? "fact" : "facts"} for production.
               </label>
             </>

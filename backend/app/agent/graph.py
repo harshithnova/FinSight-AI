@@ -1,4 +1,4 @@
-﻿"""Sequential LangGraph. Every invocation owns its runtime and evidence."""
+"""Sequential LangGraph. Every invocation owns its runtime and evidence."""
 from datetime import datetime, timezone
 import hashlib
 import logging
@@ -72,7 +72,7 @@ def run(db, settings, request, provider):
         events.append(dict(sequence=len(events)+1, node=node, status=status, duration_ms=elapsed(t), **details))
 
     def receive(s):
-        return dict(target=scope(s["request"],settings), route="plan")
+        return dict(target=scope(s["request"],settings,db), route="plan")
 
     def plan(s):
         t = monotonic()

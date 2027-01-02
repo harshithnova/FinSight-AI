@@ -1,6 +1,7 @@
 ﻿"use client";
 import { Actions } from "../reports/actions";
-import { duration, isCode, pair } from "../ui/format";
+import { workspace } from "../../lib/workspace";
+import { duration } from "../ui/format";
 import {
   Suspense,
   useLayoutEffect,
@@ -36,18 +37,18 @@ const suggestions = [
   [
     "Comparative research",
     Scale,
-    "Compare TCS and Infosys revenue growth and net profit margins in FY2025.",
+    "Compare selected companies by revenue growth and net profit margin.",
   ],
+  ["Financial performance", ChartColumn, "Compare all selected companies."],
   [
-    "Financial performance",
-    ChartColumn,
-    "Compare TCS and Infosys financial performance in FY2024. Which growth figures are unavailable?",
+    "Profitability",
+    Percent,
+    "Which selected company has the highest net margin?",
   ],
-  ["Profitability", Percent, "What was Infosys’ net profit margin in FY2025?"],
   [
     "Business risks",
     ShieldCheck,
-    "Identify one documented business risk for TCS and one for Infosys in FY2025.",
+    "Identify documented business risks for the selected companies.",
   ],
 ] as const;
 const reasons: Record<string, string> = {
@@ -57,7 +58,7 @@ const reasons: Record<string, string> = {
   invalid_scope: "The plan did not match the request. Try simpler wording.",
   year_required_or_conflict:
     "Specify one fiscal year that matches your filter.",
-  company_required: "Specify Infosys or TCS.",
+  company_required: "Select approved companies or use their names.",
   missing_key: "Gemini is not configured.",
   rate_limited: "Provider limit reached. Try later.",
   timeout: "Provider timed out.",
@@ -216,9 +217,12 @@ function Findings({ r }: { r: ResearchRun }) {
   );
 }
 function Composer() {
+  return <Load load={workspace}>{(w) => <ResearchForm w={w} />}</Load>;
+}
+function ResearchForm({ w }: { w: Awaited<ReturnType<typeof workspace>> }) {
   const [q, set] = useState(""),
-    [company, filter] = useState(""),
-    [year, period] = useState(""),
+    [company, filter] = useState(w.codes.length ? "both" : ""),
+    [year, period] = useState(w.year ? String(w.year) : ""),
     [busy, wait] = useState(false),
     [error, fail] = useState("");
   const [run, save] = useState<ResearchRun>();
@@ -248,7 +252,7 @@ function Composer() {
         await submitResearch({
           question: q.trim(),
           companies:
-            company === "both" ? pair : isCode(company) ? [company] : undefined,
+            company === "both" ? w.codes : company ? [company] : undefined,
           fiscal_year: year ? Number(year) : undefined,
         }),
       );
@@ -310,14 +314,18 @@ function Composer() {
             <div className="inline">
               <Select label="Companies" value={company} change={filter}>
                 <option value="">Company from question</option>
-                <option value="both">Both companies</option>
-                {pair.map((c) => (
-                  <option key={c}>{c}</option>
+                {w.codes.length > 0 && (
+                  <option value="both">Workspace ({w.codes.length})</option>
+                )}
+                {w.issuers.map(({ code: c, name }) => (
+                  <option value={c} key={c}>
+                    {name}
+                  </option>
                 ))}
               </Select>
               <Select label="Year" value={year} change={period}>
                 <option value="">Year from question</option>
-                <Years />
+                <Years years={w.years} />
               </Select>
             </div>
             <button className="primary" disabled={busy || !q.trim()}>
