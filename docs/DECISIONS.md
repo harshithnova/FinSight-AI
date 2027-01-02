@@ -78,3 +78,7 @@ Extract directly reported consolidated rows only. Exclude shareholder allocation
 ## M8.5C financial verification and human approval
 
 The five statuses separate unexamined, machine-validated, blocked, rejected and approved candidates. Existing reviewed duplicates are blocked even if amounts match. Accept corrections only by selecting a re-read source cell or supplying a separate disclosure page with a unique supported total. No arithmetic substitutes for missing direct evidence. Retain local-only authorization. Explicit confirmation records an operator decision, without authenticated user attribution.
+
+## M8.5D document onboarding and review
+
+Separate onboarding from production library search. Count approvals and rejections as human decisions. Show missing values within status totals. Preserve decimal strings, including zero. Require deliberate selection and confirmation before sending approvals. Manual corrections reference existing cells or eligible disclosure pages, never typed amounts.

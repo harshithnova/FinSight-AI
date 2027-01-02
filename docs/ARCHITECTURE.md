@@ -130,3 +130,7 @@ Staged analysis supplies only consolidated balance sheet, profit and loss and ca
 ## M8.5C financial verification and human approval
 
 The local reviewer loads the current immutable extraction grid and verifies the archived SHA-256. The isolated worker rereads only relevant statement regions, metadata anchors and requested supplemental pages. Source equality includes fiscal header, original and decoded cell, coordinates, scope, unit and Decimal conversion. Compare assets with equity plus liabilities and the three cash flows with the reported net movement before FX. Allow half the final displayed digit for each operand after unit conversion. Missing inputs block the dependent group. A failed or incomplete check never supplies an amount. Validation stores review events only. Explicit promotion rechecks the selected revisions and evidence under a serialized database write. No Gemini or search indexing.
+
+## M8.5D document onboarding and review
+
+The sidebar links to /documents and /documents/[id]. The register pages through local uploads, reads the current review snapshot and derives processing, extracted counts and human progress. No extraction runs on navigation. The review screen posts only explicit actions with current slot revisions. The PDF link uses the staged archive guard rather than publishing unapproved files.

@@ -207,3 +207,7 @@ POST /api/v1/documents/{uuid}/extract then GET /api/v1/documents/{uuid}/candidat
 ## M8.5C financial verification and human approval
 
 Local review lives at /api/v1/documents/{id}/review. POST /validate then GET the queue and /evidence/{slot}. POST /correct or /reject with a reason. POST /approve requires explicit slot revisions and confirmation. See docs/API_CONTRACTS.md before any promotion. Automated validation never approves.
+
+## M8.5D document onboarding and review
+
+Open http://localhost:3000/documents with both local servers running. Upload a PDF or open a staged report. Choose Extract financials and Validate when available. Review each source before selecting facts. The Document Library remains the search view for published sources.

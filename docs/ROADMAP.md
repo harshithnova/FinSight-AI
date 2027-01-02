@@ -60,3 +60,7 @@ M8.5B staged extraction implemented. Approval and further onboarding remain outs
 ## M8.5C financial verification and human approval
 
 M8.5C backend verification and explicit review implemented. Outstanding source gaps and human decisions remain. M8.5D has not started.
+
+## M8.5D document onboarding and review
+
+M8.5D onboarding and financial review UI implemented. M8.5E dashboard integration remains pending.

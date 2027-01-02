@@ -1,5 +1,8 @@
 """Local multipart intake. Limit the actual body before spooling and the file during copy."""
 import logging
+import hashlib
+from fastapi.responses import FileResponse
+from ..core.config import ROOT
 import re
 from threading import BoundedSemaphore
 from typing import Literal
@@ -170,6 +173,21 @@ def documents(db: DB, page: int=Query(1,ge=1,le=100000), limit: int=Query(10,ge=
 def detail(document_id: UUID, db: DB):
     intake.initialize(db)
     return intake.document(db.execute("SELECT * FROM intake_documents WHERE id=?",(document_id.hex,)).fetchone())
+
+
+@router.get("/{document_id}/pdf",response_class=FileResponse)
+def staged_pdf(document_id: UUID,request: Request,db: DB):
+    """Local-only source for pre-approval review."""
+    item=detail(document_id,db)
+    root=(ROOT/request.app.state.settings.upload_dir).resolve()
+    path=root/(document_id.hex+".pdf")
+    if path.is_symlink() or not path.is_file() or path.resolve().parent!=root:
+        raise UploadError(404,"archive_unavailable","Source PDF unavailable.")
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream,"sha256").hexdigest()!=item["sha256"]:
+            raise UploadError(409,"archive_changed","Source PDF digest mismatch.")
+    return FileResponse(path,media_type="application/pdf",filename=path.name,
+                        content_disposition_type="inline",headers={"Cache-Control":"private, no-store"})
 
 
 @router.get("/{document_id}/status",response_model=Status)

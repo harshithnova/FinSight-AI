@@ -7,6 +7,7 @@ import {
   ChartColumn,
   ScanSearch,
   Files,
+  FolderOpen,
   History,
   Activity,
   SquareArrowOutUpRight,
@@ -25,6 +26,7 @@ const routes = [
   ["/compare", "Compare", ChartColumn],
   ["/research", "AI Research", ScanSearch],
   ["/library", "Document Library", Files],
+  ["/documents", "Documents", FolderOpen],
   ["/history", "Research History", History],
   ["/reports", "Reports", FileText],
 ] as const;
@@ -202,7 +204,8 @@ function Commands() {
   );
 }
 export default function Shell({ children }: { children: React.ReactNode }) {
-  const path = usePathname();
+  const pathname = usePathname();
+  const path = pathname.startsWith('/documents/') ? '/documents' : pathname;
   const active = routes.find((r) => r[0] === path)?.[1] || "Workspace";
   const nav = (
     <nav
@@ -290,7 +293,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             )}
           </Link>
         </header>
-        <main key={path}>{children}</main>
+        <main key={pathname}>{children}</main>
       </div>
     </>
   );

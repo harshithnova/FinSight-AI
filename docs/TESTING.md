@@ -280,3 +280,7 @@ Final verification passed 334 pytest cases in 97.92 seconds, pip check, npm ls, 
 ## M8.5C financial verification and human approval
 
 360 backend tests passed, including 11 isolated verification cases. pip check clean. Synthetic approvals, rejection, corrections, invalid values, evidence tampering, stale revisions, duplicate approval, missing inputs, equation failures and transactional rollback covered. An in-memory copy retained all eight existing approved records and evidence through the schema upgrade. Production migration deferred until explicit promotion. Real runs used validation only. 80 validated, 40 require review (30 balance slots, 2 revenue gaps and 8 existing facts). No new approvals. Production and extraction fingerprints unchanged. Integrity ok and no FK violations.
+
+## M8.5D document onboarding and review
+
+TypeScript, ESLint, production build and 51 intake/verification tests passed. With the local UI running, use .venv/Scripts/python -m frontend.tests.documents for isolated Chromium upload, drag-and-drop duplicate, filters, extraction, validation, PDF access and integrity, correction, approval confirmation, bulk selection, rejection, history and responsive checks. Workspace Chromium passed at eight widths after preserving the Document Library command ordering. Read-only inspection of six reports retained 80 validated and 40 review-required slots. No production approvals or Gemini calls.

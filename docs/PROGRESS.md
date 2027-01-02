@@ -64,3 +64,7 @@ Implemented private comparative extraction for ten metrics. The six development 
 ## M8.5C financial verification and human approval
 
 Validated the six existing M8.5B snapshots without another extraction benchmark. 80 VALIDATED and 40 NEEDS_REVIEW. All 12 cash movements matched. Two balance equations matched and ten lack a reported liabilities total. No real approvals, new production facts or model calls. M8.5D pending.
+
+## M8.5D document onboarding and review
+
+M8.5D connects the local document register and financial review workspace. Approval tests used synthetic data only. The six stored reports were accessed read-only. No extraction rules or dashboard integrations changed.

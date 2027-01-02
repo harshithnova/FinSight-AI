@@ -1,0 +1,370 @@
+﻿.docs .dropZone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  border: 1px dashed #9daebf;
+  border-radius: 9px;
+  background: #fafcfd;
+  text-align: left;
+}
+.docs .dropZone > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--teal);
+}
+.docs .dropZone.over {
+  background: #e5f6f3;
+  border-color: var(--teal);
+}
+.docs .browse,
+.docs .register a,
+.docs .bigValue {
+  color: var(--teal);
+}
+.docs .browse {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.docs progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  accent-color: var(--teal);
+  margin-top: 5px;
+}
+.docs .docFilters label {
+  border: 1px solid var(--line);
+  padding-left: 12px;
+  border-radius: 7px;
+}
+.docs .docFilters input {
+  border: 0;
+  padding-left: 0;
+  min-width: 0;
+}
+.docs table {
+  white-space: normal;
+}
+.docs table th,
+.docs table td {
+  padding: 13px 16px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.docs thead th {
+  background: #f7f9fc;
+  color: var(--muted);
+  font-size: 12px;
+}
+.docs .register td:first-child {
+  width: 31%;
+  overflow-wrap: anywhere;
+}
+.docs .register td:first-child a {
+  font-weight: 620;
+  color: var(--ink);
+}
+.docs .register a:hover {
+  text-decoration: underline;
+}
+.docs .register small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.docs .register tr:hover {
+  background: #f9fbfc;
+}
+.docs .humanProgress {
+  max-width: 140px;
+  font-size: 12px;
+}
+.docs .docState {
+  font-size: 11px;
+  font-weight: 580;
+  color: var(--muted);
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.docs .docState:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.docs [data-tone="ok"] {
+  color: var(--teal);
+}
+.docs [data-tone="approved"] {
+  color: #295ab8;
+}
+.docs [data-tone="warn"] {
+  color: #915411;
+}
+.docs [data-tone="bad"],
+.docs .reject {
+  color: #aa3442;
+}
+.docs .back {
+  margin-bottom: 14px;
+  width: fit-content;
+}
+.docs .docMeta {
+  overflow-wrap: anywhere;
+}
+.docs .docMeta p {
+  margin-top: 6px;
+}
+.docs .summaryLine span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.docs .summaryLine strong {
+  color: var(--ink);
+  font-size: 16px;
+  padding-right: 2px;
+}
+.docs .reviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.docs .sourceBox {
+  position: sticky;
+  top: 82px;
+  scroll-margin-top: 84px;
+  overflow-wrap: anywhere;
+}
+.docs .bigValue {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.docs .sourceBox h2 {
+  margin: 6px 0 9px;
+}
+.docs .evidenceText {
+  border-left: 3px solid var(--teal);
+  padding: 12px 14px;
+  background: var(--bg);
+}
+.docs .evidenceText p {
+  margin: 7px 0;
+  white-space: pre-line;
+}
+.docs .metricSheet table {
+  table-layout: fixed;
+}
+.docs .metricSheet th {
+  font-size: 12px;
+  padding: 10px 13px;
+}
+.docs .metricSheet th:first-child {
+  width: 33%;
+}
+.docs .metricSheet thead th:not(:first-child) {
+  text-align: right;
+}
+.docs .metricSheet td {
+  padding: 0 12px 0 6px;
+}
+.docs .metricSheet .group {
+  background: #eef8f7;
+  color: #076860;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.075em;
+  padding: 7px 13px;
+}
+.docs .valuePick {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.docs .valuePick button {
+  padding: 8px 0;
+  display: grid;
+  flex: 1;
+  justify-items: end;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+.docs input[type="checkbox"] {
+  min-width: 15px;
+  min-height: 15px;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.docs td.chosen {
+  box-shadow: inset 0 0 0 1.5px var(--teal);
+  background: #f1fbfa;
+}
+.docs .decision {
+  margin: auto;
+  height: fit-content;
+  max-height: 90dvh;
+  border-radius: 10px;
+  width: min(94vw, 510px);
+  padding: 6px;
+}
+.docs .decision label:not(.confirm) {
+  display: grid;
+  gap: 5px;
+}
+.docs .decision :is(input, textarea, select):not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+.docs .decision li,
+.docs .reviewLog li {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 13px;
+}
+.docs .decision ul {
+  max-height: 24vh;
+  overflow: auto;
+}
+.docs .decision .confirm {
+  align-items: flex-start;
+}
+.docs .decision button.primary {
+  margin-left: auto;
+}
+@media (max-width: 1099px) {
+  .docs .reviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs .sourceBox {
+    position: static;
+  }
+}
+@media (max-width: 960px) {
+  .docs .register thead {
+    display: none;
+  }
+  .docs .register tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .docs .register td {
+    padding: 0;
+    border: 0;
+  }
+  .docs .register td:first-child,
+  .docs .register td:last-child {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .docs .register td[data-label]:before {
+    display: block;
+    content: attr(data-label);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .docs .register tbody {
+    display: block;
+  }
+}
+@media (max-width: 600px) {
+  .docs .dropZone {
+    padding: 17px;
+  }
+  .docs .docFilters,
+  .docs .docFilters label,
+  .docs .docFilters .select,
+  .docs .docFilters select {
+    width: 100%;
+  }
+  .docs .metricSheet td {
+    padding: 0 4px;
+  }
+  .docs .metricSheet th {
+    font-size: 11px;
+    padding: 7px;
+    overflow-wrap: anywhere;
+  }
+  .docs .metricSheet .docState {
+    font-size: 10px;
+    white-space: normal;
+    text-align: right;
+  }
+  .docs .valuePick {
+    flex-direction: column-reverse;
+    align-items: end;
+    gap: 0;
+    padding-bottom: 6px;
+  }
+  .docs .valuePick button {
+    font-size: 11px;
+    padding: 6px 0;
+    max-width: 100%;
+    text-align: right;
+  }
+  .docs .metricSheet .primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.docs .docMeta summary,
+.docs .sourceBox summary {
+  padding: 2px 0;
+}
+.docs .docMeta summary svg:first-child {
+  margin-left: 0;
+  transform: none;
+}
+.docs summary {
+  overflow-wrap: anywhere;
+}
+.docs .sourceBox summary + p {
+  margin-top: 8px;
+}
+.docs .humanProgress progress {
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  height: 5px;
+  background: #e3eaf1;
+  overflow: hidden;
+}
+.docs .humanProgress progress::-webkit-progress-bar {
+  background: #e3eaf1;
+}
+.docs .humanProgress progress::-webkit-progress-value {
+  background: var(--teal);
+}
+.docs .summaryLine span {
+  white-space: nowrap;
+}
+.docs .sourceBox .stack {
+  gap: 16px;
+}
+.docs .sourceBox .notice {
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.docs .docMeta p {
+  overflow-wrap: anywhere;
+}
+.docs .reviewGrid .sourceBox {
+  max-height: calc(100dvh - 104px);
+  overflow: auto;
+}
+@media (max-width: 1099px) {
+  .docs .reviewGrid .sourceBox {
+    max-height: none;
+  }
+}

@@ -184,3 +184,7 @@ backend/app/extraction/tables.py matches labels, year bands and scales. table_wo
 ## M8.5C financial verification and human approval
 
 backend/app/api/verification.py defines local review routes and action models, registered in main.py. extraction/review.py binds revisions to staged snapshots and records events. extraction/verification.py verifies cells and reconciles statements via extraction/table_worker.py. db/promotion.py adapts db/financial.sql and inserts explicit reviews. db/facts.py retains printed references per cell. api/facts.py accepts registered code formats. api/library.py serves approved staged reports locally. backend/tests/test_verification.py covers synthetic transitions and rollback.
+
+## M8.5D document onboarding and review
+
+frontend/app/ui/shell.tsx adds Documents. frontend/app/documents/page.tsx lists uploads and handles PDF transfer. [id]/page.tsx in that directory renders the grid, evidence, history and confirmation forms. documents.css scopes responsive styling. frontend/lib/documents.ts wraps the existing base URL and document API. backend/app/api/documents.py serves local verified bytes and verification.py supports full snapshots. frontend/tests/documents.py intercepts API calls with temporary FastAPI data.

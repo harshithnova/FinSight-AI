@@ -89,3 +89,7 @@ A year heading anchors a column, so reversing years does not swap the values. Pa
 ## M8.5C financial verification and human approval
 
 A balanced statement is one check on the source, not a substitute for it. A missing liability makes the balance check unresolved even when assets and equity are legible. A revision changes after correction, so an earlier approval request cannot silently approve the changed value. Rejecting one invalid bulk selection rolls back the batch.
+
+## M8.5D document onboarding and review
+
+Upload progress measures bytes sent. Metadata detection continues after transfer. A validated value is still awaiting a human decision. A correction rechecks its supporting cell and may still need review. The PDF link uses viewer pages, while printed labels identify pages in the report itself.

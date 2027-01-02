@@ -1,4 +1,4 @@
-﻿"""Local, explicit review operations. Nothing is approved by validation."""
+"""Local, explicit review operations. Nothing is approved by validation."""
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -50,11 +50,11 @@ def validate(document_id: UUID,request: Request,db: DB):
 
 
 @router.get("")
-def queue(document_id: UUID,db: DB,state: State | None=None):
+def queue(document_id: UUID,db: DB,state: State | None=None,include_final: bool=False):
     """By default show all unfinished slots."""
     _,_,run,snapshot=review.setup(db,document_id.hex)
     items=review.current(db,document_id.hex,snapshot,run)
-    return [item for item in items.values() if (item["state"]==state if state else
+    return [item for item in items.values() if (item["state"]==state if state else include_final or
                                                 item["state"] not in ("APPROVED","REJECTED"))]
 
 
