@@ -1,4 +1,4 @@
-﻿"""Source checks for staged cells. Never infer a reported amount from arithmetic."""
+"""Source checks for staged cells. Never infer a reported amount from arithmetic."""
 import re
 from decimal import Decimal, localcontext
 
@@ -50,6 +50,27 @@ def support(rows, statement, args):
     return result
 
 
+def liabilities(found, args):
+    """Proposals only, from unique archive cells in this single document."""
+    for year in (args["year"], args["year"]-1):
+        groups=[[c for c in found if c["metric"]==name and c["fiscal_year"]==year] for name in BALANCE]
+        if list(map(len,groups))!=[1,1,0]:
+            continue
+        assets,equity=inputs=[g[0] for g in groups[:2]]
+        if any(c["scope"]!="consolidated" or c["statement"]!="balance_sheet"
+               or c["unit"]!=args["unit"] or c["currency"]!="INR" or not c["bbox"]
+               or c["amount_crore"] is None or normalize(c["decoded"],"INR",args["unit"])!=c["amount_crore"]
+               for c in inputs):
+            continue
+        with localcontext() as ctx:
+            ctx.prec=80
+            value=Decimal(assets["amount_crore"])-Decimal(equity["amount_crore"])
+        if value>=0:
+            yield dict(assets,metric="total_liabilities",method="derived",inputs=[dict(c) for c in inputs],
+                       formula="total_assets - total_equity",amount_crore=format(value,"f"),
+                       raw_label="",raw_value="",decoded="",context="",bbox=[],header_bbox=[],row=None)
+
+
 def reconcile(parts, movement=None):
     """Allow half of each printed cell's least significant digit, in INR crore."""
     if any(not p for p in parts):
@@ -74,6 +95,8 @@ def errors(item, source, meta):
     if item["fiscal_year"] not in (meta["fiscal_year"],meta["fiscal_year"]-1) or (
             meta["period_end"]!=f'{meta["fiscal_year"]}-03-31'):
         issues.append("period")
+    if source.get("method")=="derived":
+        return issues+["derived_requires_review"]
     try:
         expected=normalize(source["decoded"],source["currency"],source["unit"])
         if expected!=source["amount_crore"] or expected!=item["amount_crore"]:

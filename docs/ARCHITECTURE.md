@@ -134,3 +134,7 @@ The local reviewer loads the current immutable extraction grid and verifies the 
 ## M8.5D document onboarding and review
 
 The sidebar links to /documents and /documents/[id]. The register pages through local uploads, reads the current review snapshot and derives processing, extracted counts and human progress. No extraction runs on navigation. The review screen posts only explicit actions with current slot revisions. The PDF link uses the staged archive guard rather than publishing unapproved files.
+
+## M8.5D.1 extraction reliability
+
+Detector 8.5A.5 accepts Annual Integrated Report, plural statement titles and same-spread continuations with comparative and subtotal signals. The table worker handles split March headers and bracketed cash flow references, skipping convenience translations. The source-cell-2 fallback admits plausible alternate labels with mapped year pairs. Send up to 24 candidate IDs with nearby rows and adjacent statement evidence, zero retries, and at most one optional image for unreliable glyphs. No ID means no model-sourced value. Image selection is opt-in and never OCR-only extraction.

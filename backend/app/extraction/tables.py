@@ -1,8 +1,8 @@
-﻿"""Geometry only. No network, database or evaluation inputs."""
+"""Geometry only. No network, database or evaluation inputs."""
 from decimal import Decimal, localcontext
 import re
 
-from .layout import METRICS, amount, compact
+from .layout import Cell, METRICS, amount, compact
 
 PL = "profit_loss"
 BS = "balance_sheet"
@@ -31,6 +31,7 @@ def normalize(text, currency, unit):
 def metric(label, kind):
     text = re.sub(r"^\s*(?:[IVX]+[.)]?|\d+[.)])\s+", "", label)
     text = re.sub(r"\s*\([IVXABC+\- ]+\)\s*$", "", text)
+    text = re.sub(r"\s*[-:]?\s*\[[ABC]\]\s*$", "", text)
     key = compact(text)
     if kind == CF:
         for name in FLOWS:
@@ -53,13 +54,43 @@ def year_of(raw):
 
 
 def columns(rows, year):
+    lead = compact(" ".join(c.raw for row in rows[:16] for c in row))
+    if "conveniencetranslation" in lead or "usdollar" in lead:
+        return None
     for index,line in enumerate(rows):
-        pairs = [(year_of(c.raw),c) for c in line if year_of(c.raw)]
+        pairs = []
+        for c in line:
+            fy = year_of(c.raw)
+            if not fy and re.fullmatch(r"31,?\s+(?:19|20)\d\d", c.raw.strip()):
+                if any(abs(p.x-c.x)<35 and compact(p.raw).endswith("march")
+                       for prev in rows[max(0,index-2):index] for p in prev):
+                    fy = int(c.raw.strip()[-4:])
+                    above = next(p for prev in reversed(rows[max(0,index-2):index]) for p in prev
+                                 if abs(p.x-c.x)<35 and compact(p.raw).endswith("march"))
+                    c = Cell(above.raw+"\n"+c.raw,(c.box[0],above.box[1],c.box[2],c.box[3]))
+            if fy:
+                pairs.append((fy,c))
         if len(pairs)==2 and {y for y,_ in pairs}=={year,year-1}:
             gap = pairs[1][1].x-pairs[0][1].x
             if gap>0:
                 return index, pairs, gap
     return None
+
+
+def alternative(label, kind):
+    """Only propose plausible group totals. Semantic selection is still required."""
+    key = compact(label)
+    if kind==PL:
+        if re.fullmatch(r"(?:total)?(?:operatingrevenue|revenuefromoperationsnet|netsales)",key):
+            return "revenue_from_operations"
+        if re.fullmatch(r"(?:net|group|consolidated)profit(?:aftertax|fortheyear)",key):
+            return "profit_for_year"
+        if key in ("aggregateexpenses","totalexpenditure"):
+            return "total_expenses"
+    if kind==CF:
+        for flow in FLOWS:
+            if re.fullmatch(r"net(?:funds|cash).*"+flow+"activities",key):
+                return flow+"_cash_flow"
 
 
 def cells(rows, statement, year, currency, unit):
@@ -98,6 +129,9 @@ def cells(rows, statement, year, currency, unit):
                     method = "outer_equity_subtotal"
                 if method!="row":
                     name = "total_equity"
+        if not name and label and all(len(g)==1 for g in groups):
+            name = alternative(label,kind)
+            method = "semantic_candidate"
         if not name or not any(groups):
             continue
         for (fy,head),group in zip(pairs,groups):
@@ -112,5 +146,6 @@ def cells(rows, statement, year, currency, unit):
                            bbox=list(c.box),header_bbox=list(head.box),row=i,method=method,
                            statement=kind,pdf_page=statement["pdf_page"],printed_page=statement["printed_page"],
                            region=statement["region"],scope="consolidated",currency=currency,unit=unit,
-                           context=" ".join(x.raw for x in rows[i-1])[:240] if method!="row" else "",
+                           context=" | ".join(" ".join(x.raw for x in r)[:110]
+                                              for r in rows[i-1:i+2:2]),
                            glyph_recovered=raw!=c.raw)

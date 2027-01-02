@@ -188,3 +188,7 @@ backend/app/api/verification.py defines local review routes and action models, r
 ## M8.5D document onboarding and review
 
 frontend/app/ui/shell.tsx adds Documents. frontend/app/documents/page.tsx lists uploads and handles PDF transfer. [id]/page.tsx in that directory renders the grid, evidence, history and confirmation forms. documents.css scopes responsive styling. frontend/lib/documents.ts wraps the existing base URL and document API. backend/app/api/documents.py serves local verified bytes and verification.py supports full snapshots. frontend/tests/documents.py intercepts API calls with temporary FastAPI data.
+
+## M8.5D.1 extraction reliability
+
+ingestion/metadata.py recognizes title variants and facing tables. extraction/tables.py maps split dates and labels, table_worker.py collects source cells and verification.py proposes liabilities. staged.py and cell_prompt.py constrain optional semantic selection. review.py blocks circular validation. frontend/lib/documents.ts and the document detail page expose both input links. backend/tests/test_generalization.py uses synthetic layouts. eval/evaluate_generalization.py reads staged_cells.csv and additional_cells.csv against local snapshots.

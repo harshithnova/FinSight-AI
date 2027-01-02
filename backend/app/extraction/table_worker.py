@@ -1,4 +1,4 @@
-﻿"""Run only inside the bounded extraction subprocess."""
+"""Run only inside the bounded extraction subprocess."""
 import json
 from pathlib import Path
 import sys
@@ -12,7 +12,7 @@ def main(folder):
     from backend.app.extraction.tables import cells, columns
 
     args = json.loads((folder/"request.json").read_text("utf8"))
-    from backend.app.extraction.verification import support, supplemental
+    from backend.app.extraction.verification import support, supplemental, liabilities
     found = []
     issues = []
     with pymupdf.open(folder/"report.pdf") as pdf:
@@ -47,6 +47,7 @@ def main(folder):
                 found.extend(support(rows,statement,args))
             if len(found)>500:
                 raise ValueError
+    found.extend(list(liabilities(found,args)))
     (folder/"result.json").write_text(json.dumps([found,issues]),"utf8")
 
 

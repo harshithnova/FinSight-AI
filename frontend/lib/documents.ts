@@ -20,6 +20,7 @@ export type DocumentRecord = {
   };
 };
 export type Cell = {
+  inputs?: Cell[];
   amount_crore: string | null;
   raw_label: string;
   raw_value: string;

@@ -64,3 +64,7 @@ M8.5C backend verification and explicit review implemented. Outstanding source g
 ## M8.5D document onboarding and review
 
 M8.5D onboarding and financial review UI implemented. M8.5E dashboard integration remains pending.
+
+## M8.5D.1 extraction reliability
+
+M8.5D.1 adds staging generalization and derived evidence display. Independent review and missing aggregate disclosures remain open. No dashboard integration.

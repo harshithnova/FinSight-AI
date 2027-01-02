@@ -93,3 +93,7 @@ A balanced statement is one check on the source, not a substitute for it. A miss
 ## M8.5D document onboarding and review
 
 Upload progress measures bytes sent. Metadata detection continues after transfer. A validated value is still awaiting a human decision. A correction rechecks its supporting cell and may still need review. The PDF link uses viewer pages, while printed labels identify pages in the report itself.
+
+## M8.5D.1 extraction reliability
+
+A single PDF page can show two printed pages. For example, the first half can hold assets and the second half equity. Match each half to its own date columns. Assets minus equity gives a proposed liability amount. Adding that result back to equity would always reproduce assets, so this is no independent check.

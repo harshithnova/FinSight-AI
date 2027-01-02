@@ -4,7 +4,7 @@ import unicodedata
 from datetime import date
 from collections import defaultdict
 
-VERSION = "8.5A.3"
+VERSION = "8.5A.5"
 FIELDS = ("company", "fiscal_year", "period_end", "document_type", "currency", "unit")
 RANGE = re.compile(r"\b((?:19|20)\d\d)\s*[-–—/]\s*(\d{4}|\d{2})\b")
 FY = re.compile(r"\bFY\s*([12]\d{3})\b(?!\s*[-–—/])", re.I)
@@ -55,7 +55,7 @@ def statement(region, text, context, previous, trace, number):
                 if i+size > len(sequence):
                     break
                 original = "\n".join(sequence[i:i+size])
-                heading = compact(original)
+                heading = compact(original).replace("statementsof", "statementof")
                 title = re.sub(r"(?:contd|continued|continuation)$","",heading)
                 continued = title != heading
                 title = re.sub(r"(?:asat|ason|fortheyearended|forthefinancialyearended|yearended)(?:on)?[a-z0-9]{4,30}\d{4}$","",title)
@@ -101,6 +101,19 @@ def statement(region, text, context, previous, trace, number):
             results["changes_equity"] = dict(kind="changes_equity",scope=previous[-1]["scope"],text=body[:180],
                 method="equity_continuation",confidence="MEDIUM",review_required=True,
                 signals=["other_equity_continued"],possible_continuation=True)
+    # An untitled facing page must repeat the comparative grid and finish the same table.
+    if not results and not excluded and region["region"]=="right" and len(years)>=2 and density>=10:
+        for prior in previous:
+            if prior.get("pdf_page")!=number or prior["region"]!="left":
+                continue
+            kind = prior["kind"]
+            if ("standalone" in lead or "consolidated" in lead and prior["scope"]!="consolidated"):
+                continue
+            if ((kind=="balance_sheet" and "equityandliabilities" in key and "currentliabilities" in key)
+                    or (kind=="cash_flows" and "financingactivities" in key and "netcash" in key)):
+                results[kind] = dict(kind=kind,scope=prior["scope"],text=body[:180],
+                    method="facing_table",confidence="MEDIUM",review_required=True,
+                    signals=["comparative_subtotals"],possible_continuation=True)
     if not results and not excluded and len(previous)==1 and region["region"]=="full":
         prior = previous[0]
         kind = prior["kind"]
@@ -133,6 +146,8 @@ def statement(region, text, context, previous, trace, number):
 
 def printed(text):
     lines = text.splitlines()
+    if len(lines)>1 and re.fullmatch(r"\d{1,4}",lines[0].strip()) and "annualreport" in compact(lines[1]):
+        return lines[0].strip()
     for i, line in enumerate(lines[:4]):
         footer = re.search(r"(?:annual report|report and accounts)\s+\d{4}(?:[-/]\d+)?\s+(\d{1,4})\s*$",line,re.I)
         if footer:
@@ -197,7 +212,7 @@ def detect(pages, count, issue=None, layouts=None):
         previous = matches
         candidate = bool(matches)
         cover = number <= 3
-        annual = "annualreport" in head
+        annual = "annualreport" in head or (cover and "annualintegratedreport" in head[:140])
         if "reportandaccounts" in head[:100]:
             add("document_type","annual_report","report_title",text[:120],3)
         if annual and (cover or any('annualreport' in compact(l) for l in raw[:3])):

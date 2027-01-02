@@ -374,6 +374,8 @@ function Workspace({ data, reload }: { data: Entry; reload: () => void }) {
                                     {missing(f)
                                       ? "Missing"
                                       : amount(source(f)?.amount_crore)}
+                                    {source(f)?.method === "derived" &&
+                                      " (derived)"}
                                   </strong>
                                   <State item={f} />
                                 </button>
@@ -466,7 +468,22 @@ function Evidence({
           <State item={item} />
         </div>
       </div>
-      {e ? (
+      {e?.method === "derived" ? (
+        <div className="evidenceText">
+          <strong>Derived liabilities · review required</strong>
+          <p>
+            Total assets minus total equity. This equation cannot independently
+            verify the result.
+          </p>
+          {e.inputs?.map((input) => (
+            <p key={input.raw_label + input.pdf_page}>
+              {input.raw_label || input.context} · {input.raw_value}{" "}
+              {input.unit} · {input.year_header}{" "}
+              <SourceLink id={id} page={input.pdf_page} />
+            </p>
+          ))}
+        </div>
+      ) : e ? (
         <div className="evidenceText">
           <div className="line">
             <SourceLink id={id} page={e.pdf_page} />

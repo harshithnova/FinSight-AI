@@ -126,3 +126,7 @@ Actions require targets, an array of objects with slot and revision copied from 
 ## M8.5D document onboarding and review
 
 GET /api/v1/documents/{document_id}/pdf serves the local staged PDF inline after path and SHA-256 checks with no-store caching. A digest mismatch gives 409. GET /api/v1/documents/{document_id}/review?include_final=true returns the complete grid including approved and rejected slots. An explicit state filter takes precedence. Existing queue defaults and action contracts remain unchanged.
+
+## M8.5D.1 extraction reliability
+
+Extraction version 8.5D.1 adds optional method derived with inputs (two complete evidence objects) and formula total_assets - total_equity. The page anchor points to assets. Use both inputs for citations. The proposal has no reported raw value or cell box. Review returns balance_not_independent and prevents approval. A blocked extraction returns 409 unresolved_report with specific fields. The existing frontend renders the server message.

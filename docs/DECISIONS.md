@@ -82,3 +82,7 @@ The five statuses separate unexamined, machine-validated, blocked, rejected and 
 ## M8.5D document onboarding and review
 
 Separate onboarding from production library search. Count approvals and rejections as human decisions. Show missing values within status totals. Preserve decimal strings, including zero. Require deliberate selection and confirmation before sending approvals. Manual corrections reference existing cells or eligible disclosure pages, never typed amounts.
+
+## M8.5D.1 extraction reliability
+
+Use separate detector and extraction versions. Retain previous snapshots and reviews. Require both unique consolidated balance sheet inputs from one hash-checked archive, year and scale for a staged subtraction. Re-read the evidence at validation. Keep the balance group unresolved when its only check would repeat the formula. A reported total takes precedence. A missing aggregate revenue row stays missing.

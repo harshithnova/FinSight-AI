@@ -284,3 +284,11 @@ Final verification passed 334 pytest cases in 97.92 seconds, pip check, npm ls, 
 ## M8.5D document onboarding and review
 
 TypeScript, ESLint, production build and 51 intake/verification tests passed. With the local UI running, use .venv/Scripts/python -m frontend.tests.documents for isolated Chromium upload, drag-and-drop duplicate, filters, extraction, validation, PDF access and integrity, correction, approval confirmation, bulk selection, rejection, history and responsive checks. Workspace Chromium passed at eight widths after preserving the Document Library command ordering. Read-only inspection of six reports retained 80 validated and 40 review-required slots. No production approvals or Gemini calls.
+
+## M8.5D.1 extraction reliability
+
+Run .venv/Scripts/python -m eval.evaluate_generalization from the root. Keep the earlier six-report benchmark unchanged. The new reference rows transcribe consolidated PDF cells in INR crore (million divided by ten where applicable). They are development checks without human sign-off. Compare amounts, units, periods, scopes and both pages. Count derived results separately using the two reference inputs. The 180-slot denominator includes missing values.
+
+HUL PDF 185 right and 188 right lacked repeated headings. Bracketed A/B/C labels also hid cash subtotals. Wipro plural headings hid PDF 272 and 276-277. Exclude translated grids 384-385. Maruti PDF 1 used reversed title wording and PDF 199 split March from the date. Prior extraction selection required duplicate candidates, so missing rows never reached a model. Document logs show zero requests for the three uploads. No Maruti extraction snapshot existed before the gate was fixed. All nine new runs used deterministic paths.
+
+366 backend tests passed. Frontend typecheck, lint, production build and isolated browser flow passed. Live review pages showed all nine grids. Repeat API calls retained nine current snapshots and eight historical runs. SQLite integrity and foreign keys passed. Original eight approved facts retained.

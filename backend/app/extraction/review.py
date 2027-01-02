@@ -1,4 +1,4 @@
-﻿"""Append-only local review decisions over immutable staged snapshots."""
+"""Append-only local review decisions over immutable staged snapshots."""
 import hashlib
 import json
 from decimal import Decimal
@@ -117,7 +117,10 @@ def validate(db,doc,run,meta,items,found,issues):
             parts=[i["source"] if i["state"]!="REJECTED" and not i["reasons"] else None for i in group]
             movement=[e for e in found if e["metric"]=="cash_movement" and e["fiscal_year"]==year]
             if names==BALANCE:
-                check=reconcile([parts[1],parts[2],parts[0]])
+                if (group[2].get("source") or {}).get("method")=="derived":
+                    check={"state":"not_independent"}
+                else:
+                    check=reconcile([parts[1],parts[2],parts[0]])
             else:
                 total=movement[0] if len(movement)==1 else None
                 check=reconcile(parts+[total],total)
