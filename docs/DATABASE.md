@@ -65,3 +65,7 @@ Transfer and processing are synchronous transient phases. Invalid bytes have no 
 ## M8.5A.1
 
 `intake_analysis_history` stores prior JSON, status and archive time keyed by document ID (FK to intake_documents) and detector version. Replay checks size, SHA-256 and original page text. A conditional update and history insertion share one transaction. Same-version changes require a version bump.
+
+## M8.5A.2 hybrid document understanding
+
+No schema migration. intake_documents.analysis now carries discovery and understanding JSON. History preserves the previous JSON under the previous version. Raw text and PDFs stay unchanged. Reuse verified structured replies only for matching inputs. The saved request counts describe the original classification. A cache replay reports zero new requests without replacing the audit entry.

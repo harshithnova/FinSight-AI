@@ -1,4 +1,4 @@
-﻿"""Private staging. No foreign keys to approved companies, reports or search."""
+"""Private staging. No foreign keys to approved companies, reports or search."""
 import json
 import os
 from pathlib import Path
@@ -8,7 +8,8 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from ..core.config import ROOT
-from .metadata import VERSION, detect
+from .metadata import VERSION
+from .understanding import understand
 from .sources import copy_envelope
 
 
@@ -80,7 +81,7 @@ def ingest(db, settings, filename, stream):
         if existing:
             return document(existing, True)
         payload = analyze(path,settings)
-        result = detect(**payload)
+        result = understand(payload,settings,path,digest)
         status = result.pop("status")
         if payload["issue"]=="parser_timeout":
             status = "FAILED"

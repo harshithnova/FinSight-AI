@@ -108,3 +108,7 @@ Requests use /api/v1 and the existing loopback client, host and origin checks. O
 ## M8.5A.1
 
 Document candidates may include `supporting` evidence with method, text and page references. Statements add `region` (full, left, right) and optional heading `bbox` in PDF page points. Multiple regions can share a physical page. Older analyses default to full and empty support. Missing statement warnings distinguish scope and kind.
+
+## M8.5A.2 hybrid document understanding
+
+Upload, list, detail and evidence responses add discovery diagnostics and understanding (state, prompt version, configured model, requests, retries, token counts when available and bounded evidence references). Statements include origin and evidence_ids. Older results default to empty discovery and absent understanding. A configured model does not establish execution. Check requests. Verified means local classification checks passed, never financial approval. Provider failure leaves the Python result available.

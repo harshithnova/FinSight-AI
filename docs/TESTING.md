@@ -249,3 +249,26 @@ Backend suite passed 320 tests including six new cases. pip check, npm ls, lint,
 
 Renamed duplicate POSTs returned HTTP 200, existing IDs and fresh evidence for 15 and 10 statement regions. Four distinct hashes remained.
 Workspace browser checks passed at eight widths after backend startup. Publication browser checks passed.
+
+## M8.5A.2 hybrid document understanding
+
+### Benchmark design and results
+
+Replayed 54a47e2 (detector 8.5A.2) on all original archives and compared with 8.5A.3 Python and opt-in hybrid. Same 16-field rubric above. Printed scores require exact label sets for each scope and kind. False positives count unique incorrect scope/kind/physical-page tuples including unknown scope. Discovery recall uses kind and physical page before scope assignment, counting a spread once per kind. Original code exposed only returned candidates so A measures emitted candidates, not internal rejected hypotheses. No blind holdout remains.
+
+|Report|A /16|B /16|C /16|A printed /8|A false positives|A discovered|A/B/C seconds|C live requests and tokens|
+|---|---|---|---|---|---|---|---|---|
+|Infosys|16|16|16|8|0|21/21|6.06 / 5.12 / 6.17|1, 3886|
+|TCS|16|16|16|8|0|10/10|4.14 / 4.26 / 6.41|0|
+|Asian Paints|16|16|16|8|0|10/10|4.22 / 5.14 / 7.17|0|
+|Berger Paints|16|16|16|8|0|8/8|4.84 / 5.72 / 5.16|0|
+|ITC|7|16|16|0|2|0/12|2.95 / 3.36 / 4.03|0|
+|Mahindra|5|16|16|0|2|1/10|3.81 / 4.88 / 7.12|1, 1067|
+
+A scored 44/48 metadata, 16/24 consolidated and 16/24 standalone. B and C each achieved 48/48 metadata, 24/24 consolidated, 24/24 standalone, 48/48 printed sets, 71/71 discovered and zero false positives. A/B timings include in-process parsing and detection. C additionally includes archive verification, isolated worker and staging writes. Timing differences cannot be attributed solely to Gemini.
+
+ITC and Mahindra originally scored 12/32 when unseen. Exact title matching rejected inline date clauses. ITC PDF 156 has a 22 pt title versus an 8 pt employee-benefit column on 203. Page 166 is a policy sentence. Page 158 has a vertical 21 pt equity heading. The old currency declaration missed intervening company/group wording. Mahindra 148 has 1188 x 774 point spreads with printed numerals at 46.4% and 96.9% of the width. The previous outer margin test missed the first. Accounts headers failed scope recognition. Bare Rupees crores failed the money gate. PDF 231 was a subsidiary column. The abbreviated cover name failed strict matching until corroborated by an auditor address. The parser reached all pages. Discovery, context, selection and continuation failures explain the misses.
+
+Live structured text review used gemini-3.1-flash-lite with document-1, batch limit 6, maximum 1 request per document, output cap 1536 and zero retries. Infosys PDF 199, 201, 202, 204, 279 and 281 used 3358 input and 528 output tokens. Mahindra 149 right used 1002 and 65. Both responses passed local checks. No field score changed. Image review, provider faults, injection and inconsistent IDs are offline tests. All six persisted in private staging with matching hashes, prior JSON archived, unchanged raw page and production fingerprints, SQLite integrity ok and no foreign key violations.
+
+Final verification passed 334 pytest cases in 97.92 seconds, pip check, npm ls, lint, type checking, eight-page production build and Chromium workspace (eight widths) and publications. A missing import surfaced in cache replay and was restored. An earlier overlapping test run returned 422 in test_cleanup. The final suite passed without relaxing that assertion. After a browser connection failure both browser suites passed against the production build.

@@ -33,3 +33,7 @@ A locally supplied document is untrusted. Its claimed issuer, reporting period a
 ## M8.5A.1
 
 Existing private uploads only. Fresh parsing preserved archive bytes, identity and raw text. Statement locations in TESTING.md identify comparative fixtures, never approved inputs or runtime rules.
+
+## M8.5A.2 hybrid document understanding
+
+The six FY2025 private staging reports are now development examples. ITC PDF 156?161 and 250?255 correspond to printed 138?143 and 232?237. Mahindra PDF 148?150 and 185?188 correspond to printed 283?288 and 357?364. Printed 364 is notes. Physical 187 contains both equity and cash flows. ITC presentation currency is stated on 164 and 259. Mahindra's full legal name is in the auditor address on 180 and accounting policies on 151. No new production company or source was added.

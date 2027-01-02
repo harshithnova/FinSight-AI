@@ -52,3 +52,7 @@ Completed private intake, duplicate detection, evidence-backed metadata and pote
 ## M8.5A.1
 
 Detector 8.5A.2 reprocessed two paint reports in place. Both remain pending review. Four reports matched all 16 checks each. See TESTING.md for evidence and limitations. M8.5B awaits review.
+
+## M8.5A.2 hybrid document understanding
+
+M8.5A.2 added detector 8.5A.3 and optional document-1 classification. Six staged reports remain pending review, with their prior analyses archived. Python alone and hybrid each matched 96/96 development fields. Two real Gemini requests confirmed seven continuation regions. Neither request changed a scored field. Previously unseen ITC 7/16 and Mahindra 5/16 are now regression cases. No new blind benchmark yet.

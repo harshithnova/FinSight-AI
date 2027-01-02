@@ -1,4 +1,4 @@
-﻿"""Local multipart intake. Limit the actual body before spooling and the file during copy."""
+"""Local multipart intake. Limit the actual body before spooling and the file during copy."""
 import logging
 import re
 from threading import BoundedSemaphore
@@ -61,6 +61,8 @@ class Statement(Evidence):
     signals: list[str]
     possible_continuation: bool
     scope_page: int | None = None
+    evidence_ids: list[str] = []
+    origin: str = "deterministic"
 
 
 class Status(BaseModel):
@@ -72,6 +74,8 @@ class Status(BaseModel):
 
 
 class Analysis(Status):
+    discovery: list[dict] = []
+    understanding: dict | None = None
     metadata: dict[str,Field]
     statements: list[Statement]
     version: str

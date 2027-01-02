@@ -77,3 +77,7 @@ A reporting year is a hypothesis. A cover range and a year-ended header can supp
 ## M8.5A.1
 
 One PDF page can show two printed pages. A title on the right and an assets row on the left may belong to different tables. Group lines by their position before checking headings. A matching file hash proves byte identity. It says nothing about which detector last ran.
+
+## M8.5A.2 hybrid document understanding
+
+A document has three useful addresses. The PDF viewer counts physical pages, a printed label identifies a page in the book, and a region identifies the half of a spread. A model gets temporary evidence IDs that Python can map back to a specific document. For example, the right side of Mahindra PDF 149 continues the equity table on the left. Python recognised the continuation. Gemini agreed. The extra request changed the provenance, while the scored page stayed the same. A mock tests the failure policy. A live request checks model compatibility. Neither proves accuracy on new companies.

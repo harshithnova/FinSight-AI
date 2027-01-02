@@ -1,4 +1,4 @@
-﻿"""One Gemini function selection, no automatic execution or second model turn."""
+"""One Gemini function selection, no automatic execution or second model turn."""
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import random
@@ -115,6 +115,14 @@ class Gemini:
             response_mime_type="application/json", response_json_schema=schema,
             max_output_tokens=self.settings.gemini_max_output_tokens)
         return self._request(question + "\nRequired scope " + target.model_dump_json(), usage, cfg, deadline)
+
+    def document(self, evidence, usage, prompt, schema, image=None):
+        """Structured classification without research tools or function execution."""
+        cfg = types.GenerateContentConfig(system_instruction=prompt, temperature=0,
+            response_mime_type="application/json", response_json_schema=schema,
+            max_output_tokens=self.settings.gemini_max_output_tokens)
+        contents = [evidence, types.Part.from_bytes(data=image, mime_type="image/jpeg")] if image else evidence
+        return self._request(contents, usage, cfg, time.monotonic()+self.settings.research_timeout_seconds)
 
     def _request(self, question, usage, cfg, deadline):
         s = self.settings

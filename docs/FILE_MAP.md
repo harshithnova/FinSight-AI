@@ -172,3 +172,7 @@ backend/app/services/insights.py supplies canonical labels to publication.py and
 ## M8.5A.1
 
 `ingestion/pdf_worker.py` provides layout to `ingestion/metadata.py`. `ingestion/reprocess.py` uses `intake.analyze`, the existing connection and detector for explicit UUID replay. `ingestion/intake.py` initializes history. Paths are relative to backend/app. `api/documents.py` exposes evidence. `backend/tests/test_intake.py` covers spreads, dates, notes and replay.
+
+## M8.5A.2 hybrid document understanding
+
+backend/app/ingestion/document_prompt.py holds the exact document-1 instructions and six synthetic examples. understanding.py prepares bounded evidence, verifies Answer/Decision objects and records fallback usage. pdf_worker.py supplies layout and isolated preview. metadata.py emits deterministic evidence. intake.py and reprocess.py invoke understand on new bytes or verified archives. agent/provider.py supplies Gemini.document via the shared request client. core/config.py and backend/.env.example configure opt-in. api/documents.py exposes provenance. backend/tests/test_understanding.py uses synthetic pages and mocked providers.

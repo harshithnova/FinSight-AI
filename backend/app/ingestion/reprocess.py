@@ -1,4 +1,4 @@
-﻿"""Explicit reanalysis of a staged document. Upload deduplication stays unchanged."""
+"""Explicit reanalysis of a staged document. Upload deduplication stays unchanged."""
 import argparse
 import hashlib
 import json
@@ -11,7 +11,8 @@ from uuid import UUID
 from ..core.config import ROOT, Settings
 from ..db.connection import connect
 from .intake import analyze, initialize
-from .metadata import VERSION, detect
+from .metadata import VERSION
+from .understanding import understand
 
 
 def reprocess(db, settings, uid, *, persist=False):
@@ -33,11 +34,16 @@ def reprocess(db, settings, uid, *, persist=False):
     original = db.execute("SELECT raw_text FROM intake_pages WHERE document_id=? ORDER BY pdf_page", (uid,))
     if payload["issue"] or payload["pages"] != [p[0] for p in original]:
         raise ValueError("Cannot reproduce the original text. Review the staged PDF.")
-    result = detect(**payload)
+    result = understand(payload,settings,source,row["sha256"],json.loads(row["analysis"]))
     if persist:
         initialize(db)
         analysis = {k:v for k,v in result.items() if k!="status"}
         if row["version"] == VERSION:
+            if result["understanding"].get("cache_hit"):
+                prior = json.loads(row["analysis"])
+                if any(value != prior.get(key) for key,value in analysis.items() if key!="understanding"):
+                    raise ValueError("Changed detection requires a new detector version")
+                return result
             if analysis != json.loads(row["analysis"]) or result["status"] != row["status"]:
                 raise ValueError("Changed detection requires a new detector version")
             return result

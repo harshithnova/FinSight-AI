@@ -195,3 +195,7 @@ Keep UPLOAD_DIR private and outside the web root. Defaults are data/intake, MAX_
 ## M8.5A.1
 
 Run `.\.venv\Scripts\python -m backend.app.ingestion.reprocess <document-id>` from the root for a fresh staged analysis. Replace the placeholder with a UUID. Add `--save` to archive the previous version and update detection only. Duplicate upload continues to return stored analysis. See docs/TESTING.md for field results.
+
+## M8.5A.2 hybrid document understanding
+
+From the project root, run `.\.venv\Scripts\python -m backend.app.ingestion.reprocess <uuid>` to preview. Add `--save` to archive an older version and persist the new one. Upload duplicates still return the existing record. Use only approved reports. Document classification defaults to local Python. Setting DOCUMENT_GEMINI=true allows sending selected excerpts to Google even during a preview. DOCUMENT_IMAGES=true also permits a bounded preview for unreadable documents. See docs/TESTING.md and docs/ARCHITECTURE.md before enabling either.

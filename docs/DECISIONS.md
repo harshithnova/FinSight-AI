@@ -66,3 +66,7 @@ Candidates are evidence, never approvals. HIGH denotes strong identity or title 
 ## M8.5A.1
 
 Use adjacent margin numbers plus landscape geometry to separate spreads. Keep native text for rotated tables. Break ties between dates only with a resolved fiscal year. Keep uncertain metadata reviewable. Future document understanding could consume unresolved fields with bounded snippets and coordinates, returning separate cited suggestions for human review.
+
+## M8.5A.2 hybrid document understanding
+
+Use deterministic detection first. Keep the research planner independent of uploaded text. A continuation without a title can inherit scope only from compatible adjacent evidence. Gemini cannot invent a page range because IDs map to existing single regions. Positive proposals need local corroboration. A negative response leaves a review flag. Never promote outputs to financial facts. Version prompt and detector separately. Avoid sending arbitrary documents by default.

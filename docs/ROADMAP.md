@@ -48,3 +48,7 @@ M8.5A covers upload, staged page text, metadata and statement candidates only. B
 ## M8.5A.1
 
 M8.5A.1 deterministic detection and replay implemented. Review and wider validation remain before advancing.
+
+## M8.5A.2 hybrid document understanding
+
+M8.5A.2 development evaluation completed. Retain six regression fixtures and reserve fresh blind reports for the next generalization check. M8.5B remains pending review.

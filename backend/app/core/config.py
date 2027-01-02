@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     generated_dir: Path = Path("data/generated_reports")
     raw_dir: Path = Path("data/raw")
     upload_dir: Path = Path("data/intake")
+    document_gemini: bool = False
+    document_images: bool = False
+    document_batch_size: int = Field(default=4, ge=1, le=6)
+    document_max_requests: int = Field(default=1, ge=1, le=3)
     upload_max_pages: int = Field(default=1200, ge=1, le=5000)
     upload_timeout_seconds: int = Field(default=120, ge=1, le=300)
     max_pdf_bytes: int = Field(default=104857600, gt=0)
