@@ -45,3 +45,6 @@ Implemented the Module 8 publication service and Reports workspace after the Mod
 ## Module 8.1 report quality
 
 Module 8.1 completed. The saved FY2025 comparison produced a one-page executive memo and a two-page detailed publication. The original two PDFs remain intact. Day 4 learning and viva await review.
+## M8.5A private document intake
+
+Completed private intake, duplicate detection, evidence-backed metadata and potential statement pages. Both registered FY2025 originals were staged separately as PENDING_REVIEW. No new production companies, financial amounts, indexed chunks or AI integrations. M8.5B through E and Module 9 are pending.

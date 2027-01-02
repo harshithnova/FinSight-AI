@@ -91,3 +91,16 @@ Invalid format or UUID returns 422. Unknown resources return 404. Ineligible, in
 ## Module 8.1 report quality
 
 Publication metadata version identifies the layout in the library. Existing IDs still return original bytes. POST reuses a publication only for the same run, format and template version.
+## M8.5A private document intake
+
+Requests use /api/v1 and the existing loopback client, host and origin checks. Only metadata and evidence are exposed. No local storage path or raw PDF download.
+
+|Method and path|Result|
+|---|---|
+|POST /documents/upload|Multipart field file. 201 new document including terminal status or 200 duplicate with the first filename and ID.|
+|GET /documents|Newest first, page starts at 1 and limit defaults to 10 with maximum 50.|
+|GET /documents/{document_id}|UUID lookup returns Document with digest, size, timestamps, detection version, analysis and review flag.|
+|GET /documents/{document_id}/status|Status, update time, warnings and review flag.|
+|GET /documents/{document_id}/evidence|Metadata with candidate excerpts, statement scopes, signals and possible continuations.|
+
+413 means the body or file limit was exceeded, 415 indicates wrong format, 422 indicates invalid multipart, PDF, filename or parameters. Unknown documents return 404, non-local access 403 and contention or storage failures 503. Missing metadata and conflicting candidates require review. Encrypted, unreadable, oversized page sets and suspected financial institutions are unsupported. A timeout records FAILED. Never treat a 201 response as approval.

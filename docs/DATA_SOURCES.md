@@ -26,3 +26,6 @@ Publications use stored reviewed inputs and exact registered chunk bodies. A cla
 ## Module 8.1 report quality
 
 For the saved FY2025 comparison, Infosys PDF 304 provides an explicit group currency exposure. PDF 225 is company commentary. TCS PDF 91 contains damaged risk text and PDF 90 includes outlook language. Neither TCS passage supports a clean group risk quotation. This finding is limited to the saved passages.
+## M8.5A private document intake
+
+A locally supplied document is untrusted. Its claimed issuer, reporting period and labels cannot extend SOURCES. No original URL is inferred from its filename. Tests used only the two approved annual reports plus temporary synthetic documents. No new downloads.

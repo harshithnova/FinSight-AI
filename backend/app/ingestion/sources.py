@@ -18,7 +18,7 @@ SOURCES = {
 }
 
 
-def copy_pdf(blocks, target: Path, limit: int):
+def copy_envelope(blocks, target: Path, limit: int):
     digest = hashlib.sha256()
     with target.open("wb") as out:
         for block in blocks:
@@ -32,10 +32,15 @@ def copy_pdf(blocks, target: Path, limit: int):
         f.seek(max(0, target.stat().st_size - 2048))
         if b"%%EOF" not in f.read():
             raise ValueError("incomplete")
+    return digest.hexdigest()
+
+
+def copy_pdf(blocks, target: Path, limit: int):
+    digest = copy_envelope(blocks, target, limit)
     with pymupdf.open(stream=target.read_bytes(), filetype="pdf") as pdf:
         if not pdf.is_pdf or pdf.needs_pass or not len(pdf):
             raise ValueError("unreadable")
-    return digest.hexdigest()
+    return digest
 
 
 def delay(header, attempt):

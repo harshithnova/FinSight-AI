@@ -68,3 +68,8 @@ HTTP Content-Type describes the file using the application/pdf MIME type. Conten
 ## Module 8.1 report quality
 
 A percentage point measures the distance between two rates. Subtract the unrounded results first. Each comparison carries both sets of source numbers. A quotation must be a complete statement with an identifiable subject. We normalize whitespace and disclose that change. We leave damaged words out and explain why. Template versions keep the earlier publication reproducible.
+## M8.5A private document intake
+
+Think of intake as a separate inbox. A filename describes what a person called a file. SHA-256 identifies its bytes even after renaming. A UUID gives the stored file a safe name. Two requests can arrive at once, so the service checks the digest again inside a database transaction. The loser returns the existing ID.
+
+A reporting year is a hypothesis. A cover range and a year-ended header can support it, whereas a comparative column alone cannot. Each field carries the original wording and the PDF viewer page. Printed numbers can differ. HIGH describes the evidence rule, never a statistical probability or human approval. A scanner can produce an image without searchable words. Intake flags that limitation and does not invoke OCR.

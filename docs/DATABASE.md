@@ -56,3 +56,8 @@ One short transaction saves all three sets after network work. Failure rolls bac
 ## Module 8 publications
 
 research_reports stores a UUID primary key, run_id referencing runs.id, kind, template version, creation time, frozen HTML and JSON metadata. A unique run/kind/version key and creation index support reuse and listing. An update trigger protects the publication. The PDF filename derives only from the UUID. A fully written temporary file is hard-linked into the archive under a short write lock. Concurrent attempts can render twice but only one publication wins. Failures clean up working files. A process crash between linking and commit could leave an orphan. Verify backups before restoring missing or mismatched files.
+## M8.5A private document intake
+
+ingestion/intake.initialize applies idempotent CREATE IF NOT EXISTS statements. intake_documents has UUID hex id, unique SHA-256 and private storage_key, filename, size, status, version, created_at and updated_at. Its JSON analysis holds page count, readable_text, evidence, statement candidates and warnings. intake_pages uses (document_id,pdf_page) as primary key and references only intake_documents. raw_text is private, never copied to the production FTS index.
+
+Transfer and processing are synchronous transient phases. Invalid bytes have no row. Valid staged files finish as PENDING_REVIEW, UNSUPPORTED or FAILED (parser timeout). Unsupported or failed hashes also deduplicate. There is no retry or deletion API. Working files are temporary. A short BEGIN IMMEDIATE recheck and unique hash serialize competing inserts. Rollback removes the new link. A process crash could leave an orphan requiring reconciliation. Staged files and the local database remain outside Git.

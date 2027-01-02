@@ -2,7 +2,7 @@
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
-from .api import comparison, facts, library, research, publications
+from .api import documents, comparison, facts, library, research, publications
 from .api.health import router
 from .core.config import Settings
 
@@ -33,6 +33,8 @@ def create_app(settings: Settings) -> FastAPI:
     async def publication_error(request, exc):
         return library.failure(exc.code, "publication_error", exc.message)
 
+    api.include_router(documents.router, prefix="/api/v1")
+    api.add_exception_handler(documents.UploadError, documents.error_handler)
     return api
 
 

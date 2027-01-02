@@ -133,3 +133,10 @@ PyMuPDF verified the FY2025 memo (one A4 page, eight official link annotations) 
 ## Module 8.1 report quality
 
 Module 8.1 passed 280 pytest cases in 66.16 seconds, pip check, npm ls, ESLint, typecheck, production build and both Chromium suites. Inspected all three final pages and verified all 9 memo and 10 detailed link targets against run citations. Confirmed A4 bounds, selectable values, 0.07 and 2.70 percentage point spreads, historical hashes and SQLite integrity. No live generation requests.
+## M8.5A private document intake
+
+Run .venv/Scripts/python -m pytest -q from the project root. Final suite passed 314 tests in 115.98 s including 34 synthetic intake cases. Covers malformed files, encrypted and raster documents, byte and page budgets, timeout, duplicates including concurrency, dates, ambiguity, evidence, rollback, isolation and schema reuse. pip check, npm ls, lint, typecheck, frontend production build and eight-width Chromium workspace regression passed. No live model requests.
+
+Both approved originals returned 201 in live intake and isolated tests with neutral filenames. A renamed duplicate returned 200. Both are annual reports for FY2025 ending 31 March, INR crore. Infosys has 369 pages. Its consolidated balance sheet, profit and loss, equity changes and cash flow candidates are 274, 276, 278 and 283. Standalone candidates are 194, 196, 198 and 203. TCS has 336 pages. Its consolidated starts are 180, 181, 182 and 184 and standalone starts are 252, 253, 254 and 256. Pages 185 and 257 are possible cash flow continuations. Statement IDs here are PDF viewer numbers. These are candidates, not approved financial evidence.
+
+Initially missed the spaced FY range and an equity heading stored after the body. Added range matching and alternate heading order. A temporary verification connection needed explicit closing on Windows. Rerun passed. The isolated database contained 705 staged pages with zero production reports, companies or FTS rows. Live production counts remained 2 companies, 2 annual reports, 705 pages, 2683 indexed chunks, 8 reviewed facts, 6 runs and 4 publications. No third approved annual report was available.

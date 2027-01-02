@@ -57,3 +57,8 @@ Playwright 1.60.0 prints selectable HTML and SVG in Chromium. Jinja2 3.1.6 provi
 ## Module 8.1 report quality
 
 Compare saved unrounded Decimal results and round the spread once. Preserve the original input IDs. Prefer explicit group exposure sentences over company commentary. Reject uncertain words, fragments and opportunity text rather than guessing corrections. A narrow English phrase filter can miss valid risks. Original source passages remain available in saved research.
+## M8.5A private document intake
+
+Use python-multipart 0.0.32 for Starlette's streaming parser with one UploadFile, no extra fields and 16 KiB body overhead. This allows a body cap before framework spooling even for chunked requests. Copy in 64 KiB blocks with a separate byte check. At most two in-flight submissions per process. Bound parsing by time, pages, 500000 cross-reference entries, 150000 characters per page and 12 million per file. Native memory spikes and slow network clients still need OS and server controls.
+
+Candidates are evidence, never approvals. HIGH denotes strong identity or title anchors and explicit statement units. MEDIUM denotes secondary evidence such as report notes or statement dates. LOW denotes indirect clues or unresolved ties, UNKNOWN absence. The highest score wins only when unique. Retain up to 20 distinct options per field and flag truncation or alternatives. Fiscal year ranges must be consecutive. Only explicit March year-end text supplies a period end. Uncertain exact dates stay null. Statement headings require structural terms, skip common contents and auditor headers and may inherit nearby section scope. Inferred scope is marked for review. Consecutive matches are possible continuation pages.

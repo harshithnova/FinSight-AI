@@ -105,3 +105,8 @@ Shared Load ignores late results after cleanup. Keys reset results on changed fi
 ## Module 8 publications
 
 Saved run → per-claim citation checks → display rows, excerpts and SVG coordinates → escaped Jinja template → isolated local Chromium → PyMuPDF verification → archive → Reports. The renderer runs outside SQLite writes. The local API checks loopback and origin. Browser scripts, service workers and network fetches are disabled during printing. The template has a restrictive content policy. Registered official links remain clickable for readers.
+## M8.5A private document intake
+
+The original CLI goes through ingestion/sources.py and importer.ingest. It resolves registered URLs, downloads or copies a fixed annual report, validates the file, creates an active reports record for a company, extracts PyMuPDF page text, chunks text blocks and maintains FTS5 via SQLite triggers. Production search ranks those chunks using BM25. Reviewed candidates and facts reference source pages. Generated research publications are another separate archive.
+
+For intake the local guard runs before multipart parsing. The route bounds the incoming stream, spools one file and calls the existing digest and PDF envelope logic in a worker thread. A timed Python child opens it with PyMuPDF, keeping parser failures separate from the API. Native text order preserves page evidence. Top-sorted blocks supplement heading discovery. The detector proposes fields, structural signals and scopes. A short transaction rechecks the hash and saves a UUID file and staged rows. No writes to active tables or agent calls. This is resource isolation, not an OS security sandbox. Apply stronger process memory, filesystem and network controls before internet-facing use.

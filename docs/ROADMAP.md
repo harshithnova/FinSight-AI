@@ -35,3 +35,12 @@ Module 7 workspace implemented. Reserve review time for the chart, evidence inte
 ## Module 8 publications
 
 Module 8 development delivered after 7.1. Review the A4 memo, compare its linked inputs to the saved run and complete the Day 4 viva separately. Uploads, broader evaluation and deployment remain outside this checkpoint.
+## M8.5A private document intake
+
+M8.5A covers upload, staged page text, metadata and statement candidates only. B will consume staged pages for extraction. C will independently verify evidence and require explicit approval. D will provide onboarding and review UI. E will integrate approved issuers across the application. Module 9 remains separate.
+
+### Restrictions to revisit before M8.5E
+- ingestion/sources.py fixes SOURCES, official URLs and YEAR. importer.py and extraction/pipeline.py use the fixed registry, year, prior year, archive key and active version checks. extraction/layout.py assumes March consolidated profit and loss, INR crore and two metric definitions. db/financial.sql restricts dates to March 2024 and 2025. Preserve approved historical rows when migrating.
+- api/library.py defines the INFY/TCS Code type used across requests. api/comparison.py and services/comparison.py require two distinct registered companies. services/financial_validation.py ties IDs, URLs, periods, currency, scope and units to the registry and March year-end. services/publication.py uses registered source URLs, names and issuer colours. Preserve historical links when changing the registry.
+- agent/models.py binds aliases and company types, metric names and two-company Compare. provider.py fixes M5 companies and fiscal rules. planner.py fixes request sizes, excluded names, the company pair, prior-year logic, metrics, risk topics and plan schema. graph.py ties retrieval recovery to YEAR. tools.py checks registered sources and approved periods. API year ranges alone do not imply data availability.
+- frontend/lib/api.ts and app/ui/format.ts contain code unions, metadata and pair defaults. app/ui/dashboard.tsx, shared.tsx, financial.tsx, research/page.tsx and globals.css assume the approved pair, issuer styling, fixed examples and fiscal selectors (2025, 2024, 2023, 2020). Review fixtures, evaluation scope and tests alongside any future contract expansion. None of these production gates changed here.

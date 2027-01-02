@@ -29,7 +29,10 @@ class Settings(BaseSettings):
 
     generated_dir: Path = Path("data/generated_reports")
     raw_dir: Path = Path("data/raw")
-    max_pdf_bytes: int = 104857600
+    upload_dir: Path = Path("data/intake")
+    upload_max_pages: int = Field(default=1200, ge=1, le=5000)
+    upload_timeout_seconds: int = Field(default=120, ge=1, le=300)
+    max_pdf_bytes: int = Field(default=104857600, gt=0)
     chunk_size: int = 1200
     chunk_overlap: int = 150
 

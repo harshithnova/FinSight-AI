@@ -158,3 +158,13 @@
 ## Module 8.1 report quality
 
 backend/app/services/insights.py supplies canonical labels to publication.py and deterministic comparisons and scoped disclosure selection to renderer.py. It uses Decimal and Module 4 display rounding. publication.html renders citations and the appendix. The typed Reports page identifies publication versions.
+## M8.5A private document intake
+
+|File|Responsibility and caller|
+|---|---|
+|backend/app/api/documents.py|FastAPI router registered by main.py. Shared local guard and DB dependency, streamed Starlette multipart parser, typed status, metadata and evidence responses.|
+|backend/app/ingestion/intake.py|Called by documents. Initializes staging tables, copies with limits, runs the worker, detects metadata and atomically links the archive file.|
+|backend/app/ingestion/pdf_worker.py|Standalone PyMuPDF child of intake.analyze. Checks PDF structure, counts pages and returns bounded native text and visually sorted headers.|
+|backend/app/ingestion/metadata.py|Pure Python detect and statement functions called by intake. No SQL, network or LLM.|
+|backend/app/ingestion/sources.py|Shared copy_envelope calculates the digest and verifies PDF markers. Existing copy_pdf retains the approved importer's additional validation.|
+|backend/tests/test_intake.py|Synthetic PDF, metadata, storage, API, rollback, isolation and duplicate tests with temporary SQLite.|

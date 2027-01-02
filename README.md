@@ -180,3 +180,14 @@ Use the existing startup commands. GENERATED_DIR defaults to data/generated_repo
 ## Module 8.1 report quality
 
 The Reports library shows template versions. Generate from the original research again to obtain version 1.1. The archive keeps existing version 1.0 PDFs. An evidence gap means the saved text does not support a reliable quotation.
+## M8.5A private document intake
+
+The private staging API accepts digitally generated English annual reports for Indian non-financial businesses. Install the pinned backend requirements, run the existing backend and use Swagger at http://127.0.0.1:8000/docs or PowerShell from the project root.
+
+```powershell
+$base = 'http://127.0.0.1:8000/api/v1/documents'
+$upload = curl.exe -sS -F "file=@data/raw/INFY_FY2025.pdf" "$base/upload" | ConvertFrom-Json
+Invoke-RestMethod "$base/$($upload.id)/evidence"
+```
+
+Keep UPLOAD_DIR private and outside the web root. Defaults are data/intake, MAX_PDF_BYTES=104857600 (shared with approved ingestion), UPLOAD_MAX_PAGES=1200 and UPLOAD_TIMEOUT_SECONDS=120. Use local hard-link capable storage. Intake never approves a company, indexes passages or calculates figures.
