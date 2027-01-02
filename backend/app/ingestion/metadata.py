@@ -1,8 +1,10 @@
 ﻿"""Conservative metadata hypotheses, isolated from production facts."""
 import re
+import unicodedata
+from datetime import date
 from collections import defaultdict
 
-VERSION = "8.5A.1"
+VERSION = "8.5A.2"
 FIELDS = ("company", "fiscal_year", "period_end", "document_type", "currency", "unit")
 RANGE = re.compile(r"\b((?:19|20)\d\d)\s*[-–—/]\s*(\d{4}|\d{2})\b")
 FY = re.compile(r"\bFY\s*([12]\d{3})\b(?!\s*[-–—/])", re.I)
@@ -19,30 +21,73 @@ KINDS = {
 }
 
 
+def normalize(text):
+    text = unicodedata.normalize("NFKC", text).replace("\u00ad", "")
+    return re.sub("[‐‑‒–—−]", "-", text)
+
+
 def compact(text):
-    return re.sub("[^a-z0-9]", "", text.lower())
+    return re.sub("[^a-z0-9]", "", normalize(text).lower())
 
 
-def statement(lines, context):
-    head = compact(" ".join(lines[:10]))
-    if any(x in head for x in ("contents", "independentauditor", "wehaveaudited", "notesformingpart")):
-        return
-    body = compact(" ".join(lines))
-    for i in range(min(len(lines),9)):
-        for size in (1, 2, 3):
-            original = "\n".join(lines[i:i+size])
-            heading = compact(original)
-            prefix = next((s for s in ("standalone","consolidated","separate") if heading.startswith(s)), "")
-            for kind, (titles, signals) in KINDS.items():
-                if heading[len(prefix):] not in titles:
-                    continue
-                structure = [s for s in signals if s in body]
-                if not structure or not any(x in body for x in ("yearended","asat","equitysharecapital","balanceas","particulars","note")):
-                    continue
-                scope = "standalone" if prefix == "separate" else prefix or context or "unknown"
-                return dict(kind=kind, scope=scope, text=original, method="heading_and_structure",
-                            confidence="HIGH" if prefix and len(structure)>1 else "MEDIUM",
-                            review_required=True, signals=structure)
+def statement(region, text, context, previous):
+    """Find every distinct heading in the region. Validate against that half only."""
+    body = region.get("body") or text
+    raw = [s.strip() for s in body.splitlines() if s.strip()]
+    header = region.get("header", [])
+    lines = [s for s, _ in header]
+    lead = compact(" ".join(lines[:30] + raw[:8]))
+    if any(k in lead for k in ("tableofcontents","independentauditor","wehaveaudited",
+                               "notesformingpart","auditorsreport")) or any(
+            compact(s) == "contents" for s in lines + raw[:8]):
+        return []
+    key = compact(body)
+    results = {}
+    # Native text order also catches rotated tables and titles emitted last.
+    for sequence, visual in ((lines, True), (raw[:12], False), (raw[-3:], False)):
+        for i in range(len(sequence)):
+            if i and compact(sequence[i-1]) in ("consolidated","standalone","separate"):
+                continue
+            for size in (1,2,3):
+                if i+size > len(sequence):
+                    break
+                original = "\n".join(sequence[i:i+size])
+                heading = compact(original)
+                title = re.sub(r"(?:contd|continued|continuation)$","",heading)
+                prefix = next((s for s in ("standalone","consolidated","separate") if title.startswith(s)), "")
+                scope = "standalone" if prefix=="separate" else prefix or context or "unknown"
+                for kind, (titles, signals) in KINDS.items():
+                    if title[len(prefix):] not in titles or kind in results:
+                        continue
+                    if kind == 'balance_sheet' and re.search(r'notestothe(?:standalone|consolidated)?financialstatements', compact(text[:350])):
+                        continue
+                    structure = [s for s in signals if s in key]
+                    prior = next((r for r in previous if r["kind"]==kind and r["scope"]==scope), None)
+                    continued = title != heading
+                    if continued and prior:
+                        structure.append("explicit_continuation")
+                    if not structure or not any(x in key for x in (
+                            "yearended","asat","equitysharecapital","balanceas","particulars","note","financingactivities")):
+                        continue
+                    box = None
+                    if visual:
+                        boxes = [v[1] for v in header[i:i+size]]
+                        box = [min(b[0] for b in boxes),min(b[1] for b in boxes),
+                               max(b[2] for b in boxes),max(b[3] for b in boxes)]
+                    results[kind] = dict(kind=kind,scope=scope,text=original,method="heading_and_structure",
+                        confidence="HIGH" if prefix and len(structure)>1 else "MEDIUM",
+                        review_required=True,signals=structure,bbox=box,
+                        possible_continuation=continued or bool(prior))
+    if not results and len(previous)==1 and region["region"]=="full":
+        prior = previous[0]
+        kind = prior["kind"]
+        if ("particulars" in compact(body[:180]) and
+                (kind=="changes_equity" and "equitysharecapital" in key and "otherequity" in key or
+                 kind=="cash_flows" and "yearended" in key and "financingactivities" in key)):
+            results[kind] = dict(kind=kind,scope=prior["scope"],text=body[:180],
+                method="adjacent_table",confidence="MEDIUM",review_required=True,
+                signals=["repeated_table_columns"],possible_continuation=True)
+    return list(results.values())
 
 
 def printed(text):
@@ -53,11 +98,13 @@ def printed(text):
             return line.strip()
 
 
-def detect(pages, count, issue=None, headers=None):
+def detect(pages, count, issue=None, layouts=None):
     options = defaultdict(dict)
     statements, warnings = [], []
     context = None
     context_page = None
+    supports = defaultdict(list)
+    previous = []
     readable = any(len(re.findall("[A-Za-z]", t)) >= 20 for t in pages)
     if issue:
         warnings.append(issue)
@@ -68,14 +115,18 @@ def detect(pages, count, issue=None, headers=None):
 
     def add(field, value, method, original, score):
         key = str(value).casefold().rstrip(".")
+        support = supports[field, key]
+        if len(support)<6 and not any(e["method"]==method and e["pdf_page"]==number for e in support):
+            support.append(dict(method=method,text=original[:450],pdf_page=number,printed_page=label))
         old = options[field].get(key)
         if not old or score > old[0]:
-            options[field][key] = (score, dict(value=value, method=method, text=original[:450],
+            options[field][key] = (score, dict(value=value, supporting=support, method=method, text=original[:450],
                 pdf_page=number, printed_page=label, confidence={1:"LOW",2:"MEDIUM",3:"HIGH"}[score],
                 review_required=True))
 
     for number, text in enumerate(pages, 1):
-        label = printed(text)
+        regions = layouts[number-1] if layouts else [dict(region="full")]
+        label = printed(text) if len(regions)==1 else None
         raw = [l.strip() for l in text.splitlines() if l.strip()]
         head = compact(text[:700])
         if "independentauditor" in head or "financialstatements" in head[:100]:
@@ -84,24 +135,20 @@ def detect(pages, count, issue=None, headers=None):
                     context = which
                     context_page = number
                     break
-        first = headers[number-1].splitlines() if headers else []
         if context_page and number-context_page > 24:
             context = context_page = None
-        candidate = statement(first+raw, context) or statement(raw,context)
-        # Some PDFs emit the title after the body in content-stream order.
-        if not candidate and raw and "contents" not in head and "auditor" not in head:
-            candidate = statement([raw[-1]]+raw, context)
-        if candidate:
-            if candidate["scope"]=="unknown":
-                warnings.append("statement_scope_uncertain")
-            if context_page and not compact(candidate["text"]).startswith(("standalone","consolidated","separate")):
-                candidate["scope_page"] = context_page
-            previous_page = statements[-1] if statements else {}
-            continued = (previous_page.get("pdf_page")==number-1
-                         and previous_page.get("kind")==candidate["kind"]
-                         and previous_page.get("scope")==candidate["scope"])
-            statements.append(dict(candidate, pdf_page=number, printed_page=label,
-                                   possible_continuation=continued))
+        matches = []
+        for region in regions:
+            for hit in statement(region, text, context, previous+matches):
+                if hit["scope"]=="unknown":
+                    warnings.append("statement_scope_uncertain")
+                if context_page and not compact(hit["text"]).startswith(("standalone","consolidated","separate")):
+                    hit["scope_page"] = context_page
+                matches.append(dict(hit,pdf_page=number,region=region["region"],
+                                    printed_page=region.get("printed_page") or label))
+        statements.extend(matches)
+        previous = matches
+        candidate = bool(matches)
         cover = number <= 3
         annual = "annualreport" in head
         if annual and (cover or any('annualreport' in compact(l) for l in raw[:3])):
@@ -113,21 +160,27 @@ def detect(pages, count, issue=None, headers=None):
         for i, line in enumerate(raw[:35]):
             if len(line)>180:
                 continue
-            previous = raw[i-1] if i else ""
+            preceding = raw[i-1] if i else ""
             name = ANCHOR.sub("",line,count=1)
             if re.fullmatch(r"[a-z0-9][\w&.,'’() -]{0,95}\s+(?:limited|ltd\.?)",name,re.I):
-                anchor = ANCHOR.match(line) or ANCHOR.match(previous)
+                anchor = ANCHOR.match(line) or ANCHOR.match(preceding)
                 if (anchor or (cover and i<12) or "corporateinformation" in head[:100]) and not re.search(
                         r"\b(?:for|by|and the|from|with)\b|(?:\b[a-z]\s+){2,}",name,re.I):
                     add("company",name,"identity_heading",line,3 if anchor or number==1 else 2)
-            if (cover and i<14 or i<3 and annual) and ("annualreport" in compact(line)
-                    or FY.search(line) or RANGE.search(line) or "financial year" in line.lower()):
-                for match in RANGE.finditer(line):
-                    end = int(match[1])+1
-                    if str(end).endswith(match[2]):
-                        add("fiscal_year",end,"annual_range",line,3 if number==1 or "annualreport" in compact(line) else 2)
-                for year in FY.findall(line):
-                    add("fiscal_year",int(year),"fy_heading",line,3 if number==1 or "annualreport" in compact(line) else 2)
+            clean = normalize(line)
+            if (cover and i<14 or i<3 and annual) and not re.search(
+                    r"stock|exch?g|exchange|ref\.|filing|^bse|^nse|comparative",clean,re.I):
+                title_year = ("annualreport" in compact(clean) or RANGE.fullmatch(clean)
+                              or FY.fullmatch(clean) or re.fullmatch(r"FY\s*"+RANGE.pattern,clean,re.I))
+                # A running page header is not evidence for a year mentioned in the paragraph below.
+                if title_year or (cover and FY.search(clean)) or re.match(r"^(?:financial year|fy)\s*\d",clean,re.I):
+                    score = 1 if "previous" in clean.lower() else 3 if "annualreport" in compact(clean) or number==1 else 2
+                    for match in RANGE.finditer(clean):
+                        end = int(match[1])+1
+                        if str(end).endswith(match[2]):
+                            add("fiscal_year",end,"annual_range",line,score)
+                    for year in FY.findall(clean):
+                        add("fiscal_year",int(year),"fy_heading",line,score)
         declaration = re.search(
             r"(?:presentation currency|presented in|prepared in)\s*(?:is\s+)?(?:the\s+)?(Indian rupees?|INR|USD|EUR|GBP)\b",
             text,re.I)
@@ -137,17 +190,35 @@ def detect(pages, count, issue=None, headers=None):
         notation = re.search(r"Indian rupees?\s*\(\s*\x60\s*\)",text,re.I)
         if notation:
             add("currency","INR","explicit_rupee_notation",notation[0],2)
+        if declaration:
+            rounding = re.search(r"(?:rounded|expressed|amounts|figures)[^.]{0,90}?\b(crores?|lakhs?|millions?|billions?|thousands?)\b",
+                                 text[declaration.start():declaration.end()+220],re.I)
+            if rounding:
+                add("unit",rounding[1].lower().rstrip("s"),"presentation_note",rounding[0],3)
         if candidate or cover or "independentauditor" in head:
-            for i,line in enumerate(raw[:25]):
+            date_lines = [s for r in regions for s,_ in r.get("header",[])] if candidate else []
+            date_lines += raw[:25]
+            for i,line in enumerate(date_lines):
                 if "year" in compact(line):
-                    fragment = "\n".join(raw[i:i+3])
-                    match = END.search(re.sub(r"\s","",fragment))
+                    fragment = "\n".join(date_lines[i:i+3])
+                    normalized = re.sub(r"\s","",normalize(fragment))
+                    match = END.search(normalized)
+                    numeric = re.search(r"yearend(?:ed|ing)(?:on)?(\d{1,2})[./-](\d{1,2})[./-](\d{4})",normalized,re.I)
+                    if numeric and not match:
+                        day,month,year = map(int,numeric.groups())
+                        try:
+                            period = date(year,month,day)
+                        except ValueError:
+                            continue
+                        add("period_end",period.isoformat(),"numeric_year_end",fragment,2)
+                        add("fiscal_year",year,"numeric_year_end",fragment,2)
+                        break
                     if match:
                         score = 3 if cover and not candidate else 2 if candidate else 1
                         add("fiscal_year",int(match[1]),"year_ended",fragment,score)
                         add("period_end",match[1]+"-03-31","year_ended",fragment,score)
                         break
-            for line in raw[:20] if candidate or cover else []:
+            for line in date_lines+raw[:20] if candidate or cover else []:
                 if len(line)>125:
                     continue
                 money = re.search(r"₹|\b(?:INR|Rs\.?|Indian rupees?|USD|EUR|GBP)\b",line,re.I)
@@ -161,6 +232,12 @@ def detect(pages, count, issue=None, headers=None):
     fields = {}
     for field in FIELDS:
         ranked = sorted(options[field].values(),key=lambda x:-x[0])
+        if field == "period_end" and fields["fiscal_year"]["value"]:
+            # Only break equal-strength date ties with an independently resolved FY.
+            year = str(fields["fiscal_year"]["value"])
+            ranked = [
+                ((score, item["value"][:4] == year), item) for score,item in ranked]
+            ranked.sort(key=lambda entry: entry[0], reverse=True)
         choices = [item for _,item in ranked]
         ambiguous = len(choices)>1 and ranked[0][0]==ranked[1][0]
         selected = choices[0] if choices and not ambiguous else None
@@ -178,6 +255,9 @@ def detect(pages, count, issue=None, headers=None):
         warnings.append("period_conflict")
     if not any(s["scope"]=="consolidated" for s in statements):
         warnings.append("no_consolidated_statement")
+    for scope in ("standalone","consolidated"):
+        present = {s["kind"] for s in statements if s["scope"]==scope}
+        warnings.extend("missing_"+scope+"_"+kind for kind in KINDS if kind not in present)
     if any(re.search(r"\b(bank|banking|insurance|insurer)\b",c["value"],re.I) for c in fields["company"]["candidates"]):
         warnings.append("possible_financial_institution")
     if fields["document_type"]["value"]=="other" or (not statements and not options["document_type"]):

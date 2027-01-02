@@ -61,3 +61,7 @@ research_reports stores a UUID primary key, run_id referencing runs.id, kind, te
 ingestion/intake.initialize applies idempotent CREATE IF NOT EXISTS statements. intake_documents has UUID hex id, unique SHA-256 and private storage_key, filename, size, status, version, created_at and updated_at. Its JSON analysis holds page count, readable_text, evidence, statement candidates and warnings. intake_pages uses (document_id,pdf_page) as primary key and references only intake_documents. raw_text is private, never copied to the production FTS index.
 
 Transfer and processing are synchronous transient phases. Invalid bytes have no row. Valid staged files finish as PENDING_REVIEW, UNSUPPORTED or FAILED (parser timeout). Unsupported or failed hashes also deduplicate. There is no retry or deletion API. Working files are temporary. A short BEGIN IMMEDIATE recheck and unique hash serialize competing inserts. Rollback removes the new link. A process crash could leave an orphan requiring reconciliation. Staged files and the local database remain outside Git.
+
+## M8.5A.1
+
+`intake_analysis_history` stores prior JSON, status and archive time keyed by document ID (FK to intake_documents) and detector version. Replay checks size, SHA-256 and original page text. A conditional update and history insertion share one transaction. Same-version changes require a version bump.

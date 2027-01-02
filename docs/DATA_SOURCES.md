@@ -29,3 +29,7 @@ For the saved FY2025 comparison, Infosys PDF 304 provides an explicit group curr
 ## M8.5A private document intake
 
 A locally supplied document is untrusted. Its claimed issuer, reporting period and labels cannot extend SOURCES. No original URL is inferred from its filename. Tests used only the two approved annual reports plus temporary synthetic documents. No new downloads.
+
+## M8.5A.1
+
+Existing private uploads only. Fresh parsing preserved archive bytes, identity and raw text. Statement locations in TESTING.md identify comparative fixtures, never approved inputs or runtime rules.

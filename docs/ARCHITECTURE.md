@@ -110,3 +110,7 @@ Saved run → per-claim citation checks → display rows, excerpts and SVG coord
 The original CLI goes through ingestion/sources.py and importer.ingest. It resolves registered URLs, downloads or copies a fixed annual report, validates the file, creates an active reports record for a company, extracts PyMuPDF page text, chunks text blocks and maintains FTS5 via SQLite triggers. Production search ranks those chunks using BM25. Reviewed candidates and facts reference source pages. Generated research publications are another separate archive.
 
 For intake the local guard runs before multipart parsing. The route bounds the incoming stream, spools one file and calls the existing digest and PDF envelope logic in a worker thread. A timed Python child opens it with PyMuPDF, keeping parser failures separate from the API. Native text order preserves page evidence. Top-sorted blocks supplement heading discovery. The detector proposes fields, structural signals and scopes. A short transaction rechecks the hash and saves a UUID file and staged rows. No writes to active tables or agent calls. This is resource isolation, not an OS security sandbox. Apply stronger process memory, filesystem and network controls before internet-facing use.
+
+## M8.5A.1
+
+The isolated worker returns raw text and geometric regions. Detection compares normalized headings with local table signals, ranks metadata and retains conflicts. Reprocessing checks the archive and page text before a conditional staging update. No path promotes data or calls a model.

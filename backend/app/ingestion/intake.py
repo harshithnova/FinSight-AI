@@ -27,6 +27,11 @@ def initialize(db):
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
     CREATE INDEX IF NOT EXISTS intake_created ON intake_documents(created_at DESC,id);
+    CREATE TABLE IF NOT EXISTS intake_analysis_history(
+        document_id TEXT NOT NULL REFERENCES intake_documents(id),
+        version TEXT NOT NULL, analysis TEXT NOT NULL CHECK(json_valid(analysis)),
+        status TEXT NOT NULL, archived_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY(document_id,version));
     CREATE TABLE IF NOT EXISTS intake_pages(
         document_id TEXT NOT NULL REFERENCES intake_documents(id),
         pdf_page INTEGER NOT NULL CHECK(pdf_page>0), raw_text TEXT NOT NULL,

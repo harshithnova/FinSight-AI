@@ -168,3 +168,7 @@ backend/app/services/insights.py supplies canonical labels to publication.py and
 |backend/app/ingestion/metadata.py|Pure Python detect and statement functions called by intake. No SQL, network or LLM.|
 |backend/app/ingestion/sources.py|Shared copy_envelope calculates the digest and verifies PDF markers. Existing copy_pdf retains the approved importer's additional validation.|
 |backend/tests/test_intake.py|Synthetic PDF, metadata, storage, API, rollback, isolation and duplicate tests with temporary SQLite.|
+
+## M8.5A.1
+
+`ingestion/pdf_worker.py` provides layout to `ingestion/metadata.py`. `ingestion/reprocess.py` uses `intake.analyze`, the existing connection and detector for explicit UUID replay. `ingestion/intake.py` initializes history. Paths are relative to backend/app. `api/documents.py` exposes evidence. `backend/tests/test_intake.py` covers spreads, dates, notes and replay.

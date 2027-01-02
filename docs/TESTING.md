@@ -140,3 +140,112 @@ Run .venv/Scripts/python -m pytest -q from the project root. Final suite passed 
 Both approved originals returned 201 in live intake and isolated tests with neutral filenames. A renamed duplicate returned 200. Both are annual reports for FY2025 ending 31 March, INR crore. Infosys has 369 pages. Its consolidated balance sheet, profit and loss, equity changes and cash flow candidates are 274, 276, 278 and 283. Standalone candidates are 194, 196, 198 and 203. TCS has 336 pages. Its consolidated starts are 180, 181, 182 and 184 and standalone starts are 252, 253, 254 and 256. Pages 185 and 257 are possible cash flow continuations. Statement IDs here are PDF viewer numbers. These are candidates, not approved financial evidence.
 
 Initially missed the spaced FY range and an equity heading stored after the body. Added range matching and alternate heading order. A temporary verification connection needed explicit closing on Windows. Rerun passed. The isolated database contained 705 staged pages with zero production reports, companies or FTS rows. Live production counts remained 2 companies, 2 annual reports, 705 pages, 2683 indexed chunks, 8 reviewed facts, 6 runs and 4 publications. No third approved annual report was available.
+
+## M8.5A.1
+
+### validation of detector 8.5A.2
+
+Each field counts once. Compare legal names ignoring case and use exact physical PDF page sets including statement table continuations. Exclude notes, reserves narrative and signatures alone. Printed labels are separate evidence. References below come from inspection of the original reports. AP and BP were reprocessed in place. Regression results for TCS and Infosys are fresh parses only. Their before scores apply this same rubric to stored results.
+
+| Report | Before | After |
+|---|---|---|
+| Asian Paints | 13/16 (81.25%) | 16/16 (100%) |
+| Berger Paints | 5/16 (31.25%) | 16/16 (100%) |
+| TCS | 16/16 (100%) | 16/16 (100%) |
+| Infosys | 8/16 (50%) | 16/16 (100%) |
+
+### Asian Paints Limited
+
+| Field | Expected | Before | After | Status | Evidence |
+|---|---|---|---|---|---|
+| Company | Asian Paints Limited | Asian Paints Limited | Asian Paints Limited | Pass | PDF 172 |
+| FY | 2025 | 2025 | 2025 | Pass | PDF 1 |
+| Period end | 2025-03-31 | 2025-03-31 | 2025-03-31 | Pass | PDF 178 |
+| Type | annual_report | annual_report | annual_report | Pass | PDF 1 |
+| Currency | INR | INR | INR | Pass | PDF 178 |
+| Unit | crore | crore | crore | Pass | PDF 178 |
+| Pages | 282 | 282 | 282 | Pass | PDF page tree |
+| Readable | Yes | Yes | Yes | Pass | Native PDF text |
+| Consolidated balance sheet | 222 | 222 | 222 | Pass | PDF 222, printed 440–441 |
+| Consolidated profit and loss | 223 | 223 | 223 | Pass | PDF 223, printed 442–443 |
+| Consolidated equity changes | 224 | 224 | 224 | Pass | PDF 224, printed 444–445 |
+| Consolidated cash flows | 225–226 | 225 | 225–226 | Fail → Pass | PDF 225–226, printed 446–448 |
+| Standalone balance sheet | 177 | 177 | 177 | Pass | PDF 177, printed 350 |
+| Standalone profit and loss | 177 | — | 177 | Fail → Pass | PDF 177, printed 351 |
+| Standalone equity changes | 178 | 178 | 178 | Pass | PDF 178, printed 352 |
+| Standalone cash flows | 178–179 | — | 178–179 | Fail → Pass | PDF 178–179, printed 353–355 |
+
+### Berger Paints India Limited
+
+| Field | Expected | Before | After | Status | Evidence |
+|---|---|---|---|---|---|
+| Company | Berger Paints India Limited | Berger Paints India Limited | Berger Paints India Limited | Pass | PDF 1 |
+| FY | 2025 | — | 2025 | Fail → Pass | PDF 2 |
+| Period end | 2025-03-31 | — | 2025-03-31 | Fail → Pass | PDF 204 |
+| Type | annual_report | annual_report | annual_report | Pass | PDF 2 |
+| Currency | INR | INR | INR | Pass | PDF 156 |
+| Unit | crore | — | crore | Fail → Pass | PDF 156 |
+| Pages | 262 | 262 | 262 | Pass | PDF page tree |
+| Readable | Yes | Yes | Yes | Pass | Native PDF text |
+| Consolidated balance sheet | 205 | — | 205 | Fail → Pass | PDF 205, printed 404 |
+| Consolidated profit and loss | 205 | — | 205 | Fail → Pass | PDF 205, printed 405 |
+| Consolidated equity changes | 206 | — | 206 | Fail → Pass | PDF 206, printed 406–407 |
+| Consolidated cash flows | 207 | — | 207 | Fail → Pass | PDF 207, printed 408 |
+| Standalone balance sheet | 154 | — | 154 | Fail → Pass | PDF 154, printed 302 |
+| Standalone profit and loss | 154 | — | 154 | Fail → Pass | PDF 154, printed 303 |
+| Standalone equity changes | 155 | — | 155 | Fail → Pass | PDF 155, printed 304–305 |
+| Standalone cash flows | 156 | — | 156 | Fail → Pass | PDF 156, printed 306 |
+
+### Tata Consultancy Services Limited
+
+| Field | Expected | Before | After | Status | Evidence |
+|---|---|---|---|---|---|
+| Company | Tata Consultancy Services Limited | Tata Consultancy Services Limited | Tata Consultancy Services Limited | Pass | PDF 167 |
+| FY | 2025 | 2025 | 2025 | Pass | PDF 1 |
+| Period end | 2025-03-31 | 2025-03-31 | 2025-03-31 | Pass | PDF 181 |
+| Type | annual_report | annual_report | annual_report | Pass | PDF 1 |
+| Currency | INR | INR | INR | Pass | PDF 186 |
+| Unit | crore | crore | crore | Pass | PDF 180 |
+| Pages | 336 | 336 | 336 | Pass | PDF page tree |
+| Readable | Yes | Yes | Yes | Pass | Native PDF text |
+| Consolidated balance sheet | 180 | 180 | 180 | Pass | PDF 180, printed 178 |
+| Consolidated profit and loss | 181 | 181 | 181 | Pass | PDF 181, printed 179 |
+| Consolidated equity changes | 182 | 182 | 182 | Pass | PDF 182, printed 180 |
+| Consolidated cash flows | 184–185 | 184–185 | 184–185 | Pass | PDF 184–185, printed 182–183 |
+| Standalone balance sheet | 252 | 252 | 252 | Pass | PDF 252, printed 250 |
+| Standalone profit and loss | 253 | 253 | 253 | Pass | PDF 253, printed 251 |
+| Standalone equity changes | 254 | 254 | 254 | Pass | PDF 254, printed 252 |
+| Standalone cash flows | 256–257 | 256–257 | 256–257 | Pass | PDF 256–257, printed 254–255 |
+
+### Infosys Limited
+
+| Field | Expected | Before | After | Status | Evidence |
+|---|---|---|---|---|---|
+| Company | Infosys Limited | Infosys Limited | Infosys Limited | Pass | PDF 56 |
+| FY | 2025 | 2025 | 2025 | Pass | PDF 1 |
+| Period end | 2025-03-31 | 2025-03-31 | 2025-03-31 | Pass | PDF 196 |
+| Type | annual_report | annual_report | annual_report | Pass | PDF 1 |
+| Currency | INR | INR | INR | Pass | PDF 194 |
+| Unit | crore | crore | crore | Pass | PDF 194 |
+| Pages | 369 | 369 | 369 | Pass | PDF page tree |
+| Readable | Yes | Yes | Yes | Pass | Native PDF text |
+| Consolidated balance sheet | 274–275 | 274 | 274–275 | Fail → Pass | PDF 274–275, printed 302–303 |
+| Consolidated profit and loss | 276–277 | 276 | 276–277 | Fail → Pass | PDF 276–277, printed 304–305 |
+| Consolidated equity changes | 278–281 | 278 | 278–281 | Fail → Pass | PDF 278–281, printed 306–309 |
+| Consolidated cash flows | 283–284 | 283 | 283–284 | Fail → Pass | PDF 283–284, printed 311–312 |
+| Standalone balance sheet | 194–195 | 194 | 194–195 | Fail → Pass | PDF 194–195, printed 222–223 |
+| Standalone profit and loss | 196–197 | 196 | 196–197 | Fail → Pass | PDF 196–197, printed 224–225 |
+| Standalone equity changes | 198–202 | 198 | 198–202 | Fail → Pass | PDF 198–202, printed 226–230 |
+| Standalone cash flows | 203–204 | 203 | 203–204 | Fail → Pass | PDF 203–204, printed 231–232 |
+
+### Failure analysis
+
+- Asian Paints PDF 177 has “Balance Sheet” and “Statement of Profit and Loss” on opposite sides. PDF 178 pairs “Statement of Changes In Equity” and “Statement of Cash Flows”. The first return in statement() hid both right sides. “Statement of Cash Flows (Contd.)” on 179 and its consolidated counterpart on 226 failed the exact suffix check. printed() previously returned only 441 for the 440–441 spread on 222. Split at corroborated margins and inspect each half. During development the “Balance Sheet” tax columns on 197 and 241 exposed a need for a notes heading veto.
+- Berger PDF 1 “STOCK. EXG/ AG/ 2025-26” tied with PDF 2 “Integrated Annual Report 2024-25” in detect(). The historical “Financial Year 2022-2023” on 109 added noise. An unresolved year suppressed the March 31, 2025 period on 204. Filter filing references and prefer report titles. “Presented in INR and all values are rounded-off to the nearest crores” on 156/207 was beyond the heading scan. Read explicit presentation notes. All eight tables were missed by statement() because “Statutory / Financial / Statements / Corporate” navigation pushed titles to lines 15–17 beyond nine. Read upper visual lines and check local table structure.
+- Infosys table starts were correct. Exact matching missed continued titles and untitled “Particulars ... Equity share capital ... Other equity” on 199, 201–202, 279 and 281 and financing rows on 204. Use repeated headings or compatible columns adjacent to one prior table. Exclude 282. TCS 183/255 describe reserves. Fragmented “Y ear en d ed” columns include comparative years. Use the independently resolved FY only to break a period tie. Retain alternatives.
+- All reports still flag continuation review. TCS retains alternative fiscal year and date. These four known reports measure regression only. Unnumbered spreads, ambiguous section context, rotated or scanned content and unusual currencies still need review.
+
+Backend suite passed 320 tests including six new cases. pip check, npm ls, lint, typecheck and production build passed. SQLite integrity and foreign keys passed. Fingerprints matched for 1,249 intake pages and production companies, reports, pages, chunks, FTS, facts, runs and research reports. No model requests.
+
+Renamed duplicate POSTs returned HTTP 200, existing IDs and fresh evidence for 15 and 10 statement regions. Four distinct hashes remained.
+Workspace browser checks passed at eight widths after backend startup. Publication browser checks passed.

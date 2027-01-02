@@ -216,3 +216,69 @@ def test_inherited_scope():
     statement=result["statements"][0]
     assert statement["scope"]=="standalone" and statement["scope_page"]==2
     assert statement["confidence"]=="MEDIUM"
+def test_filing_and_rounding():
+    pages = ["STOCK. EXG/ AG/ 2030-31", "Integrated Annual Report 2029‑30",
+             "Life cycle study for financial year 2021-22",
+             "Consolidated Statement of Profit and Loss\nYear ended 30.06.2030\nRevenue\nExpenses",
+             "Presented in INR and all values are rounded-off to the nearest lakhs"]
+    fields = detect(pages,len(pages))["metadata"]
+    assert [fields[k]["value"] for k in ("fiscal_year","period_end","unit","currency")] == [
+        2030,"2030-06-30","lakh","INR"]
+    assert fields["fiscal_year"]["candidates"][0]["text"] == pages[1]
+    assert len(fields["fiscal_year"]["candidates"][0]["supporting"]) == 2
+
+
+def test_comparatives_and_notes():
+    table = "Consolidated Statement of Profit and Loss\nYear ended March 31, {}\nExpenses"
+    pages = [COVER,table.format(2024),table.format(2025),
+             "Notes to the Consolidated Financial Statements\nBalance Sheet\nAs at\nDeferred tax assets",
+             "Contents\n"+PL, "Independent Auditor's Report\n"+PL]
+    result = detect(pages,len(pages))
+    assert result["metadata"]["period_end"]["value"]=="2025-03-31"
+    assert "alternative_period_end" in result["warnings"]
+    assert [s["pdf_page"] for s in result["statements"]]==[2,3]
+    assert "missing_standalone_balance_sheet" in result["warnings"]
+
+
+def test_spread(api):
+    with pymupdf.open() as doc:
+        p=doc.new_page(width=1100,height=800)
+        for i in range(16):
+            p.insert_text((60+i*30,30),"Nav")
+        p.insert_text((30,770),"68")
+        p.insert_text((1050,770),"69")
+        p.insert_text((40,80),"Standalone Balance Sheet\nAs at\nAssets\nLiabilities")
+        p.insert_text((600,80),"Standalone Statement of\nProfit and Loss\nYear ended\nExpenses")
+        item=send(api,doc.tobytes()).json()
+    assert [(s["region"],s["printed_page"],s["kind"]) for s in item["statements"]]==[
+        ("left","68","balance_sheet"),("right","69","profit_loss")]
+    assert all(s["bbox"] for s in item["statements"])
+
+
+@pytest.mark.parametrize("title,body",[
+    ("Statement of Changes in Equity","Particulars\nEquity share capital\nOther equity"),
+    ("Statement of Cash Flows","Particulars\nYear ended\nFinancing activities")])
+def test_following_table(title,body):
+    pages=["Consolidated "+title+"\n"+body,title+" (Contd.)\n"+body,body,"Notes\nAccounting policies",body]
+    pages[1]="Consolidated "+pages[1]
+    hits=detect(pages,len(pages))["statements"]
+    assert [s["pdf_page"] for s in hits]==[1,2,3]
+    assert hits[-1]["method"]=="adjacent_table"
+
+
+def test_reprocess(api):
+    from backend.app.ingestion.reprocess import reprocess
+    data=pdf(COVER,PL)
+    uid=send(api,data).json()["id"]
+    with connect(api[1].database_path) as db:
+        db.row_factory=sqlite3.Row
+        with db:
+            db.execute("UPDATE intake_documents SET version='old', analysis='{}'")
+        for _ in range(2):
+            assert reprocess(db,api[1],uid,persist=True)["statements"]
+        assert db.execute("SELECT analysis FROM intake_analysis_history").fetchall()[0][0]=="{}"
+        assert db.execute("SELECT count(*) FROM intake_analysis_history").fetchone()[0]==1
+        with db:
+            db.execute("UPDATE intake_documents SET sha256='changed'")
+        with pytest.raises(ValueError,match="integrity"):
+            reprocess(db,api[1],uid,persist=True)

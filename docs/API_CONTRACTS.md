@@ -104,3 +104,7 @@ Requests use /api/v1 and the existing loopback client, host and origin checks. O
 |GET /documents/{document_id}/evidence|Metadata with candidate excerpts, statement scopes, signals and possible continuations.|
 
 413 means the body or file limit was exceeded, 415 indicates wrong format, 422 indicates invalid multipart, PDF, filename or parameters. Unknown documents return 404, non-local access 403 and contention or storage failures 503. Missing metadata and conflicting candidates require review. Encrypted, unreadable, oversized page sets and suspected financial institutions are unsupported. A timeout records FAILED. Never treat a 201 response as approval.
+
+## M8.5A.1
+
+Document candidates may include `supporting` evidence with method, text and page references. Statements add `region` (full, left, right) and optional heading `bbox` in PDF page points. Multiple regions can share a physical page. Older analyses default to full and empty support. Missing statement warnings distinguish scope and kind.

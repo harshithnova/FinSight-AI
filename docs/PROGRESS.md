@@ -48,3 +48,7 @@ Module 8.1 completed. The saved FY2025 comparison produced a one-page executive 
 ## M8.5A private document intake
 
 Completed private intake, duplicate detection, evidence-backed metadata and potential statement pages. Both registered FY2025 originals were staged separately as PENDING_REVIEW. No new production companies, financial amounts, indexed chunks or AI integrations. M8.5B through E and Module 9 are pending.
+
+## M8.5A.1
+
+Detector 8.5A.2 reprocessed two paint reports in place. Both remain pending review. Four reports matched all 16 checks each. See TESTING.md for evidence and limitations. M8.5B awaits review.

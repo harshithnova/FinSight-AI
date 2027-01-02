@@ -191,3 +191,7 @@ Invoke-RestMethod "$base/$($upload.id)/evidence"
 ```
 
 Keep UPLOAD_DIR private and outside the web root. Defaults are data/intake, MAX_PDF_BYTES=104857600 (shared with approved ingestion), UPLOAD_MAX_PAGES=1200 and UPLOAD_TIMEOUT_SECONDS=120. Use local hard-link capable storage. Intake never approves a company, indexes passages or calculates figures.
+
+## M8.5A.1
+
+Run `.\.venv\Scripts\python -m backend.app.ingestion.reprocess <document-id>` from the root for a fresh staged analysis. Replace the placeholder with a UUID. Add `--save` to archive the previous version and update detection only. Duplicate upload continues to return stored analysis. See docs/TESTING.md for field results.

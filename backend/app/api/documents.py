@@ -34,7 +34,15 @@ class Evidence(BaseModel):
     review_required: bool
 
 
+class Support(BaseModel):
+    pdf_page: int
+    printed_page: str | None
+    method: str
+    text: str
+
+
 class Candidate(Evidence):
+    supporting: list[Support] = []
     value: str | int
 
 
@@ -48,6 +56,8 @@ class Field(BaseModel):
 class Statement(Evidence):
     kind: str
     scope: str
+    region: Literal["left","right","full"] = "full"
+    bbox: tuple[float,float,float,float] | None = None
     signals: list[str]
     possible_continuation: bool
     scope_page: int | None = None

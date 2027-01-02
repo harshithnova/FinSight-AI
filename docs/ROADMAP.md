@@ -44,3 +44,7 @@ M8.5A covers upload, staged page text, metadata and statement candidates only. B
 - api/library.py defines the INFY/TCS Code type used across requests. api/comparison.py and services/comparison.py require two distinct registered companies. services/financial_validation.py ties IDs, URLs, periods, currency, scope and units to the registry and March year-end. services/publication.py uses registered source URLs, names and issuer colours. Preserve historical links when changing the registry.
 - agent/models.py binds aliases and company types, metric names and two-company Compare. provider.py fixes M5 companies and fiscal rules. planner.py fixes request sizes, excluded names, the company pair, prior-year logic, metrics, risk topics and plan schema. graph.py ties retrieval recovery to YEAR. tools.py checks registered sources and approved periods. API year ranges alone do not imply data availability.
 - frontend/lib/api.ts and app/ui/format.ts contain code unions, metadata and pair defaults. app/ui/dashboard.tsx, shared.tsx, financial.tsx, research/page.tsx and globals.css assume the approved pair, issuer styling, fixed examples and fiscal selectors (2025, 2024, 2023, 2020). Review fixtures, evaluation scope and tests alongside any future contract expansion. None of these production gates changed here.
+
+## M8.5A.1
+
+M8.5A.1 deterministic detection and replay implemented. Review and wider validation remain before advancing.
