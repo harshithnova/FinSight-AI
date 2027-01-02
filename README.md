@@ -203,3 +203,7 @@ From the project root, run `.\.venv\Scripts\python -m backend.app.ingestion.repr
 ## M8.5B staged financial extraction
 
 POST /api/v1/documents/{uuid}/extract then GET /api/v1/documents/{uuid}/candidates locally. This saves 20 unapproved consolidated slots for the detected FY and prior FY. Run `.\.venv\Scripts\python -m eval.evaluate_staged` from the root to score the six existing archives. Missing totals stay missing. DOCUMENT_GEMINI is opt-in for ambiguous cell selection.
+
+## M8.5C financial verification and human approval
+
+Local review lives at /api/v1/documents/{id}/review. POST /validate then GET the queue and /evidence/{slot}. POST /correct or /reject with a reason. POST /approve requires explicit slot revisions and confirmation. See docs/API_CONTRACTS.md before any promotion. Automated validation never approves.

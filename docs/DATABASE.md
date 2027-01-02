@@ -73,3 +73,7 @@ No schema migration. intake_documents.analysis now carries discovery and underst
 ## M8.5B staged financial extraction
 
 intake_extractions stores a JSON candidate snapshot keyed by staged document FK, extraction version and hash of the report digest, detection version and analysis. IDs are local to the snapshot. No link to production facts. A new detector analysis or extractor version creates a distinct entry.
+
+## M8.5C financial verification and human approval
+
+intake_reviews holds append-only event snapshots keyed by document, snapshot digest and metric-year slot, with revision, action, reason, evidence, checks, time and optional unique fact link. A new extraction snapshot invalidates prior selections while preserving their history. The existing candidates table now supports ten metrics and March fiscal periods. The promotion adapter lazily rebuilds its legacy CHECKs in a separate SQLite schema transaction with foreign key checks. The existing reviews trigger creates facts. A single transaction covers each selected batch, including new company, report and page references. No chunk insertion. New source URLs must be supplied by the human reviewer. Printed labels on shared spreads resolve from the individual review evidence.

@@ -1,4 +1,4 @@
-﻿BEGIN IMMEDIATE;
+BEGIN IMMEDIATE;
 CREATE UNIQUE INDEX IF NOT EXISTS page_report_identity ON pages(id,report_id);
 CREATE TABLE IF NOT EXISTS extraction_runs(
  id INTEGER PRIMARY KEY, report_id INTEGER NOT NULL REFERENCES reports(id),
@@ -7,8 +7,9 @@ CREATE TABLE IF NOT EXISTS extraction_runs(
 );
 CREATE TABLE IF NOT EXISTS candidates(
  id INTEGER PRIMARY KEY, run_id INTEGER NOT NULL, report_id INTEGER NOT NULL, page_id INTEGER NOT NULL,
- metric TEXT NOT NULL CHECK(metric IN ('revenue_from_operations','profit_for_year')),
- period_end TEXT NOT NULL CHECK(period_end IN ('2024-03-31','2025-03-31')),
+ metric TEXT NOT NULL CHECK(metric IN ('revenue_from_operations','profit_for_year','profit_before_tax','total_expenses',
+   'total_assets','total_liabilities','total_equity','operating_cash_flow','investing_cash_flow','financing_cash_flow')),
+ period_end TEXT NOT NULL CHECK(period_end GLOB '[12][0-9][0-9][0-9]-03-31'),
  raw_label TEXT NOT NULL, raw_value TEXT NOT NULL, year_header TEXT NOT NULL,
  bbox TEXT NOT NULL, header_bbox TEXT NOT NULL, unit_header TEXT NOT NULL,
  parsed_value TEXT, extraction_status TEXT NOT NULL CHECK(extraction_status IN ('extracted','needs_review')),

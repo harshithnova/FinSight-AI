@@ -126,3 +126,7 @@ Python verifies exact candidate coverage, heading/table refs, scope, table indic
 ## M8.5B staged financial extraction
 
 Staged analysis supplies only consolidated balance sheet, profit and loss and cash flow regions. A timed isolated worker verifies geometry using read_rows. Python maps comparative headers by position, excludes notes outside column bands and parses Decimal values. Only competing valid cells in mapped column bands can reach optional Gemini selection. Unmapped headers stay unresolved. One request at most per fresh extraction with up to 24 competing cells. The structured response contains IDs only. Python rejects unknown IDs and duplicate choices and rechecks values. No research planner or fact promotion.
+
+## M8.5C financial verification and human approval
+
+The local reviewer loads the current immutable extraction grid and verifies the archived SHA-256. The isolated worker rereads only relevant statement regions, metadata anchors and requested supplemental pages. Source equality includes fiscal header, original and decoded cell, coordinates, scope, unit and Decimal conversion. Compare assets with equity plus liabilities and the three cash flows with the reported net movement before FX. Allow half the final displayed digit for each operand after unit conversion. Missing inputs block the dependent group. A failed or incomplete check never supplies an amount. Validation stores review events only. Explicit promotion rechecks the selected revisions and evidence under a serialized database write. No Gemini or search indexing.

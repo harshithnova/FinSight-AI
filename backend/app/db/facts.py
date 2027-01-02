@@ -1,4 +1,4 @@
-﻿"""Shared read path for /facts and comparison. Never select candidate amounts."""
+"""Shared read path for /facts and comparison. Never select candidate amounts."""
 import json
 import sqlite3
 
@@ -20,10 +20,16 @@ def approved_facts(db, companies=(), years=()):
     cursor = db.cursor()
     cursor.row_factory = sqlite3.Row
     result = []
+    linked = db.execute("SELECT 1 FROM sqlite_master WHERE name='intake_reviews'").fetchone()
     for row in cursor.execute(sql + " ORDER BY company,period_end,metric,fact_id", args):
         try:
             box = json.loads(row["bbox"])
         except (TypeError, ValueError):
             box = []
-        result.append(dict(row, fiscal_year=int(row["period_end"][:4]), bbox=box))
+        fact=dict(row, fiscal_year=int(row["period_end"][:4]), bbox=box)
+        if linked:
+            audit=db.execute("SELECT payload FROM intake_reviews WHERE fact_id=?",(row["fact_id"],)).fetchone()
+            if audit:
+                fact["printed_page"]=json.loads(audit[0])["source"]["printed_page"]
+        result.append(fact)
     return result

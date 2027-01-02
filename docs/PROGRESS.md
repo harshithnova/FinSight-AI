@@ -60,3 +60,7 @@ M8.5A.2 added detector 8.5A.3 and optional document-1 classification. Six staged
 ## M8.5B staged financial extraction
 
 Implemented private comparative extraction for ten metrics. The six development reports yielded 108 pending-review cells and 12 missing slots. No approvals or production changes. M8.5C pending.
+
+## M8.5C financial verification and human approval
+
+Validated the six existing M8.5B snapshots without another extraction benchmark. 80 VALIDATED and 40 NEEDS_REVIEW. All 12 cash movements matched. Two balance equations matched and ten lack a reported liabilities total. No real approvals, new production facts or model calls. M8.5D pending.

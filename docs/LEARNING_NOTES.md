@@ -85,3 +85,7 @@ A document has three useful addresses. The PDF viewer counts physical pages, a p
 ## M8.5B staged financial extraction
 
 A year heading anchors a column, so reversing years does not swap the values. Parentheses indicate negative amounts. Keep the raw cell and its coordinates alongside the Decimal conversion. For example, a parenthesized lakh amount keeps its sign when scaled to crore. A missing row is different from a reported zero.
+
+## M8.5C financial verification and human approval
+
+A balanced statement is one check on the source, not a substitute for it. A missing liability makes the balance check unresolved even when assets and equity are legible. A revision changes after correction, so an earlier approval request cannot silently approve the changed value. Rejecting one invalid bulk selection rolls back the batch.

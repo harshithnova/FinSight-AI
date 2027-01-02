@@ -180,3 +180,7 @@ backend/app/ingestion/document_prompt.py holds the exact document-1 instructions
 ## M8.5B staged financial extraction
 
 backend/app/extraction/tables.py matches labels, year bands and scales. table_worker.py isolates PyMuPDF and calls layout.read_rows. staged.py handles archive checks, selection, persistence and responses. cell_prompt.py defines source-cell-1. api/documents.py exposes local endpoints. backend/tests/test_staged_cells.py supplies synthetic tests. eval/evaluate_staged.py scores saved runs against eval/staged_cells.csv independently of runtime code.
+
+## M8.5C financial verification and human approval
+
+backend/app/api/verification.py defines local review routes and action models, registered in main.py. extraction/review.py binds revisions to staged snapshots and records events. extraction/verification.py verifies cells and reconciles statements via extraction/table_worker.py. db/promotion.py adapts db/financial.sql and inserts explicit reviews. db/facts.py retains printed references per cell. api/facts.py accepts registered code formats. api/library.py serves approved staged reports locally. backend/tests/test_verification.py covers synthetic transitions and rollback.

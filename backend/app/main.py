@@ -1,4 +1,5 @@
-﻿from fastapi import FastAPI
+from .api import verification
+from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -33,6 +34,7 @@ def create_app(settings: Settings) -> FastAPI:
     async def publication_error(request, exc):
         return library.failure(exc.code, "publication_error", exc.message)
 
+    api.include_router(verification.router, prefix="/api/v1")
     api.include_router(documents.router, prefix="/api/v1")
     api.add_exception_handler(documents.UploadError, documents.error_handler)
     return api

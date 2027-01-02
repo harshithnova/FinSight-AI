@@ -116,3 +116,9 @@ Upload, list, detail and evidence responses add discovery diagnostics and unders
 ## M8.5B staged financial extraction
 
 Local POST /api/v1/documents/{document_id}/extract and GET /api/v1/documents/{document_id}/candidates return Extraction with source digest, version, reporting evidence, issues, usage and per-year candidates. GET returns 404 before extraction. POST returns 409 for unresolved report identity or changed archive. States are missing, invalid, ambiguous and pending_review. amount_crore is an exact string or null. Repeated calls return the saved run including original usage.
+
+## M8.5C financial verification and human approval
+
+Prefix /api/v1/documents/{document_id}/review (local only). GET the prefix for non-final slots or filter with ?state=VALIDATED. POST /validate checks the saved grid. GET /evidence/{slot} returns original, choices, selected source, reporting metadata, warnings and revision. GET /history returns all decisions including earlier snapshots.
+
+Actions require targets, an array of objects with slot and revision copied from the current queue. POST /approve accepts 1?20 distinct targets and confirm equal to APPROVE. First promotion of a new report also requires company_code and an official source_url supplied by the reviewer. Verify issuer and URL yourself. Replaying the original approved revision does not duplicate a fact. POST /reject requires one target and reason. POST /correct requires one target, reason and either choice (zero-based index in choices) or source_page (one-based PDF page) with optional region full, left or right. Supplemental evidence must have a consolidated dated table, reporting scale, both year headers and a unique explicit supported total. Corrections revalidate without approval. Stale or blocked actions return 409. The existing /facts endpoint exposes only active approvals. Existing comparison and research coverage is unchanged.

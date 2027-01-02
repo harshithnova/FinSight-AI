@@ -41,3 +41,7 @@ The six FY2025 private staging reports are now development examples. ITC PDF 156
 ## M8.5B staged financial extraction
 
 The six local archives were inspected in rendered consolidated statement rows. The evaluation-only CSV binds 108 source cells to SHA-256, FY, physical and printed page. It is a development reference, without human approval. ITC uses the displayed pre-tax line and the final group profit including discontinued operations. Asian Paints PDF 223 shows separate operating revenue components. Only Berger PDF 205 presents an explicit total liabilities row among the six.
+
+## M8.5C financial verification and human approval
+
+FY2025 and FY2024 unresolved direct total liabilities for Infosys, TCS, Asian Paints, ITC and Mahindra. Asian Paints also lacks a direct revenue total on the identified P&L. No synthetic totals, new downloads or changes to extraction logic. Supplemental evidence requires an existing archived PDF page.

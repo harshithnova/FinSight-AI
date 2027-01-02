@@ -56,3 +56,7 @@ M8.5A.2 development evaluation completed. Retain six regression fixtures and res
 ## M8.5B staged financial extraction
 
 M8.5B staged extraction implemented. Approval and further onboarding remain outside this checkpoint.
+
+## M8.5C financial verification and human approval
+
+M8.5C backend verification and explicit review implemented. Outstanding source gaps and human decisions remain. M8.5D has not started.

@@ -276,3 +276,7 @@ Final verification passed 334 pytest cases in 97.92 seconds, pip check, npm ls, 
 ## M8.5B staged financial extraction
 
 349 backend tests passed including 15 focused synthetic cases. pip check passed. Local TestClient POST, repeated POST and GET matched across all six staged reports. Six saved snapshots, unchanged source and production fingerprints, SQLite integrity ok, zero FK violations. No live model requests. Selection errors and success used mocks. Run python -m eval.evaluate_staged from the root. Correct / incorrect / missing counts out of 20 each were INFY 18/0/2, TCS 18/0/2, AP 16/0/4, BP 20/0/0, ITC 18/0/2 and MM 18/0/2. Exact amount, metric, FY, consolidated scope, INR crore and PDF/printed references required. Strict 108/120 including 12 unavailable direct totals. No blind generalization claim.
+
+## M8.5C financial verification and human approval
+
+360 backend tests passed, including 11 isolated verification cases. pip check clean. Synthetic approvals, rejection, corrections, invalid values, evidence tampering, stale revisions, duplicate approval, missing inputs, equation failures and transactional rollback covered. An in-memory copy retained all eight existing approved records and evidence through the schema upgrade. Production migration deferred until explicit promotion. Real runs used validation only. 80 validated, 40 require review (30 balance slots, 2 revenue gaps and 8 existing facts). No new approvals. Production and extraction fingerprints unchanged. Integrity ok and no FK violations.

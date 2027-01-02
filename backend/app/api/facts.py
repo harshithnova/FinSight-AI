@@ -1,10 +1,10 @@
-﻿from typing import Annotated
+from typing import Annotated
 
 from fastapi import APIRouter, Query
 from pydantic import BaseModel
 
 from ..db.facts import approved_facts
-from .library import DB, Code
+from .library import DB
 from .health import Failure
 
 router = APIRouter(tags=["Reviewed financial facts"])
@@ -13,7 +13,7 @@ router = APIRouter(tags=["Reviewed financial facts"])
 class Fact(BaseModel):
     fact_id: int
     candidate_id: int
-    company: Code
+    company: str
     metric: str
     fiscal_year: int
     period_end: str
@@ -35,7 +35,7 @@ class Fact(BaseModel):
 
 
 @router.get("/facts", responses={422: {"model": Failure}, 503: {"model": Failure}})
-def facts(db: DB, company: Code | None = None,
+def facts(db: DB, company: Annotated[str | None, Query(pattern=r"^[A-Z][A-Z0-9_-]{1,19}$")] = None,
           fiscal_year: Annotated[int | None, Query(ge=1900, le=9999)] = None) -> list[Fact]:
     """Approved active consolidated facts only. Amounts are exact decimal strings in INR crore."""
     records = approved_facts(db, [company] if company else [], [fiscal_year] if fiscal_year else [])

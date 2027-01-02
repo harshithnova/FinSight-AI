@@ -1,4 +1,4 @@
-﻿import logging
+import logging
 import re
 import sqlite3
 from typing import Annotated, Literal
@@ -103,6 +103,14 @@ def reports(db: DB, company: Code | None = None) -> list[Report]:
 def pdf(request: Request, db: DB, id: Annotated[int, Path(gt=0, le=2**63-1)]):
     """Open an archived report inline. Append #page=N in the viewer."""
     row = db.execute("SELECT local_key FROM reports WHERE id=?", (id,)).fetchone()
+    if row and re.fullmatch(r"intake/[a-f0-9]{32}\.pdf",row[0]):
+        from ..core.config import ROOT
+        from .research import local
+        local(request)
+        root=(ROOT/request.app.state.settings.upload_dir).resolve()
+        path=root/row[0].split("/")[1]
+        if path.is_file() and not path.is_symlink() and path.resolve().parent==root:
+            return FileResponse(path,media_type="application/pdf",filename=path.name,content_disposition_type="inline")
     if row and re.fullmatch(r"(INFY|TCS)_FY\d{4}_[a-f0-9]{64}\.pdf", row[0]):
         root = request.app.state.settings.storage
         path = root / row[0]
