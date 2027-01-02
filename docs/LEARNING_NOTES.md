@@ -81,3 +81,7 @@ One PDF page can show two printed pages. A title on the right and an assets row 
 ## M8.5A.2 hybrid document understanding
 
 A document has three useful addresses. The PDF viewer counts physical pages, a printed label identifies a page in the book, and a region identifies the half of a spread. A model gets temporary evidence IDs that Python can map back to a specific document. For example, the right side of Mahindra PDF 149 continues the equity table on the left. Python recognised the continuation. Gemini agreed. The extra request changed the provenance, while the scored page stayed the same. A mock tests the failure policy. A live request checks model compatibility. Neither proves accuracy on new companies.
+
+## M8.5B staged financial extraction
+
+A year heading anchors a column, so reversing years does not swap the values. Parentheses indicate negative amounts. Keep the raw cell and its coordinates alongside the Decimal conversion. For example, a parenthesized lakh amount keeps its sign when scaled to crore. A missing row is different from a reported zero.

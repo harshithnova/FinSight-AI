@@ -112,3 +112,7 @@ Document candidates may include `supporting` evidence with method, text and page
 ## M8.5A.2 hybrid document understanding
 
 Upload, list, detail and evidence responses add discovery diagnostics and understanding (state, prompt version, configured model, requests, retries, token counts when available and bounded evidence references). Statements include origin and evidence_ids. Older results default to empty discovery and absent understanding. A configured model does not establish execution. Check requests. Verified means local classification checks passed, never financial approval. Provider failure leaves the Python result available.
+
+## M8.5B staged financial extraction
+
+Local POST /api/v1/documents/{document_id}/extract and GET /api/v1/documents/{document_id}/candidates return Extraction with source digest, version, reporting evidence, issues, usage and per-year candidates. GET returns 404 before extraction. POST returns 409 for unresolved report identity or changed archive. States are missing, invalid, ambiguous and pending_review. amount_crore is an exact string or null. Repeated calls return the saved run including original usage.

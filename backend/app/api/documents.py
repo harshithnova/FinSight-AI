@@ -15,6 +15,7 @@ from python_multipart.exceptions import MultipartParseError
 from .library import DB, failure
 from .health import Failure
 from .research import local
+from ..extraction.staged import Extraction, extract
 from ..ingestion import intake
 from ..ingestion.intake import UploadError
 
@@ -179,3 +180,15 @@ def status(document_id: UUID, db: DB):
 @router.get("/{document_id}/evidence",response_model=Analysis)
 def evidence(document_id: UUID, db: DB):
     return detail(document_id,db)
+
+
+@router.post("/{document_id}/extract", response_model=Extraction)
+def extract_candidates(document_id: UUID, request: Request, db: DB):
+    """Extract private consolidated source cells. Reuse the saved version on repeat."""
+    return extract(db, request.app.state.settings, document_id.hex)
+
+
+@router.get("/{document_id}/candidates", response_model=Extraction)
+def candidates(document_id: UUID, request: Request, db: DB):
+    """Return unapproved source candidates for the current staged analysis."""
+    return extract(db, request.app.state.settings, document_id.hex, retrieve=True)

@@ -199,3 +199,7 @@ Run `.\.venv\Scripts\python -m backend.app.ingestion.reprocess <document-id>` fr
 ## M8.5A.2 hybrid document understanding
 
 From the project root, run `.\.venv\Scripts\python -m backend.app.ingestion.reprocess <uuid>` to preview. Add `--save` to archive an older version and persist the new one. Upload duplicates still return the existing record. Use only approved reports. Document classification defaults to local Python. Setting DOCUMENT_GEMINI=true allows sending selected excerpts to Google even during a preview. DOCUMENT_IMAGES=true also permits a bounded preview for unreadable documents. See docs/TESTING.md and docs/ARCHITECTURE.md before enabling either.
+
+## M8.5B staged financial extraction
+
+POST /api/v1/documents/{uuid}/extract then GET /api/v1/documents/{uuid}/candidates locally. This saves 20 unapproved consolidated slots for the detected FY and prior FY. Run `.\.venv\Scripts\python -m eval.evaluate_staged` from the root to score the six existing archives. Missing totals stay missing. DOCUMENT_GEMINI is opt-in for ambiguous cell selection.

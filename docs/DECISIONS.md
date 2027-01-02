@@ -70,3 +70,7 @@ Use adjacent margin numbers plus landscape geometry to separate spreads. Keep na
 ## M8.5A.2 hybrid document understanding
 
 Use deterministic detection first. Keep the research planner independent of uploaded text. A continuation without a title can inherit scope only from compatible adjacent evidence. Gemini cannot invent a page range because IDs map to existing single regions. Positive proposals need local corroboration. A negative response leaves a review flag. Never promote outputs to financial facts. Version prompt and detector separately. Avoid sending arbitrary documents by default.
+
+## M8.5B staged financial extraction
+
+Extract directly reported consolidated rows only. Exclude shareholder allocations, combined equity and liabilities, segment values and gross cash movements. Capture an unlabeled equity subtotal only with adjacent non-controlling interests and liabilities context. Preserve raw and decoded cells. The optional model selects existing IDs only. Missing totals are never inferred from arithmetic.

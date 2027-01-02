@@ -69,3 +69,7 @@ Transfer and processing are synchronous transient phases. Invalid bytes have no 
 ## M8.5A.2 hybrid document understanding
 
 No schema migration. intake_documents.analysis now carries discovery and understanding JSON. History preserves the previous JSON under the previous version. Raw text and PDFs stay unchanged. Reuse verified structured replies only for matching inputs. The saved request counts describe the original classification. A cache replay reports zero new requests without replacing the audit entry.
+
+## M8.5B staged financial extraction
+
+intake_extractions stores a JSON candidate snapshot keyed by staged document FK, extraction version and hash of the report digest, detection version and analysis. IDs are local to the snapshot. No link to production facts. A new detector analysis or extractor version creates a distinct entry.

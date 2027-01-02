@@ -56,3 +56,7 @@ Detector 8.5A.2 reprocessed two paint reports in place. Both remain pending revi
 ## M8.5A.2 hybrid document understanding
 
 M8.5A.2 added detector 8.5A.3 and optional document-1 classification. Six staged reports remain pending review, with their prior analyses archived. Python alone and hybrid each matched 96/96 development fields. Two real Gemini requests confirmed seven continuation regions. Neither request changed a scored field. Previously unseen ITC 7/16 and Mahindra 5/16 are now regression cases. No new blind benchmark yet.
+
+## M8.5B staged financial extraction
+
+Implemented private comparative extraction for ten metrics. The six development reports yielded 108 pending-review cells and 12 missing slots. No approvals or production changes. M8.5C pending.

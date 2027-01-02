@@ -52,3 +52,7 @@ M8.5A.1 deterministic detection and replay implemented. Review and wider validat
 ## M8.5A.2 hybrid document understanding
 
 M8.5A.2 development evaluation completed. Retain six regression fixtures and reserve fresh blind reports for the next generalization check. M8.5B remains pending review.
+
+## M8.5B staged financial extraction
+
+M8.5B staged extraction implemented. Approval and further onboarding remain outside this checkpoint.

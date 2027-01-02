@@ -176,3 +176,7 @@ backend/app/services/insights.py supplies canonical labels to publication.py and
 ## M8.5A.2 hybrid document understanding
 
 backend/app/ingestion/document_prompt.py holds the exact document-1 instructions and six synthetic examples. understanding.py prepares bounded evidence, verifies Answer/Decision objects and records fallback usage. pdf_worker.py supplies layout and isolated preview. metadata.py emits deterministic evidence. intake.py and reprocess.py invoke understand on new bytes or verified archives. agent/provider.py supplies Gemini.document via the shared request client. core/config.py and backend/.env.example configure opt-in. api/documents.py exposes provenance. backend/tests/test_understanding.py uses synthetic pages and mocked providers.
+
+## M8.5B staged financial extraction
+
+backend/app/extraction/tables.py matches labels, year bands and scales. table_worker.py isolates PyMuPDF and calls layout.read_rows. staged.py handles archive checks, selection, persistence and responses. cell_prompt.py defines source-cell-1. api/documents.py exposes local endpoints. backend/tests/test_staged_cells.py supplies synthetic tests. eval/evaluate_staged.py scores saved runs against eval/staged_cells.csv independently of runtime code.
